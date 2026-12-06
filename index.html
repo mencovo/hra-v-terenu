@@ -17,10 +17,10 @@ function temaIkony(t) {
 function nastavIkonu(t) {
   var h = temaIkony(t), ik = 'ikony/' + (h || 'obecna');
   var set = function (sel, attr, val) { var el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
-  set('link[rel="manifest"]', 'href', h ? 'hry/' + h + '.webmanifest' : 'manifest.webmanifest');
-  set('link[rel="apple-touch-icon"]', 'href', ik + '-180.png');
-  set('link[rel="icon"]', 'href', ik + '-192.png');
-  set('meta[name="apple-mobile-web-app-title"]', 'content', h ? window.IKONY_TEMAT[h] : 'Hra v ter\u00E9nu');
+  set('link[rel=\x22manifest\x22]', 'href', h ? 'hry/' + h + '.webmanifest' : 'manifest.webmanifest');
+  set('link[rel=\x22apple-touch-icon\x22]', 'href', ik + '-180.png');
+  set('link[rel=\x22icon\x22]', 'href', ik + '-192.png');
+  set('meta[name=\x22apple-mobile-web-app-title\x22]', 'content', h ? window.IKONY_TEMAT[h] : 'Hra v ter\u00E9nu');
 }
 (function () {
   var q = new URLSearchParams(location.search), k = (q.get('hra') || '').toUpperCase(), t = (q.get('ikona') || '').toLowerCase();
@@ -29,9 +29,9 @@ function nastavIkonu(t) {
     if (!t && k) t = localStorage.getItem('ikona_' + k) || '';
   } catch (e) {}
   var h = temaIkony(t), ik = 'ikony/' + (h || 'obecna');
-  document.write('<link rel="manifest" href="' + (h ? 'hry/' + h + '.webmanifest' : 'manifest.webmanifest') + '">' +
-    '<link rel="apple-touch-icon" href="' + ik + '-180.png"><link rel="icon" href="' + ik + '-192.png">' +
-    '<meta name="apple-mobile-web-app-title" content="' + (h ? window.IKONY_TEMAT[h] : 'Hra v ter\u00E9nu') + '">');
+  document.write('\x3Clink rel=\x22manifest\x22 href=\x22' + (h ? 'hry/' + h + '.webmanifest' : 'manifest.webmanifest') + '\x22>' +
+    '\x3Clink rel=\x22apple-touch-icon\x22 href=\x22' + ik + '-180.png\x22>\x3Clink rel=\x22icon\x22 href=\x22' + ik + '-192.png\x22>' +
+    '\x3Cmeta name=\x22apple-mobile-web-app-title\x22 content=\x22' + (h ? window.IKONY_TEMAT[h] : 'Hra v ter\u00E9nu') + '\x22>');
 })();
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -408,13 +408,13 @@ function zapomenHru(kod) {
 function kresliSeznam() {
   const box = $('vSeznam'); box.innerHTML = '';
   const h = mojeHry();
-  if (!h.length) { box.innerHTML = '<p style="font-size:16px">Zadejte k\u00F3d hry, nebo naskenujte QR k\u00F3d, kter\u00FD jste dostali.</p>'; return; }
+  if (!h.length) { box.innerHTML = '\x3Cp style=\x22font-size:16px\x22>Zadejte k\u00F3d hry, nebo naskenujte QR k\u00F3d, kter\u00FD jste dostali.\x3C/p>'; return; }
   const n = document.createElement('h3'); n.style.margin = '6px 0 4px'; n.textContent = 'Moje hry'; box.appendChild(n);
   h.forEach(x => {
     const r = document.createElement('div'); r.className = 'radekHry';
     const b = document.createElement('button'); b.className = 'hraBtn';
     const rozehrana = nacti('hra_' + x.kod) ? ' \u00B7 rozehran\u00E1' : '';
-    b.innerHTML = '<b>' + (x.sber ? '\uD83C\uDFC5' : '\uD83E\uDDED') + '</b><span></span>';
+    b.innerHTML = '\x3Cb>' + (x.sber ? '\uD83C\uDFC5' : '\uD83E\uDDED') + '\x3C/b>\x3Cspan>\x3C/span>';
     b.querySelector('span').textContent = x.nazev || x.kod;
     const m = document.createElement('small'); m.textContent = x.kod + rozehrana; b.querySelector('span').append(document.createElement('br'), m);
     b.onclick = () => otevritHru(x.kod, false);
@@ -722,7 +722,7 @@ function initMapa() {
   mapa = L.map('mapa', { zoomControl: false }).setView([49.82, 15.47], 7);
   if (K.mapyKey) {
     const url = t => 'https://api.mapy.com/v1/maptiles/' + t + '/256/{z}/{x}/{y}?apikey=' + encodeURIComponent(K.mapyKey);
-    const atr = '<a href="https://api.mapy.com/copyright" target="_blank">&copy; Seznam.cz a.s. a dal\u0161\u00ED</a>';
+    const atr = '\x3Ca href=\x22https://api.mapy.com/copyright\x22 target=\x22_blank\x22>&copy; Seznam.cz a.s. a dal\u0161\u00ED\x3C/a>';
     vrstvy.turisticka = L.tileLayer(url('outdoor'), { maxZoom: 19, attribution: atr });
     vrstvy.zakladni = L.tileLayer(url('basic'), { maxZoom: 19, attribution: atr });
     vrstvy.letecka = L.layerGroup([
@@ -734,7 +734,7 @@ function initMapa() {
       onAdd: () => {
         const a = L.DomUtil.create('a');
         a.href = 'https://mapy.com/'; a.target = '_blank';
-        a.innerHTML = '<img src="https://api.mapy.com/img/api/logo.svg" alt="Mapy.com" style="height:22px">';
+        a.innerHTML = '\x3Cimg src=\x22https://api.mapy.com/img/api/logo.svg\x22 alt=\x22Mapy.com\x22 style=\x22height:22px\x22>';
         L.DomEvent.disableClickPropagation(a);
         return a;
       }
@@ -1077,7 +1077,7 @@ function vysledekObsah(v) {
     obsah.appendChild(p);
     if (v.tabulka && v.tabulka.length) {
       const tab = document.createElement('table');
-      tab.innerHTML = '<tr><th>#</th><th>T\u00FDm</th><th>\u010Cas</th><th>Chyby</th></tr>';
+      tab.innerHTML = '\x3Ctr>\x3Cth>#\x3C/th>\x3Cth>T\u00FDm\x3C/th>\x3Cth>\u010Cas\x3C/th>\x3Cth>Chyby\x3C/th>\x3C/tr>';
       v.tabulka.forEach(x => {
         const tr = document.createElement('tr');
         if (x.ja) tr.className = 'ja';
