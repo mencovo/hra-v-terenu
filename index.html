@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Hra v terénu</title>
-<script src="config.js?v=2026-12-06-2"></script>
+<script src="config.js?v=2026-12-06-3"></script>
 <script>
 // ikona a název aplikace podle tématu hry (téma si telefon pamatuje z konfigurace hry; kódy her v kódu stránky nejsou)
 function temaIkony(t) {
@@ -338,7 +338,7 @@ function ukazUvod() {
   const muze = K.aktivni || K.test;
   $('uFormular').classList.toggle('hidden', !muze);
   $('uNeaktivni').classList.toggle('hidden', muze);
-  if (K.test) $('uText').textContent = '🧪 Testovací režim: otázky se otevírají jedna za druhou bez GPS a bez chůze. Tým bude označen jako testovací.' +
+  if (K.test) $('uText').textContent = '\uD83E\uDDEA Testovací režim: otázky se otevírají jedna za druhou bez GPS a bez chůze. Tým bude označen jako testovací.' +
     (uvodVOtazce ? '' : '\n\n' + K.uvod);
 }
 
@@ -357,7 +357,7 @@ async function zacit() {
 function spust(s, cerstve) {
   tymId = s.tymId; uloz(LS, tymId);
   $('uvod').classList.add('hidden'); $('vyber').classList.add('hidden');
-  $('mTym').textContent = '👥 ' + s.nazev;
+  $('mTym').textContent = '\uD83D\uDC65 ' + s.nazev;
   $('mKod').classList.toggle('hidden', !K.rucniKod);
   $('mQr').classList.toggle('hidden', !K.rucniKod);
   $('mSber').classList.toggle('hidden', !K.sber);
@@ -365,7 +365,7 @@ function spust(s, cerstve) {
   $('btnMenu').classList.remove('hidden');
   if (K.test) $('testPruh').classList.remove('hidden');
   if (s.stav === 'cil') { ukazCil(s.vysledek, 'Hru už máte dokončenou.'); return; }
-  if (s.stav === 'ukonceno') { okno('Hra ukončena', 'Váš tým hru ukončil.', [{ t: '🏠 Moje hry', cls: 'druhe', f: odejit }]); return; }
+  if (s.stav === 'ukonceno') { okno('Hra ukončena', 'Váš tým hru ukončil.', [{ t: '\uD83C\uDFE0 Moje hry', cls: 'druhe', f: odejit }]); return; }
   if (K.sber) { spustSber(s); return; }
   if (s.rozmistit) { ukazRozmisteni(); return; }
   $('panel').classList.remove('hidden');
@@ -373,7 +373,7 @@ function spust(s, cerstve) {
     $('btnTest').classList.remove('hidden');
     $('sipka').style.display = 'none';
     $('btnKompas').classList.add('hidden');
-    $('vzd').textContent = '🧪 Test';
+    $('vzd').textContent = '\uD83E\uDDEA Test';
     $('smer').textContent = 'Načítám hru…';
     volat('testData', K.kod, tymId).then(d => { T = d; T.mapa = {}; T.body.forEach(b => { T.mapa[b.ID] = b; }); S = T.stav; testOtevri(); })
       .catch(e => toast(e.message, 8000));
@@ -414,7 +414,7 @@ function kresliSeznam() {
     const r = document.createElement('div'); r.className = 'radekHry';
     const b = document.createElement('button'); b.className = 'hraBtn';
     const rozehrana = nacti('hra_' + x.kod) ? ' · rozehraná' : '';
-    b.innerHTML = '<b>' + (x.sber ? '🏅' : '🧭') + '</b><span></span>';
+    b.innerHTML = '<b>' + (x.sber ? '\uD83C\uDFC5' : '\uD83E\uDDED') + '</b><span></span>';
     b.querySelector('span').textContent = x.nazev || x.kod;
     const m = document.createElement('small'); m.textContent = x.kod + rozehrana; b.querySelector('span').append(document.createElement('br'), m);
     b.onclick = () => otevritHru(x.kod, false);
@@ -536,7 +536,7 @@ function ukazRozmisteni() {
   $('rRadius').value = K.rozmisteniRadius || 150;
   $('rInfo').textContent = 'Postavte se na volné bezpečné místo (louka, hřiště, les bez provozu). Stanoviště i špatná místa se rozmístí ' +
     'v kruhu kolem startu. Cíl můžete zvolit klepnutím do mapy (jinak bude náhodně).';
-  if (K.test) { rozmRucne = true; if (mapa) { rozmStart = mapa.getCenter(); } $('rInfo').textContent += '\n🧪 Test: start zvolte klepnutím do mapy.'; }
+  if (K.test) { rozmRucne = true; if (mapa) { rozmStart = mapa.getCenter(); } $('rInfo').textContent += '\n\uD83E\uDDEA Test: start zvolte klepnutím do mapy.'; }
   else { startGps(); drzetObrazovku(); }
   if (mapa) mapa.on('click', rKlik);
   rRezim('start'); rKresli();
@@ -560,10 +560,10 @@ function rKresli(priblizit) {
   rozmVrstva = L.layerGroup().addTo(mapa);
   if (!rozmStart) { $('rStav').textContent = 'Čekám na polohu GPS…'; $('rGo').disabled = true; return; }
   L.circle(rozmStart, { radius: R, color: '#2e5a35', weight: 2, dashArray: '6 6', fillOpacity: .07 }).addTo(rozmVrstva);
-  L.marker(rozmStart, { icon: L.divIcon({ className: 'misto', html: '🟢', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(rozmVrstva);
+  L.marker(rozmStart, { icon: L.divIcon({ className: 'misto', html: '\uD83D\uDFE2', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(rozmVrstva);
   let ok = true;
   if (rozmCil) {
-    L.marker(rozmCil, { icon: L.divIcon({ className: 'misto', html: '🏁', iconSize: [26, 26], iconAnchor: [6, 24] }) }).addTo(rozmVrstva);
+    L.marker(rozmCil, { icon: L.divIcon({ className: 'misto', html: '\uD83C\uDFC1', iconSize: [26, 26], iconAnchor: [6, 24] }) }).addTo(rozmVrstva);
     L.polyline([rozmStart, rozmCil], { color: '#b8860b', weight: 2, dashArray: '4 6' }).addTo(rozmVrstva);
     ok = rozmStart.distanceTo(rozmCil) <= R;
   }
@@ -594,7 +594,7 @@ function spustSber(s) {
   sberData = { sebrano: s.sebrano || [], vysledek: s.vysledek || null };
   $('panel').classList.remove('hidden');
   $('sipka').style.display = K.test ? 'none' : '';
-  if (K.test) { $('vzd').textContent = '🧪 Test'; $('smer').textContent = 'Klepněte na místo v mapě → Otevřít (test)'; $('smer').classList.remove('hidden'); }
+  if (K.test) { $('vzd').textContent = '\uD83E\uDDEA Test'; $('smer').textContent = 'Klepněte na místo v mapě → Otevřít (test)'; $('smer').classList.remove('hidden'); }
   sberKresli();
   if (mapa && K.mista.length) mapa.fitBounds(K.mista.map(m => [m.lat, m.lng]), { padding: [50, 50], maxZoom: 16 });
   if (!K.test) { startGps(); zapnoutKompas(); drzetObrazovku(); }
@@ -607,12 +607,12 @@ function sberKresli() {
   sberVrstva = L.layerGroup().addTo(mapa); sberZnacky = {};
   K.mista.forEach(m => {
     const ma = sberData.sebrano.indexOf(m.id) >= 0;
-    const z = L.marker([m.lat, m.lng], { icon: L.divIcon({ className: 'misto' + (sberVybrane === m.id ? ' vybrane' : ''), html: ma ? '✅' : '📍',
+    const z = L.marker([m.lat, m.lng], { icon: L.divIcon({ className: 'misto' + (sberVybrane === m.id ? ' vybrane' : ''), html: ma ? '✅' : '\uD83D\uDCCD',
       iconSize: [30, 30], iconAnchor: [15, 28] }) }).addTo(sberVrstva);
     z.bindPopup(() => sberPopup(m)); sberZnacky[m.id] = z;
     if (sberVybrane === m.id) L.circle([m.lat, m.lng], { radius: m.radius, color: '#c62828', weight: 2, fillOpacity: .1, interactive: false }).addTo(sberVrstva);
   });
-  $('napoveda').textContent = '🏅 ' + sberData.sebrano.length + ' / ' + K.sberCil + (sberVybrane ? ' · ' + (K.mista.find(m => m.id === sberVybrane) || {}).nazev : '');
+  $('napoveda').textContent = '\uD83C\uDFC5 ' + sberData.sebrano.length + ' / ' + K.sberCil + (sberVybrane ? ' · ' + (K.mista.find(m => m.id === sberVybrane) || {}).nazev : '');
 }
 function sberPopup(m) {
   const d = document.createElement('div');
@@ -620,17 +620,17 @@ function sberPopup(m) {
   const h = document.createElement('b'); h.textContent = (ma ? '✅ ' : '') + m.nazev; d.appendChild(h);
   if (m.obrazek) { const i = document.createElement('img'); i.src = obrUrl(m.obrazek); i.className = 'obrazek'; i.style.marginTop = '6px'; d.appendChild(i); }
   if (m.popis) { const p = document.createElement('div'); p.style.whiteSpace = 'pre-line'; p.style.margin = '6px 0'; p.textContent = m.popis; d.appendChild(p); }
-  const b = document.createElement('button'); b.textContent = '🧭 Navigovat sem';
+  const b = document.createElement('button'); b.textContent = '\uD83E\uDDED Navigovat sem';
   b.onclick = () => { sberVybrane = m.id; sberRucne = true; mapa.closePopup(); sberKresli(); sberNastavCil(); };
   if (!ma) d.appendChild(b);
-  if (K.test && !ma) { const t = document.createElement('button'); t.textContent = '🧪 Otevřít (test)'; t.style.background = '#6a1b9a'; t.onclick = () => { mapa.closePopup(); sberPrichod(m.id, null, '', true); }; d.appendChild(t); }
+  if (K.test && !ma) { const t = document.createElement('button'); t.textContent = '\uD83E\uDDEA Otevřít (test)'; t.style.background = '#6a1b9a'; t.onclick = () => { mapa.closePopup(); sberPrichod(m.id, null, '', true); }; d.appendChild(t); }
   return d;
 }
 function sberNastavCil(bezKresleni) {
   const m = K.mista.find(x => x.id === sberVybrane);
   cil = m ? { id: m.id, lat: m.lat, lng: m.lng, radius: m.radius } : null;
   prvniZoom = false;
-  if (!m) { $('vzd').textContent = '🏆'; $('smer').textContent = 'Všechna místa máte!'; return; }
+  if (!m) { $('vzd').textContent = '\uD83C\uDFC6'; $('smer').textContent = 'Všechna místa máte!'; return; }
   if (!bezKresleni) prekreslit();
 }
 /** Bez ručního výběru navádí šipka na nejbližší nesebrané místo. */
@@ -682,17 +682,17 @@ function sberRazitko(r) {
   if (r.vysledek) sberData.vysledek = r.vysledek;
   sberRucne = false; sberKresli(); sberCilAuto();
   const obsah = document.createElement('div');
-  const raz = document.createElement('div'); raz.style.cssText = 'font-size:70px;text-align:center;line-height:1.1'; raz.textContent = '🏅'; obsah.appendChild(raz);
+  const raz = document.createElement('div'); raz.style.cssText = 'font-size:70px;text-align:center;line-height:1.1'; raz.textContent = '\uD83C\uDFC5'; obsah.appendChild(raz);
   const p = document.createElement('p'); p.style.textAlign = 'center';
   p.textContent = (r.text || '') + '\n\nSbírka: ' + r.sebrano.length + ' / ' + r.cil; obsah.appendChild(p);
-  if (r.splneno) { okno('🏆 ' + (r.zpravaSplneno || 'Sbírka je kompletní!'), '', [{ t: 'Sbírat dál', f: zavritOkno }], vysledekObsah(r.vysledek)); return; }
+  if (r.splneno) { okno('\uD83C\uDFC6 ' + (r.zpravaSplneno || 'Sbírka je kompletní!'), '', [{ t: 'Sbírat dál', f: zavritOkno }], vysledekObsah(r.vysledek)); return; }
   okno(r.nazev, '', [{ t: 'Pokračovat', f: zavritOkno }], obsah);
 }
 function ukazSbirku() {
   const d = document.createElement('div'); d.className = 'sbirka';
   K.mista.forEach(m => { const x = document.createElement('div'); x.textContent = (sberData.sebrano.indexOf(m.id) >= 0 ? '✅ ' : '⬜ ') + m.nazev; d.appendChild(x); });
   if (sberData.vysledek) d.appendChild(vysledekObsah(sberData.vysledek));
-  okno('🏅 Moje sbírka: ' + sberData.sebrano.length + ' / ' + K.sberCil, '', [{ t: 'Zavřít', cls: 'druhe', f: zavritOkno }], d);
+  okno('\uD83C\uDFC5 Moje sbírka: ' + sberData.sebrano.length + ' / ' + K.sberCil, '', [{ t: 'Zavřít', cls: 'druhe', f: zavritOkno }], d);
 }
 
 // ---------------- obrázky a okno otázky ----------------
@@ -777,7 +777,7 @@ function nastavCil(c) {
   }
   prvniZoom = true;
   if (K.test) {
-    $('vzd').textContent = '🧪 Test';
+    $('vzd').textContent = '\uD83E\uDDEA Test';
     $('smer').classList.remove('hidden');
     $('smer').textContent = 'Přesun na další stanoviště…';
     if (mapa && c.lat != null) mapa.setView([c.lat, c.lng], 17);
@@ -940,7 +940,7 @@ function testNavic(b, q, i) {
 }
 
 async function testKonec(bodId, text) {
-  okno('🏁 Cíl', 'Ukládám výsledek…', []);
+  okno('\uD83C\uDFC1 Cíl', 'Ukládám výsledek…', []);
   while (testOdesila) await testOdesila;
   try {
     const r = await volat('testKrok', K.kod, tymId, S, testCeka.splice(0).concat([{ akce: '', bod: bodId, text: text || '' }]), true);
@@ -1055,7 +1055,7 @@ async function ukoncitHru() {
     $('panel').classList.add('hidden');
     $('btnTest').classList.add('hidden');
     sberData = null; if (sberVrstva && mapa) mapa.removeLayer(sberVrstva);
-    okno('Hra ukončena', 'Děkujeme za hru!', [{ t: '🏠 Moje hry', cls: 'druhe', f: odejit }]);
+    okno('Hra ukončena', 'Děkujeme za hru!', [{ t: '\uD83C\uDFE0 Moje hry', cls: 'druhe', f: odejit }]);
   } catch (e) { toast(e.message); }
 }
 
@@ -1064,7 +1064,7 @@ function ukazCil(v, text) {
   $('btnTest').classList.add('hidden');
   $('panel').classList.add('hidden');
   busy = true;
-  okno('🏆 Jste v cíli!', text || '', [{ t: '🏠 Moje hry', cls: 'druhe', f: odejit }], vysledekObsah(v));
+  okno('\uD83C\uDFC6 Jste v cíli!', text || '', [{ t: '\uD83C\uDFE0 Moje hry', cls: 'druhe', f: odejit }], vysledekObsah(v));
 }
 
 function vysledekObsah(v) {
@@ -1072,8 +1072,8 @@ function vysledekObsah(v) {
   if (v) {
     const p = document.createElement('p');
     p.textContent = '⏱ Čas: ' + v.cas + '\n❌ Špatných odpovědí: ' + v.chyby +
-      (v.poradi ? '\n🏅 Pořadí: ' + v.poradi + '. z ' + v.celkem + ' týmů v cíli' : '') +
-      (v.hraje ? '\n🚶 Ještě hraje: ' + v.hraje : '') + (v.test ? '\n🧪 Testovací tým – do pořadí ostatních se nepočítá.' : '');
+      (v.poradi ? '\n\uD83C\uDFC5 Pořadí: ' + v.poradi + '. z ' + v.celkem + ' týmů v cíli' : '') +
+      (v.hraje ? '\n\uD83D\uDEB6 Ještě hraje: ' + v.hraje : '') + (v.test ? '\n\uD83E\uDDEA Testovací tým – do pořadí ostatních se nepočítá.' : '');
     obsah.appendChild(p);
     if (v.tabulka && v.tabulka.length) {
       const tab = document.createElement('table');
@@ -1158,7 +1158,7 @@ function otocSipku() {
   if (kurz === null) {
     $('smer').textContent = 'na ' + ['sever', 'severovýchod', 'východ', 'jihovýchod', 'jih', 'jihozápad', 'západ', 'severozápad'][Math.round(azimutCile / 45) % 8];
   } else {
-    $('smer').textContent = rel < 25 || rel > 335 ? '👍 správný směr' : rel < 160 ? '↻ otočte se doprava' :
+    $('smer').textContent = rel < 25 || rel > 335 ? '\uD83D\uDC4D správný směr' : rel < 160 ? '↻ otočte se doprava' :
                             rel > 200 ? '↺ otočte se doleva' : '↩ cíl je za vámi';
   }
 }
