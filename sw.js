@@ -1,6 +1,6 @@
 // Service worker: aplikace se načítá z mezipaměti (rychlé spuštění), stránka hry se aktualizuje ze sítě.
 // Volání serveru (Apps Script) a mapové dlaždice se neukládají.
-const CACHE = 'hra-2026-12-06-1';
+const CACHE = 'hra-2026-12-06-2';
 const ZAKLAD = ['./', 'index.html', 'manifest.webmanifest', 'ikony/obecna-192.png', 'ikony/obecna-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',
   'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js'];

@@ -6,5 +6,8 @@ window.HRA_API = 'https://script.google.com/macros/s/AKfycbziK8jtlreS-JLr28Ls12I
 // Kódy her sem nepatří – soubor je veřejný.
 window.IKONY_TEMAT = {
   prvouka: 'Prvouka',
-  matematika: 'Matematika'
+  matematika: 'Matematika',
+  skauti: 'Skauti',
+  vlastiveda: 'Vlastivěda',
+  advent: 'Advent'
 };
