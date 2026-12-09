@@ -34,15 +34,14 @@ Google verze (`…/exec?hra=KOD`) funguje dál beze změny. Obě verze používa
 - **Změna otázek a nastavení** v tabulce se projeví hned v obou verzích.
 - **Nový Code.gs**: stačí v Apps Scriptu dát *Nasadit → Spravovat implementace → Nová verze*. Adresa zůstane stejná a GitHub se nemění.
 - **Nový Index.html**: nahrajte ho do Apps Scriptu (soubor `Index`) a zároveň nový `index.html` z balíčku na GitHub (**Add file → Upload files**, stejný název = přepíše se). Telefony si novou verzi stáhnou při příštím otevření.
-- `config.js` měňte jen tehdy, když v Apps Scriptu vytvoříte **novou implementaci** (jiná adresa /exec), nebo když zavedete **soukromou adresu administrace** (`HRA_ADMIN`).
-- **Admin.html** se mění jen v Apps Scriptu. Na GitHubu je `admin.html` jen spouštěč s ikonou, ten se neaktualizuje.
+- `config.js` měňte jen tehdy, když v Apps Scriptu vytvoříte **novou implementaci** (jiná adresa /exec).
+- Administrace je jen v Apps Scriptu, na GitHubu není.
 
 ## Instalace na plochu
 
 - **Android (Chrome):** otevřete odkaz na hru a dejte ⋮ → **Instalovat aplikaci** (nebo **Přidat na plochu**).
 - **iPhone (Safari):** **Sdílet → Přidat na plochu**.
 - **Ikona podle tématu hry:** v nastavení hry vyplňte `Ikona` (prvouka, matematika, skauti, vlastiveda, advent). Ikona na ploše otevře naposledy hranou hru. Hra bez tématu dostane obecnou ikonu kompasu.
-- **Administrace:** otevřete `https://VAS-UZIVATEL.github.io/hra-v-terenu/admin.html` a nainstalujte ji stejně. Ikona s grafem otevře administraci na Googlu.
 
 ### Nové téma ikony
 
