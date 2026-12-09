@@ -8,19 +8,19 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Hra v terénu</title>
-<script src="config.js?v=2026-12-06-3"></script>
+<script src="config.js?v=2026-12-09-1"></script>
 <script>
-// ikona a n\u00E1zev aplikace podle t\u00E9matu hry (t\u00E9ma si telefon pamatuje z konfigurace hry; k\u00F3dy her v k\u00F3du str\u00E1nky nejsou)
+// ikona a název aplikace podle tématu hry (téma si telefon pamatuje z konfigurace hry; kódy her v kódu stránky nejsou)
 function temaIkony(t) {
   return (window.IKONY_TEMAT || {})[t] ? t : '';
 }
 function nastavIkonu(t) {
   var h = temaIkony(t), ik = 'ikony/' + (h || 'obecna');
   var set = function (sel, attr, val) { var el = document.querySelector(sel); if (el) el.setAttribute(attr, val); };
-  set('link[rel=\x22manifest\x22]', 'href', h ? 'hry/' + h + '.webmanifest' : 'manifest.webmanifest');
-  set('link[rel=\x22apple-touch-icon\x22]', 'href', ik + '-180.png');
-  set('link[rel=\x22icon\x22]', 'href', ik + '-192.png');
-  set('meta[name=\x22apple-mobile-web-app-title\x22]', 'content', h ? window.IKONY_TEMAT[h] : 'Hra v ter\u00E9nu');
+  set('link[rel="manifest"]', 'href', h ? 'hry/' + h + '.webmanifest' : 'manifest.webmanifest');
+  set('link[rel="apple-touch-icon"]', 'href', ik + '-180.png');
+  set('link[rel="icon"]', 'href', ik + '-192.png');
+  set('meta[name="apple-mobile-web-app-title"]', 'content', h ? window.IKONY_TEMAT[h] : 'Hra v terénu');
 }
 (function () {
   var q = new URLSearchParams(location.search), k = (q.get('hra') || '').toUpperCase(), t = (q.get('ikona') || '').toLowerCase();
@@ -29,9 +29,9 @@ function nastavIkonu(t) {
     if (!t && k) t = localStorage.getItem('ikona_' + k) || '';
   } catch (e) {}
   var h = temaIkony(t), ik = 'ikony/' + (h || 'obecna');
-  document.write('\x3Clink rel=\x22manifest\x22 href=\x22' + (h ? 'hry/' + h + '.webmanifest' : 'manifest.webmanifest') + '\x22>' +
-    '\x3Clink rel=\x22apple-touch-icon\x22 href=\x22' + ik + '-180.png\x22>\x3Clink rel=\x22icon\x22 href=\x22' + ik + '-192.png\x22>' +
-    '\x3Cmeta name=\x22apple-mobile-web-app-title\x22 content=\x22' + (h ? window.IKONY_TEMAT[h] : 'Hra v ter\u00E9nu') + '\x22>');
+  document.write('<link rel="manifest" href="' + (h ? 'hry/' + h + '.webmanifest' : 'manifest.webmanifest') + '">' +
+    '<link rel="apple-touch-icon" href="' + ik + '-180.png"><link rel="icon" href="' + ik + '-192.png">' +
+    '<meta name="apple-mobile-web-app-title" content="' + (h ? window.IKONY_TEMAT[h] : 'Hra v terénu') + '">');
 })();
 </script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
@@ -132,15 +132,16 @@ function nastavIkonu(t) {
     <div id="vzd">–</div>
     <div id="smer">Hledám polohu…</div>
     <div id="napoveda"></div>
-    <button id="btnKompas" class="druhe hidden" onclick="zapnoutKompas()">&#x1F9ED; Zapnout kompas</button>
+    <button id="btnKompas" class="druhe hidden" onclick="zapnoutKompas()">🧭 Zapnout kompas</button>
+    <button id="btnNav" class="druhe hidden" style="margin-top:6px;padding:8px 12px;font-size:15px;width:auto" onclick="ukazNavigaci()">🚗 Navigovat do mapy</button>
   </div>
 </div>
 <button id="btnMenu" class="hidden" onclick="otevriMenu()" aria-label="Menu">☰</button>
 <div id="toast" class="hidden"></div>
-<button id="btnTest" class="hidden" onclick="testPrichod()">&#x1F4CD; Otevřít další stanoviště (test)</button>
-<div id="testPruh" class="hidden">&#x1F9EA; TEST BEZ GPS · mimo pořadí</div>
+<button id="btnTest" class="hidden" onclick="testPrichod()">📍 Otevřít další stanoviště (test)</button>
+<div id="testPruh" class="hidden">🧪 TEST BEZ GPS · mimo pořadí</div>
 
-<!-- úvod -->
+
 <div id="uvod" class="vrstva">
   <div class="box">
     <h1 id="uNazev">Hra v terénu</h1>
@@ -159,19 +160,25 @@ function nastavIkonu(t) {
   </div>
 </div>
 
-<!-- moje hry: výběr hry kódem, QR nebo ze seznamu -->
+
 <div id="vyber" class="vrstva hidden">
   <div class="box">
-    <h1>&#x1F9ED; Hra v terénu</h1>
+    <h1>🧭 Hra v terénu</h1>
     <p id="vChyba" class="chyba"></p>
     <div id="vSeznam"></div>
     <h3 style="margin:14px 0 4px">Otevřít hru</h3>
     <input id="vKod" placeholder="Kód hry, např. K7QX-M2PD" autocapitalize="characters" autocomplete="off"
            onkeydown="if(event.key==='Enter')vOtevrit()">
     <button onclick="vOtevrit()">Otevřít hru</button>
-    <button class="druhe" onclick="qrSken()">&#x1F4F7; Načíst QR kód hry</button>
+    <button class="druhe" onclick="qrSken()">📷 Načíst QR kód hry</button>
+    <details>
+      <summary>📲 Pokračovat v rozehrané hře z jiného telefonu</summary>
+      <p style="font-size:15px;margin:6px 0">Na původním telefonu otevřete ve hře menu ☰ → <b>Pokračovat na jiném telefonu</b> a naskenujte QR kód, nebo sem opište kód týmu.</p>
+      <input id="vTymKod" placeholder="např. K7QX-M2PD-a1b2c3d4e5" autocomplete="off" onkeydown="if(event.key==='Enter')vPokracovat()">
+      <button class="druhe" onclick="vPokracovat()">Pokračovat</button>
+    </details>
     <details id="vEmail">
-      <summary>&#x1F4BE; Moje hry i na jiném zařízení</summary>
+      <summary>💾 Moje hry i na jiném zařízení</summary>
       <div id="eOdhlasen">
         <p style="font-size:15px;margin:6px 0">Zadejte e-mail, pošleme vám kód. Po ověření uvidíte své hry na každém telefonu, kde se přihlásíte. E-mail slouží jen k tomu.</p>
         <input id="eEmail" type="email" placeholder="vas@email.cz" autocomplete="email">
@@ -190,31 +197,31 @@ function nastavIkonu(t) {
   </div>
 </div>
 
-<!-- čtečka QR -->
+
 <div id="qr" class="vrstva hidden">
   <div class="box">
-    <h2>&#x1F4F7; Namiřte na QR kód</h2>
+    <h2>📷 Namiřte na QR kód</h2>
     <video id="qrVideo" playsinline muted></video>
     <p id="qrInfo" style="font-size:15px"></p>
     <button class="druhe" onclick="qrZavrit()">Zavřít</button>
   </div>
 </div>
 
-<!-- volná hra: rozmístění bodů kolem hráče -->
+
 <div id="rozm" class="hidden">
-  <b>&#x1F4CD; Rozmístění hry kolem vás</b>
+  <b>📍 Rozmístění hry kolem vás</b>
   <p id="rInfo">Postavte se na volné místo (louka, hřiště, les). Body hry se rozmístí v kruhu kolem startu.</p>
   <label>Okruh: <b id="rR">150 m</b></label>
   <input type="range" id="rRadius" min="40" max="1000" step="10" oninput="rKresli()">
   <div class="mapy">
-    <button id="rBtnStart" class="druhe zapnuto" onclick="rRezim('start')">&#x1F7E2; Start<br><small>moje poloha</small></button>
-    <button id="rBtnCil" class="druhe" onclick="rRezim('cil')">&#x1F3C1; Cíl<br><small>klepněte do mapy</small></button>
+    <button id="rBtnStart" class="druhe zapnuto" onclick="rRezim('start')">🟢 Start<br><small>moje poloha</small></button>
+    <button id="rBtnCil" class="druhe" onclick="rRezim('cil')">🏁 Cíl<br><small>klepněte do mapy</small></button>
   </div>
   <p id="rStav" style="font-size:14px;color:#555"></p>
   <button id="rGo" onclick="rGenerovat()">✨ Vygenerovat body a začít</button>
 </div>
 
-<!-- okno s otázkou / zprávou / výsledkem -->
+
 <div id="okno" class="vrstva hidden">
   <div class="box">
     <h2 id="oNadpis"></h2>
@@ -225,7 +232,7 @@ function nastavIkonu(t) {
   </div>
 </div>
 
-<!-- menu -->
+
 <div id="menu" class="vrstva hidden" onclick="if(event.target===this)zavriMenu()">
   <div class="box">
     <div style="display:flex;justify-content:space-between;align-items:center">
@@ -240,7 +247,7 @@ function nastavIkonu(t) {
     </div>
     <h3>Navigace</h3>
     <label class="prepinac"><input type="checkbox" id="chPopis" onchange="nastavPopis(this.checked)"> Popis směru pod vzdáleností</label>
-    <button class="druhe" onclick="najdiMe()">&#x1F4CD; Ukázat mě na mapě</button>
+    <button class="druhe" onclick="najdiMe()">📍 Ukázat mě na mapě</button>
     <div id="mKod" class="hidden">
       <h3>GPS nefunguje?</h3>
       <input id="rucniKod" placeholder="Kód ze stanoviště" autocapitalize="characters" autocomplete="off">
@@ -248,940 +255,18 @@ function nastavIkonu(t) {
     </div>
     <div id="mSber" class="hidden">
       <h3>Sbírka</h3>
-      <button class="druhe" onclick="zavriMenu();ukazSbirku()">&#x1F3C5; Moje sbírka</button>
+      <button class="druhe" onclick="zavriMenu();ukazSbirku()">🏅 Moje sbírka</button>
     </div>
     <h3>Hra</h3>
-    <button class="druhe" id="mQr" onclick="zavriMenu();qrSken()">&#x1F4F7; Načíst QR kód z místa</button>
-    <button class="druhe" onclick="zavriMenu();odejit()">&#x1F6AA; Odejít (pokračovat jde později)</button>
+    <button class="druhe" id="mQr" onclick="zavriMenu();qrSken()">📷 Načíst QR kód z místa</button>
+    <button class="druhe" onclick="zavriMenu();ukazNavigaci()">🚗 Navigace v Mapy.com / Google Mapách</button>
+    <button class="druhe" onclick="zavriMenu();ukazPokracovani()">📲 Pokračovat na jiném telefonu</button>
+    <button class="druhe" onclick="zavriMenu();odejit()">🚪 Odejít (pokračovat jde později)</button>
     <button class="cervene" onclick="ukoncitHru()">Ukončit hru</button>
   </div>
 </div>
 
-<script>
-// Google verze dostane konfiguraci rovnou ve str\u00E1nce, GitHub verze (null) si ji na\u010Dte p\u0159es API
-const VLOZENA = null;
-const V_GOOGLU = !!(window.google && google.script && google.script.run);
-let K = VLOZENA || {};
-let LS = '';
-const $ = id => document.getElementById(id);
-
-let tymId = null, cil = null, pozice = null, watchId = null, busy = false, posledniAuto = 0;
-let mapa = null, vrstvy = {}, aktVrstva = null, mJa = null, mCil = null, kruh = null, prvniZoom = true;
-
-// ---------------- pomocn\u00E9 ----------------
-function volat(fn, ...a) {
-  if (V_GOOGLU) return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...a));
-  // GitHub verze: POST na webovou aplikaci Apps Scriptu (text/plain = bez CORS p\u0159edletu)
-  if (!window.HRA_API) return Promise.reject(new Error('Chyb\u00ED adresa serveru (config.js).'));
-  return fetch(window.HRA_API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                                 body: JSON.stringify({ akce: fn, args: a }) })
-    .then(r => { if (!r.ok) throw new Error('Server odpov\u011Bd\u011Bl chybou ' + r.status); return r.json(); })
-    .then(j => { if (!j.ok) throw new Error(j.chyba || 'Chyba serveru'); return j.data; },
-          e => { throw new Error(e.message === 'Failed to fetch' ? 'Nejde se spojit se serverem \u2013 zkontrolujte internet.' : e.message); });
-}
-function uloz(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} }
-function nacti(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
-let toastCas = null;
-function toast(t, ms) {
-  if (!t) return;
-  $('toast').textContent = t; $('toast').classList.remove('hidden');
-  clearTimeout(toastCas); toastCas = setTimeout(() => $('toast').classList.add('hidden'), ms || 4500);
-}
-
-// ---------------- start ----------------
-let mistoZAdresy = '';
-async function init() {
-  const q = V_GOOGLU ? null : new URLSearchParams(location.search);
-  mistoZAdresy = (VLOZENA && VLOZENA.misto) || (q && q.get('misto')) || '';
-  if (VLOZENA && !VLOZENA.bezHry) { pripravHru(VLOZENA); return; }        // Google: hra je p\u0159\u00EDmo v adrese
-  const kod = q && q.get('hra');
-  if (kod) { otevritHru(kod, q.has('test')); return; }
-  const posl = nacti('posledniHra');
-  if (posl && nacti('hra_' + posl)) { otevritHru(posl, false); return; }    // rozehran\u00E1 hra pokra\u010Duje
-  if (posl && q && q.has('ikona')) { otevritHru(posl, false); return; }     // spu\u0161t\u011Bno z ikony hry na plo\u0161e
-  ukazVyber();
-}
-
-async function otevritHru(kod, test) {
-  $('vyber').classList.add('hidden');
-  $('uvod').classList.remove('hidden'); $('uObsah').classList.add('hidden'); $('uNazev').textContent = 'Na\u010D\u00EDt\u00E1m hru\u2026'; $('uChyba').textContent = '';
-  let k;
-  try { k = await volat('konfig', kod, !!test); } catch (e) { k = { chyba: e.message }; }
-  if (k.chyba) { ukazVyber(k.chyba); return; }
-  if (!V_GOOGLU && history.replaceState) history.replaceState(null, '', '?hra=' + k.kod + (test ? '&test' : ''));
-  pripravHru(k);
-}
-
-function pripravHru(k) {
-  K = k;
-  if (K.chyba) { ukazVyber(K.chyba); return; }
-  LS = 'hra_' + K.kod + (K.test ? '_test' : '');
-  if (!K.test) { uloz('posledniHra', K.kod); pridejHru(K.kod, K.nazev, K.sber); }
-  if (!V_GOOGLU) { uloz('ikona_' + K.kod, K.ikona || null); nastavIkonu(K.ikona || ''); }
-  try { initMapa(); } catch (e) { mapa = null; console.warn('Mapa se nena\u010Detla', e); }
-  $('uNazev').textContent = K.nazev;
-  document.title = K.nazev;
-  const ulozeny = nacti(LS);
-  if (ulozeny) {
-    volat('stav', K.kod, ulozeny).then(s => spust(s)).catch(() => { uloz(LS, null); ukazUvod(); });
-  } else ukazUvod();
-}
-
-function ukazUvod() {
-  $('vyber').classList.add('hidden');
-  $('uvod').classList.remove('hidden');
-  $('uObsah').classList.remove('hidden');
-  $('uPozor').textContent = K.upozorneni;
-  const uvodVOtazce = K.startHned && !K.sber;               // \u00FAvod se uk\u00E1\u017Ee nad ot\u00E1zkou startu
-  $('uText').textContent = uvodVOtazce ? '' : K.uvod;
-  $('uText').classList.toggle('hidden', uvodVOtazce && !K.test);
-  const muze = K.aktivni || K.test;
-  $('uFormular').classList.toggle('hidden', !muze);
-  $('uNeaktivni').classList.toggle('hidden', muze);
-  if (K.test) $('uText').textContent = '\uD83E\uDDEA Testovac\u00ED re\u017Eim: ot\u00E1zky se otev\u00EDraj\u00ED jedna za druhou bez GPS a bez ch\u016Fze. T\u00FDm bude ozna\u010Den jako testovac\u00ED.' +
-    (uvodVOtazce ? '' : '\n\n' + K.uvod);
-}
-
-async function zacit() {
-  const nazev = $('uTym').value.trim();
-  if (nazev.length < 2) { $('uChyba').textContent = 'Napi\u0161te n\u00E1zev t\u00FDmu.'; return; }
-  if (!K.test) zapnoutKompas();    // mus\u00ED b\u00FDt hned po klepnut\u00ED (iPhone)
-  $('uChyba').textContent = '';
-  $('uTym').blur();
-  try {
-    const s = await volat('registrovat', K.kod, nazev, !!K.test);
-    spust(s, true);
-  } catch (e) { $('uChyba').textContent = e.message; }
-}
-
-function spust(s, cerstve) {
-  tymId = s.tymId; uloz(LS, tymId);
-  $('uvod').classList.add('hidden'); $('vyber').classList.add('hidden');
-  $('mTym').textContent = '\uD83D\uDC65 ' + s.nazev;
-  $('mKod').classList.toggle('hidden', !K.rucniKod);
-  $('mQr').classList.toggle('hidden', !K.rucniKod);
-  $('mSber').classList.toggle('hidden', !K.sber);
-  $('chPopis').checked = zobrazitPopis;
-  $('btnMenu').classList.remove('hidden');
-  if (K.test) $('testPruh').classList.remove('hidden');
-  if (s.stav === 'cil') { ukazCil(s.vysledek, 'Hru u\u017E m\u00E1te dokon\u010Denou.'); return; }
-  if (s.stav === 'ukonceno') { okno('Hra ukon\u010Dena', 'V\u00E1\u0161 t\u00FDm hru ukon\u010Dil.', [{ t: '\uD83C\uDFE0 Moje hry', cls: 'druhe', f: odejit }]); return; }
-  if (K.sber) { spustSber(s); return; }
-  if (s.rozmistit) { ukazRozmisteni(); return; }
-  $('panel').classList.remove('hidden');
-  if (K.test) {
-    $('btnTest').classList.remove('hidden');
-    $('sipka').style.display = 'none';
-    $('btnKompas').classList.add('hidden');
-    $('vzd').textContent = '\uD83E\uDDEA Test';
-    $('smer').textContent = 'Na\u010D\u00EDt\u00E1m hru\u2026';
-    volat('testData', K.kod, tymId).then(d => { T = d; T.mapa = {}; T.body.forEach(b => { T.mapa[b.ID] = b; }); S = T.stav; testOtevri(); })
-      .catch(e => toast(e.message, 8000));
-    return;
-  }
-  $('sipka').style.display = '';
-  nastavCil(s.cil);
-  startGps();
-  zapnoutKompas();
-  drzetObrazovku();
-  if (cerstve && K.startHned) prichod(null, '', true, false, true);        // t\u00FDm stoj\u00ED na startu: ot\u00E1zka hned
-  else if (mistoZAdresy && K.rucniKod) { const m = mistoZAdresy; mistoZAdresy = ''; prichod(pozice, m, false); }
-}
-
-// ---------------- moje hry ----------------
-function mojeHry() { try { return JSON.parse(nacti('mojeHry') || '[]'); } catch (e) { return []; } }
-function ulozMojeHry(h) { uloz('mojeHry', JSON.stringify(h)); }
-function pridejHru(kod, nazev, sber) {
-  const h = mojeHry().filter(x => x.kod !== kod);
-  h.unshift({ kod: kod, nazev: nazev, sber: !!sber });
-  ulozMojeHry(h.slice(0, 40));
-  const em = nacti('hracEmail'), tok = nacti('hracToken');
-  if (em && tok) volat('hracHry', em, tok, [kod], []).catch(() => {});
-}
-function zapomenHru(kod) {
-  if (!confirm('Odebrat hru ze seznamu? (K\u00F3d hry p\u016Fjde zadat znovu.)')) return;
-  ulozMojeHry(mojeHry().filter(x => x.kod !== kod));
-  const em = nacti('hracEmail'), tok = nacti('hracToken');
-  if (em && tok) volat('hracHry', em, tok, [], [kod]).catch(() => {});
-  kresliSeznam();
-}
-function kresliSeznam() {
-  const box = $('vSeznam'); box.innerHTML = '';
-  const h = mojeHry();
-  if (!h.length) { box.innerHTML = '\x3Cp style=\x22font-size:16px\x22>Zadejte k\u00F3d hry, nebo naskenujte QR k\u00F3d, kter\u00FD jste dostali.\x3C/p>'; return; }
-  const n = document.createElement('h3'); n.style.margin = '6px 0 4px'; n.textContent = 'Moje hry'; box.appendChild(n);
-  h.forEach(x => {
-    const r = document.createElement('div'); r.className = 'radekHry';
-    const b = document.createElement('button'); b.className = 'hraBtn';
-    const rozehrana = nacti('hra_' + x.kod) ? ' \u00B7 rozehran\u00E1' : '';
-    b.innerHTML = '\x3Cb>' + (x.sber ? '\uD83C\uDFC5' : '\uD83E\uDDED') + '\x3C/b>\x3Cspan>\x3C/span>';
-    b.querySelector('span').textContent = x.nazev || x.kod;
-    const m = document.createElement('small'); m.textContent = x.kod + rozehrana; b.querySelector('span').append(document.createElement('br'), m);
-    b.onclick = () => otevritHru(x.kod, false);
-    const z = document.createElement('button'); z.className = 'druhe x'; z.textContent = '\u2715'; z.title = 'Odebrat'; z.onclick = () => zapomenHru(x.kod);
-    r.append(b, z); box.appendChild(r);
-  });
-}
-function ukazVyber(chyba) {
-  $('uvod').classList.add('hidden');
-  $('vyber').classList.remove('hidden');
-  $('vChyba').textContent = chyba || '';
-  document.title = 'Hra v ter\u00E9nu';
-  kresliSeznam(); eStav();
-  const em = nacti('hracEmail'), tok = nacti('hracToken');
-  if (em && tok) volat('hracHry', em, tok, mojeHry().map(x => x.kod), []).then(r => {
-    const mistni = mojeHry();
-    ulozMojeHry(r.hry.map(x => Object.assign({}, mistni.find(m => m.kod === x.kod) || {}, x)));
-    kresliSeznam();
-  }).catch(e => { if (/vypr\u0161elo/.test(e.message)) { uloz('hracToken', null); eStav(); } });
-}
-function vOtevrit() {
-  const k = $('vKod').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-  if (k) { $('vKod').value = ''; $('vKod').blur(); otevritHru(k, false); }
-}
-function eStav() {
-  const em = nacti('hracEmail'), tok = nacti('hracToken');
-  $('eOdhlasen').classList.toggle('hidden', !!tok); $('ePrihlasen').classList.toggle('hidden', !tok);
-  $('eKdo').textContent = em || '';
-}
-async function eKod() {
-  const em = $('eEmail').value.trim(); $('eZprava').textContent = '';
-  try { await volat('hracKod', em); $('eKrok2').classList.remove('hidden'); $('eZprava').textContent = 'K\u00F3d je odeslan\u00FD, pod\u00EDvejte se do e-mailu (i do spamu).'; }
-  catch (e) { $('eZprava').textContent = e.message; }
-}
-async function eOverit() {
-  const em = $('eEmail').value.trim().toLowerCase();
-  try {
-    const r = await volat('hracOvereni', em, $('eKodVstup').value.trim(), mojeHry().map(x => x.kod));
-    uloz('hracEmail', em); uloz('hracToken', r.token);
-    ulozMojeHry(r.hry); $('eZprava').textContent = '\u2705 Ov\u011B\u0159eno. Hry jsou ulo\u017Een\u00E9.';
-    $('eKrok2').classList.add('hidden'); eStav(); kresliSeznam();
-  } catch (e) { $('eZprava').textContent = e.message; }
-}
-function eOdhlasit() { uloz('hracToken', null); uloz('hracEmail', null); $('eZprava').textContent = 'Odhl\u00E1\u0161eno. Hry v tomto telefonu z\u016Fstaly.'; eStav(); }
-
-/** Odchod ze hry: t\u00FDm z\u016Fst\u00E1v\u00E1 ulo\u017Een\u00FD, hra jde kdykoli otev\u0159\u00EDt znovu ze seznamu. */
-function odejit() {
-  stopGps(); zavriMenu(); zavritOkno(); qrZavrit();
-  tymId = null; cil = null; T = null; S = null; busy = false; sberData = null; rozmStart = null; rozmCil = null;
-  ['panel', 'btnMenu', 'btnTest', 'testPruh', 'rozm', 'uvod'].forEach(id => $(id).classList.add('hidden'));
-  if (mapa) {
-    [mCil, kruh, rozmVrstva, sberVrstva].forEach(v => { if (v) mapa.removeLayer(v); });
-    mCil = null; kruh = null;
-  }
-  uloz('posledniHra', null);
-  if (!V_GOOGLU && history.replaceState) history.replaceState(null, '', location.pathname);
-  K = {};
-  ukazVyber();
-}
-
-// ---------------- QR k\u00F3d ----------------
-let qrProud = null, qrBezi = false;
-async function qrSken() {
-  $('qr').classList.remove('hidden'); $('qrInfo').textContent = 'Spou\u0161t\u00EDm fotoapar\u00E1t\u2026';
-  try {
-    qrProud = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false });
-  } catch (e) {
-    $('qrInfo').textContent = 'Fotoapar\u00E1t v aplikaci nejde spustit. Naskenujte QR k\u00F3d oby\u010Dejn\u00FDm fotoapar\u00E1tem telefonu (otev\u0159e hru s\u00E1m), nebo napi\u0161te k\u00F3d.';
-    return;
-  }
-  const v = $('qrVideo'); v.srcObject = qrProud; await v.play().catch(() => {});
-  $('qrInfo').textContent = 'Hled\u00E1m QR k\u00F3d\u2026';
-  let det = null;
-  if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; } }
-  if (!det && !window.jsQR) {
-    await new Promise(res => { const sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js'; sc.onload = res; sc.onerror = res; document.head.appendChild(sc); });
-  }
-  const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
-  qrBezi = true;
-  const krok = async () => {
-    if (!qrBezi) return;
-    let text = null;
-    try {
-      if (det) { const k = await det.detect(v); if (k.length) text = k[0].rawValue; }
-      else if (window.jsQR && v.videoWidth) {
-        cv.width = v.videoWidth; cv.height = v.videoHeight; cx.drawImage(v, 0, 0);
-        const k = jsQR(cx.getImageData(0, 0, cv.width, cv.height).data, cv.width, cv.height); if (k) text = k.data;
-      }
-    } catch (e) {}
-    if (text) { qrZavrit(); qrVysledek(text); return; }
-    setTimeout(krok, 250);
-  };
-  krok();
-}
-function qrZavrit() {
-  qrBezi = false; $('qr').classList.add('hidden');
-  if (qrProud) { qrProud.getTracks().forEach(t => t.stop()); qrProud = null; }
-}
-/** QR obsahuje odkaz \u2026?hra=KOD(&misto=K\u00D3D), nebo jen k\u00F3d. */
-function qrVysledek(text) {
-  let hra = '', misto = '';
-  try { const u = new URL(text); hra = (u.searchParams.get('hra') || '').toUpperCase(); misto = u.searchParams.get('misto') || ''; }
-  catch (e) { const t = String(text).trim(); if (tymId) misto = t; else hra = t.toUpperCase(); }
-  if (tymId) {
-    if (hra && hra !== K.kod) { if (confirm('QR k\u00F3d pat\u0159\u00ED ke h\u0159e ' + hra + '. P\u0159epnout na ni?')) { odejit(); mistoZAdresy = misto; otevritHru(hra, false); } return; }
-    if (!misto) { toast('Tento QR k\u00F3d neobsahuje k\u00F3d m\u00EDsta.'); return; }
-    if (K.sber) sberPrichod('', null, misto); else prichod(pozice, misto, false);
-    return;
-  }
-  if (!hra) { toast('QR k\u00F3d neobsahuje hru.'); return; }
-  mistoZAdresy = misto;
-  otevritHru(hra.replace(/[^A-Z0-9_-]/g, ''), false);
-}
-
-// ---------------- voln\u00E1 hra: body kolem hr\u00E1\u010De ----------------
-let rozmStart = null, rozmCil = null, rozmRez = 'start', rozmRucne = false, rozmVrstva = null;
-function ukazRozmisteni() {
-  $('rozm').classList.remove('hidden');
-  $('rRadius').value = K.rozmisteniRadius || 150;
-  $('rInfo').textContent = 'Postavte se na voln\u00E9 bezpe\u010Dn\u00E9 m\u00EDsto (louka, h\u0159i\u0161t\u011B, les bez provozu). Stanovi\u0161t\u011B i \u0161patn\u00E1 m\u00EDsta se rozm\u00EDst\u00ED ' +
-    'v kruhu kolem startu. C\u00EDl m\u016F\u017Eete zvolit klepnut\u00EDm do mapy (jinak bude n\u00E1hodn\u011B).';
-  if (K.test) { rozmRucne = true; if (mapa) { rozmStart = mapa.getCenter(); } $('rInfo').textContent += '\n\uD83E\uDDEA Test: start zvolte klepnut\u00EDm do mapy.'; }
-  else { startGps(); drzetObrazovku(); }
-  if (mapa) mapa.on('click', rKlik);
-  rRezim('start'); rKresli();
-}
-function rRezim(r) {
-  rozmRez = r;
-  $('rBtnStart').classList.toggle('zapnuto', r === 'start'); $('rBtnCil').classList.toggle('zapnuto', r === 'cil');
-  if (r === 'start' && !K.test) { rozmRucne = false; if (pozice) rozmStart = L.latLng(pozice.lat, pozice.lng); rKresli(true); }
-}
-function rKlik(e) {
-  if ($('rozm').classList.contains('hidden')) return;
-  if (rozmRez === 'cil') rozmCil = e.latlng; else { rozmStart = e.latlng; rozmRucne = true; }
-  rKresli();
-}
-function rKresli(priblizit) {
-  const R = +$('rRadius').value;
-  $('rR').textContent = R + ' m';
-  if (!mapa) return;
-  if (!rozmRucne && pozice) rozmStart = L.latLng(pozice.lat, pozice.lng);
-  if (rozmVrstva) mapa.removeLayer(rozmVrstva);
-  rozmVrstva = L.layerGroup().addTo(mapa);
-  if (!rozmStart) { $('rStav').textContent = '\u010Cek\u00E1m na polohu GPS\u2026'; $('rGo').disabled = true; return; }
-  L.circle(rozmStart, { radius: R, color: '#2e5a35', weight: 2, dashArray: '6 6', fillOpacity: .07 }).addTo(rozmVrstva);
-  L.marker(rozmStart, { icon: L.divIcon({ className: 'misto', html: '\uD83D\uDFE2', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(rozmVrstva);
-  let ok = true;
-  if (rozmCil) {
-    L.marker(rozmCil, { icon: L.divIcon({ className: 'misto', html: '\uD83C\uDFC1', iconSize: [26, 26], iconAnchor: [6, 24] }) }).addTo(rozmVrstva);
-    L.polyline([rozmStart, rozmCil], { color: '#b8860b', weight: 2, dashArray: '4 6' }).addTo(rozmVrstva);
-    ok = rozmStart.distanceTo(rozmCil) <= R;
-  }
-  $('rStav').textContent = (rozmRucne ? 'Start: zvolen\u00FD v map\u011B' : 'Start: va\u0161e poloha' + (pozice ? ' (p\u0159esnost \u00B1' + Math.round(pozice.acc) + ' m)' : '')) +
-    (rozmCil ? ' \u00B7 c\u00EDl ' + Math.round(rozmStart.distanceTo(rozmCil)) + ' m od startu' + (ok ? '' : ' \u2013 je mimo okruh!') : ' \u00B7 c\u00EDl n\u00E1hodn\u011B');
-  $('rGo').disabled = !ok;
-  if (priblizit || !rKresli.uz) {
-    mapa.fitBounds(L.latLng(rozmStart).toBounds(R * 2.2), { paddingTopLeft: [10, 60], paddingBottomRight: [10, $('rozm').offsetHeight + 10] });
-    rKresli.uz = true;
-  }
-}
-async function rGenerovat() {
-  if (!rozmStart) return;
-  $('rGo').disabled = true; $('rGo').textContent = 'Rozmis\u0165uji\u2026';
-  try {
-    const s = await volat('rozmistitTym', K.kod, tymId, { start: { lat: rozmStart.lat, lng: rozmStart.lng },
-      cil: rozmCil ? { lat: rozmCil.lat, lng: rozmCil.lng } : null, radius: +$('rRadius').value });
-    $('rozm').classList.add('hidden'); if (mapa) { mapa.off('click', rKlik); if (rozmVrstva) mapa.removeLayer(rozmVrstva); }
-    if (mapa) L.circle(rozmStart, { radius: +$('rRadius').value, color: '#2e5a35', weight: 1, dashArray: '4 8', fill: false, interactive: false }).addTo(mapa);
-    spust(s, true);
-  } catch (e) { toast(e.message, 7000); }
-  $('rGo').disabled = false; $('rGo').textContent = '\u2728 Vygenerovat body a za\u010D\u00EDt';
-}
-
-// ---------------- sb\u011Br m\u00EDst ----------------
-let sberData = null, sberVrstva = null, sberZnacky = {}, sberVybrane = null, sberRucne = false, sberPosledni = {};
-function spustSber(s) {
-  sberData = { sebrano: s.sebrano || [], vysledek: s.vysledek || null };
-  $('panel').classList.remove('hidden');
-  $('sipka').style.display = K.test ? 'none' : '';
-  if (K.test) { $('vzd').textContent = '\uD83E\uDDEA Test'; $('smer').textContent = 'Klepn\u011Bte na m\u00EDsto v map\u011B \u2192 Otev\u0159\u00EDt (test)'; $('smer').classList.remove('hidden'); }
-  sberKresli();
-  if (mapa && K.mista.length) mapa.fitBounds(K.mista.map(m => [m.lat, m.lng]), { padding: [50, 50], maxZoom: 16 });
-  if (!K.test) { startGps(); zapnoutKompas(); drzetObrazovku(); }
-  sberCilAuto();
-  if (mistoZAdresy) { const m = mistoZAdresy; mistoZAdresy = ''; sberPrichod('', null, m); }
-}
-function sberKresli() {
-  if (!mapa) return;
-  if (sberVrstva) mapa.removeLayer(sberVrstva);
-  sberVrstva = L.layerGroup().addTo(mapa); sberZnacky = {};
-  K.mista.forEach(m => {
-    const ma = sberData.sebrano.indexOf(m.id) >= 0;
-    const z = L.marker([m.lat, m.lng], { icon: L.divIcon({ className: 'misto' + (sberVybrane === m.id ? ' vybrane' : ''), html: ma ? '\u2705' : '\uD83D\uDCCD',
-      iconSize: [30, 30], iconAnchor: [15, 28] }) }).addTo(sberVrstva);
-    z.bindPopup(() => sberPopup(m)); sberZnacky[m.id] = z;
-    if (sberVybrane === m.id) L.circle([m.lat, m.lng], { radius: m.radius, color: '#c62828', weight: 2, fillOpacity: .1, interactive: false }).addTo(sberVrstva);
-  });
-  $('napoveda').textContent = '\uD83C\uDFC5 ' + sberData.sebrano.length + ' / ' + K.sberCil + (sberVybrane ? ' \u00B7 ' + (K.mista.find(m => m.id === sberVybrane) || {}).nazev : '');
-}
-function sberPopup(m) {
-  const d = document.createElement('div');
-  const ma = sberData.sebrano.indexOf(m.id) >= 0;
-  const h = document.createElement('b'); h.textContent = (ma ? '\u2705 ' : '') + m.nazev; d.appendChild(h);
-  if (m.obrazek) { const i = document.createElement('img'); i.src = obrUrl(m.obrazek); i.className = 'obrazek'; i.style.marginTop = '6px'; d.appendChild(i); }
-  if (m.popis) { const p = document.createElement('div'); p.style.whiteSpace = 'pre-line'; p.style.margin = '6px 0'; p.textContent = m.popis; d.appendChild(p); }
-  const b = document.createElement('button'); b.textContent = '\uD83E\uDDED Navigovat sem';
-  b.onclick = () => { sberVybrane = m.id; sberRucne = true; mapa.closePopup(); sberKresli(); sberNastavCil(); };
-  if (!ma) d.appendChild(b);
-  if (K.test && !ma) { const t = document.createElement('button'); t.textContent = '\uD83E\uDDEA Otev\u0159\u00EDt (test)'; t.style.background = '#6a1b9a'; t.onclick = () => { mapa.closePopup(); sberPrichod(m.id, null, '', true); }; d.appendChild(t); }
-  return d;
-}
-function sberNastavCil(bezKresleni) {
-  const m = K.mista.find(x => x.id === sberVybrane);
-  cil = m ? { id: m.id, lat: m.lat, lng: m.lng, radius: m.radius } : null;
-  prvniZoom = false;
-  if (!m) { $('vzd').textContent = '\uD83C\uDFC6'; $('smer').textContent = 'V\u0161echna m\u00EDsta m\u00E1te!'; return; }
-  if (!bezKresleni) prekreslit();
-}
-/** Bez ru\u010Dn\u00EDho v\u00FDb\u011Bru nav\u00E1d\u00ED \u0161ipka na nejbli\u017E\u0161\u00ED nesebran\u00E9 m\u00EDsto. */
-function sberCilAuto(bezKresleni) {
-  if (sberRucne && sberVybrane && sberData.sebrano.indexOf(sberVybrane) < 0) return;
-  const zbyva = K.mista.filter(m => sberData.sebrano.indexOf(m.id) < 0);
-  if (!zbyva.length) { sberVybrane = null; sberKresli(); sberNastavCil(); return; }
-  let nej = zbyva[0];
-  if (pozice) nej = zbyva.reduce((a, m) => vzdalenost(pozice.lat, pozice.lng, m.lat, m.lng) < vzdalenost(pozice.lat, pozice.lng, a.lat, a.lng) ? m : a, zbyva[0]);
-  if (nej.id !== sberVybrane || !cil) { sberVybrane = nej.id; sberRucne = false; sberKresli(); sberNastavCil(bezKresleni); }
-}
-function sberKontrola() {        // vol\u00E1 se p\u0159i ka\u017Ed\u00E9 poloze: jsem u n\u011Bkter\u00E9ho nesebran\u00E9ho m\u00EDsta?
-  if (busy || !pozice) return;
-  for (const m of K.mista) {
-    if (sberData.sebrano.indexOf(m.id) >= 0) continue;
-    if (vzdalenost(pozice.lat, pozice.lng, m.lat, m.lng) <= m.radius + Math.min(pozice.acc, K.tolerance) && Date.now() - (sberPosledni[m.id] || 0) > 15000) {
-      sberPosledni[m.id] = Date.now(); sberPrichod(m.id, pozice, ''); return;
-    }
-  }
-}
-async function sberPrichod(id, poz, kod, test) {
-  if (busy) return;
-  busy = true;
-  try {
-    const r = await volat('sberNavsteva', K.kod, tymId, id, poz, kod || '', !!test);
-    if (!r.ok) { busy = false; toast(r.zprava); return; }
-    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-    if (r.typ === 'uz') { busy = false; toast('\u201E' + r.nazev + '\u201C u\u017E ve sb\u00EDrce m\u00E1te.'); return; }
-    if (r.typ === 'otazka') { oknoOtazky(r.nazev, r.text, r.odpovedi, i => sberOdpovedet(r.id, i), { obrazek: r.obrazek }); return; }
-    sberRazitko(r);
-  } catch (e) { busy = false; toast(e.message); }
-}
-async function sberOdpovedet(id, i) {
-  document.querySelectorAll('#oTlacitka button').forEach(b => b.disabled = true);
-  try {
-    const r = await volat('sberOdpoved', K.kod, tymId, id, i);
-    if (r.typ === 'spatne') {
-      if (navigator.vibrate) navigator.vibrate([300, 100, 300]);
-      toast('\u274C ' + r.text, 3000);
-      document.querySelectorAll('#oTlacitka button').forEach(b => b.disabled = false);
-      return;
-    }
-    if (r.typ === 'uz') { zavritOkno(); return; }
-    sberRazitko(r);
-  } catch (e) { zavritOkno(); toast(e.message); }
-}
-function sberRazitko(r) {
-  sberData.sebrano = r.sebrano;
-  if (r.vysledek) sberData.vysledek = r.vysledek;
-  sberRucne = false; sberKresli(); sberCilAuto();
-  const obsah = document.createElement('div');
-  const raz = document.createElement('div'); raz.style.cssText = 'font-size:70px;text-align:center;line-height:1.1'; raz.textContent = '\uD83C\uDFC5'; obsah.appendChild(raz);
-  const p = document.createElement('p'); p.style.textAlign = 'center';
-  p.textContent = (r.text || '') + '\n\nSb\u00EDrka: ' + r.sebrano.length + ' / ' + r.cil; obsah.appendChild(p);
-  if (r.splneno) { okno('\uD83C\uDFC6 ' + (r.zpravaSplneno || 'Sb\u00EDrka je kompletn\u00ED!'), '', [{ t: 'Sb\u00EDrat d\u00E1l', f: zavritOkno }], vysledekObsah(r.vysledek)); return; }
-  okno(r.nazev, '', [{ t: 'Pokra\u010Dovat', f: zavritOkno }], obsah);
-}
-function ukazSbirku() {
-  const d = document.createElement('div'); d.className = 'sbirka';
-  K.mista.forEach(m => { const x = document.createElement('div'); x.textContent = (sberData.sebrano.indexOf(m.id) >= 0 ? '\u2705 ' : '\u2B1C ') + m.nazev; d.appendChild(x); });
-  if (sberData.vysledek) d.appendChild(vysledekObsah(sberData.vysledek));
-  okno('\uD83C\uDFC5 Moje sb\u00EDrka: ' + sberData.sebrano.length + ' / ' + K.sberCil, '', [{ t: 'Zav\u0159\u00EDt', cls: 'druhe', f: zavritOkno }], d);
-}
-
-// ---------------- obr\u00E1zky a okno ot\u00E1zky ----------------
-/** Odkaz na obr\u00E1zek; sd\u00EDlen\u00FD soubor z Disku Google p\u0159evede na p\u0159\u00EDm\u00FD n\u00E1hled. */
-function obrUrl(u) {
-  u = String(u || '').trim();
-  const m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);
-  return m ? 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w1000' : u;
-}
-const jeObrazek = t => /^https?:\/\/\S+$/i.test(String(t || '').trim());
-function oknoOtazky(nazev, text, odpovedi, pri, x) {
-  x = x || {};
-  const odp = odpovedi.slice().sort(() => Math.random() - .5);
-  const BARVY_ODP = ['#1e88e5', '#fb8c00', '#8e24aa', '#00897b'];
-  let uv = null;
-  if (x.uvitani) { uv = document.createElement('div'); uv.className = 'uvitani'; uv.textContent = x.uvitani; }
-  const pred = document.createElement('div');
-  if (x.uvod) { const u = document.createElement('div'); u.className = 'uvodText'; u.textContent = x.uvod; pred.appendChild(u); }
-  if (x.obrazek) { const i = document.createElement('img'); i.className = 'obrazek'; i.src = obrUrl(x.obrazek); i.alt = ''; pred.appendChild(i); }
-  okno('\u2753 ' + (nazev || 'Ot\u00E1zka'), text, odp.map((a, k) => ({ t: a.text, cls: 'odp', barva: BARVY_ODP[k % 4], f: () => pri(a.i) })), null, uv, pred);
-  busy = true;
-}
-
-// ---------------- mapa ----------------
-function initMapa() {
-  if (mapa) return;
-  mapa = L.map('mapa', { zoomControl: false }).setView([49.82, 15.47], 7);
-  if (K.mapyKey) {
-    const url = t => 'https://api.mapy.com/v1/maptiles/' + t + '/256/{z}/{x}/{y}?apikey=' + encodeURIComponent(K.mapyKey);
-    const atr = '\x3Ca href=\x22https://api.mapy.com/copyright\x22 target=\x22_blank\x22>&copy; Seznam.cz a.s. a dal\u0161\u00ED\x3C/a>';
-    vrstvy.turisticka = L.tileLayer(url('outdoor'), { maxZoom: 19, attribution: atr });
-    vrstvy.zakladni = L.tileLayer(url('basic'), { maxZoom: 19, attribution: atr });
-    vrstvy.letecka = L.layerGroup([
-      L.tileLayer(url('aerial'), { maxZoom: 19, attribution: atr }),
-      L.tileLayer(url('names-overlay'), { maxZoom: 19 })
-    ]);
-    const Logo = L.Control.extend({
-      options: { position: 'bottomleft' },
-      onAdd: () => {
-        const a = L.DomUtil.create('a');
-        a.href = 'https://mapy.com/'; a.target = '_blank';
-        a.innerHTML = '\x3Cimg src=\x22https://api.mapy.com/img/api/logo.svg\x22 alt=\x22Mapy.com\x22 style=\x22height:22px\x22>';
-        L.DomEvent.disableClickPropagation(a);
-        return a;
-      }
-    });
-    logoMapy = new Logo();
-  } else {
-    ['v-turisticka', 'v-zakladni', 'v-letecka'].forEach(id => $(id).classList.add('hidden'));   // bez kl\u00ED\u010De jen standardn\u00ED mapa
-  }
-  vrstvy.osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '\u00A9 OpenStreetMap' });
-  nastavVrstvu(nacti('mapa') || K.mapa || 'turisticka');
-}
-
-let logoMapy = null;
-function nastavVrstvu(typ) {
-  if (!mapa) return;
-  if (!vrstvy[typ]) typ = vrstvy.turisticka ? 'turisticka' : 'osm';
-  if (aktVrstva) mapa.removeLayer(aktVrstva);
-  aktVrstva = vrstvy[typ].addTo(mapa);
-  if (logoMapy) { if (typ === 'osm') logoMapy.remove(); else logoMapy.addTo(mapa); }   // logo Mapy.com jen u jejich map
-  uloz('mapa', typ);
-  ['turisticka', 'zakladni', 'letecka', 'osm'].forEach(t => $('v-' + t).classList.toggle('aktivni', t === typ));
-}
-
-// popis sm\u011Bru (sever / oto\u010Dte se\u2026) \u2013 voliteln\u011B v menu
-let zobrazitPopis = nacti('popis') === '1';
-function nastavPopis(ano) { zobrazitPopis = ano; uloz('popis', ano ? '1' : '0'); otocSipku(); }
-
-function najdiMe() {
-  zavriMenu();
-  if (pozice && mapa) mapa.setView([pozice.lat, pozice.lng], 18); else toast('Polohu zat\u00EDm nezn\u00E1m.');
-}
-
-function nastavCil(c) {
-  cil = c;
-  $('napoveda').textContent = c.napoveda || '';
-  if (mapa && mCil) { mapa.removeLayer(mCil); mapa.removeLayer(kruh); mCil = null; }
-  if (mapa && K.zobrazitCil && c.lat != null) {
-    mCil = L.marker([c.lat, c.lng]).addTo(mapa);
-    kruh = L.circle([c.lat, c.lng], { radius: c.radius, color: '#c62828', weight: 2, fillOpacity: .12 }).addTo(mapa);
-  }
-  prvniZoom = true;
-  if (K.test) {
-    $('vzd').textContent = '\uD83E\uDDEA Test';
-    $('smer').classList.remove('hidden');
-    $('smer').textContent = 'P\u0159esun na dal\u0161\u00ED stanovi\u0161t\u011B\u2026';
-    if (mapa && c.lat != null) mapa.setView([c.lat, c.lng], 17);
-    return;
-  }
-  prekreslit();
-}
-
-// ================= Testovac\u00ED re\u017Eim: hra b\u011B\u017E\u00ED v telefonu =================
-// Cel\u00E1 hra je na\u010Dten\u00E1 p\u0159edem (T), stav t\u00FDmu (S) ur\u010Duje telefon a na pozad\u00ED ho pos\u00EDl\u00E1 serveru.
-let T = null, S = null, testCeka = [], testOdesila = null;
-function testPrichod() { if (T && !busy) testOtevri(); }
-const tTrasa = () => T.body.filter(b => ['otazka', 'info', 'cil'].indexOf(b.Typ) >= 0);
-const tPrvni = () => tTrasa()[0];
-
-// kroky se sb\u00EDraj\u00ED a odch\u00E1zej\u00ED hromadn\u011B: jedno vol\u00E1n\u00ED serveru nese v\u0161e, co se mezit\u00EDm nast\u0159\u00E1dalo
-function tSync(akce, bod, detail) {
-  testCeka.push({ akce: akce, bod: bod, detail: detail || '' });
-  tOdeslat();
-}
-function tOdeslat() {
-  if (testOdesila || !testCeka.length) return testOdesila || Promise.resolve();
-  const davka = testCeka.splice(0), stav = Object.assign({}, S);
-  testOdesila = volat('testKrok', K.kod, tymId, stav, davka).catch(() => {})
-    .then(() => { testOdesila = null; return tOdeslat(); });
-  return testOdesila;
-}
-function tDalsi(b) {
-  const v = String(b.DalsiSpravne || '').trim();
-  if (v.toUpperCase() === 'CIL') return 'CIL';
-  if (v) return v;
-  const tr = tTrasa(), i = tr.findIndex(x => x.ID === b.ID);
-  return tr[i + 1] ? tr[i + 1].ID : 'CIL';
-}
-function tSpatny(b, vynech) {
-  const spec = b.Typ === 'otazka' ? String(b.DalsiSpatne || '').trim() : '';
-  let k;
-  if (spec && spec.toUpperCase() !== 'AUTO') k = spec.split(/[,; ]+/).map(id => T.mapa[id]).filter(Boolean);
-  else {
-    const sp = T.body.filter(x => x.Typ === 'spatny' && vynech.indexOf(x.ID) < 0 && x.ID !== b.ID);
-    const sg = sp.filter(x => x.Lat != null);
-    if (sg.length && b.Lat != null) {
-      sg.sort((x, y) => vzdalenost(b.Lat, b.Lng, x.Lat, x.Lng) - vzdalenost(b.Lat, b.Lng, y.Lat, y.Lng));
-      k = sg.slice(0, T.nast.PocetNejblizsich);
-    } else k = sp;
-  }
-  return k.length ? k[Math.floor(Math.random() * k.length)] : null;
-}
-function tPocet(v) {
-  const c = (String(v || '').match(/\d+/g) || []).map(Number);
-  if (!c.length) return 1;
-  if (c.length === 1) return c[0];
-  const a = Math.min(c[0], c[1]), z = Math.max(c[0], c[1]);
-  return a + Math.floor(Math.random() * (z - a + 1));
-}
-function tVedlejsi(b) {
-  if (b.odpovedi.length >= 2 && b.Spravne) return b;
-  const zas = T.body.filter(x => x.Typ === 'vedlejsi' && x.odpovedi.length >= 2 && x.Spravne);
-  if (!zas.length) return null;
-  const pouz = String(S.PouziteVedlejsi || '').split(',');
-  let vol = zas.filter(x => pouz.indexOf(x.ID) < 0);
-  if (!vol.length) { vol = zas; S.PouziteVedlejsi = ''; }
-  return vol[Math.floor(Math.random() * vol.length)];
-}
-/** Ot\u00E1zka stanovi\u0161t\u011B v testu: vlastn\u00ED, jinak n\u00E1hodn\u00E1 ze z\u00E1sobn\u00EDku (Typ nahodna), p\u0159id\u011Blen\u00E1 natrvalo. */
-function tOtazkaBodu(b) {
-  if (b.odpovedi.length >= 2 && b.Spravne) return b;
-  const zas = T.body.filter(x => x.Typ === 'nahodna' && x.odpovedi.length >= 2 && x.Spravne);
-  if (!zas.length) return b;
-  let m = {}; try { m = JSON.parse(S.Prirazene || '{}') || {}; } catch (e) {}
-  if (m[b.ID] && T.mapa[m[b.ID]]) return T.mapa[m[b.ID]];
-  const pouz = Object.keys(m).map(k => m[k]);
-  let vol = zas.filter(x => pouz.indexOf(x.ID) < 0); if (!vol.length) vol = zas;
-  const q = vol[Math.floor(Math.random() * vol.length)];
-  m[b.ID] = q.ID; S.Prirazene = JSON.stringify(m);
-  return q;
-}
-function tCil(b) {
-  const c = { id: b.ID, lat: b.Lat, lng: b.Lng, radius: b.Radius || 10, napoveda: b.Napoveda || '' };
-  nastavCil(c);
-}
-
-/** P\u0159\u00EDchod na aktu\u00E1ln\u00ED bod \u2013 okam\u017Eit\u011B, bez serveru. */
-function testOtevri() {
-  zavritOkno();
-  const b = T.mapa[S.Aktualni];
-  if (!b) { toast('Bod ' + S.Aktualni + ' ve h\u0159e chyb\u00ED.'); return; }
-  tCil(b);
-  if (b.Typ === 'otazka') {
-    tSync('p\u0159\u00EDchod (test)', b.ID);
-    const q = tOtazkaBodu(b), start = b.ID === tPrvni().ID;
-    oknoOtazky(b.Nazev || q.Nazev, q.Text, q.odpovedi, i => testOdpoved(b, q, i),
-               { uvitani: start ? T.nast.UvitaniStart : '', uvod: start ? T.uvod : '', obrazek: q.Obrazek });
-    return;
-  }
-  if (b.Typ === 'spatny') {
-    if ((Number(S.Odbocka) || 0) > 0) {
-      let q = S.VedlejsiOtazka ? T.mapa[S.VedlejsiOtazka] : null;
-      if (!q) {
-        q = tVedlejsi(b);
-        if (q) { S.VedlejsiOtazka = q.ID; if (q !== b) S.PouziteVedlejsi = String(S.PouziteVedlejsi || '').split(',').filter(Boolean).concat(q.ID).join(','); }
-      }
-      if (q) {
-        tSync('p\u0159\u00EDchod (test)', b.ID);
-        oknoOtazky(q === b ? '' : q.Nazev, q.Text, q.odpovedi, i => testNavic(b, q, i), { obrazek: q.Obrazek });
-        return;
-      }
-    }
-    const zpet = S.PosledniOtazka || tPrvni().ID;
-    Object.assign(S, { Aktualni: zpet, Odbocka: 0, OdbockaBody: '', VedlejsiOtazka: '' });
-    tSync('p\u0159\u00EDchod (test)', b.ID);
-    okno('\u270B Tudy ne!', T.nast.ZpravaSpatne, [{ t: 'Pokra\u010Dovat', f: testOtevri }]);
-    return;
-  }
-  if (b.Typ === 'cil') { testKonec(b.ID, b.Text); return; }
-  const d = tDalsi(b);                                   // start bez ot\u00E1zky (info)
-  if (d === 'CIL') { testKonec(b.ID, b.Text); return; }
-  S.Aktualni = d; tSync('p\u0159\u00EDchod (test)', b.ID);
-  okno(b.Nazev || 'Informace', b.Text, [{ t: 'Pokra\u010Dovat', f: testOtevri }]);
-}
-
-function testOdpoved(b, q, i) {
-  const p = 'ABCD'[i], ok = p === q.Spravne;
-  const odp = q.odpovedi.find(a => a.i === i);
-  if (ok) {
-    const d = tDalsi(b);
-    if (d === 'CIL') { tSync('odpov\u011B\u010F \u2713', b.ID, p + ': ' + odp.text); testKonec(b.ID, ''); return; }
-    S.Aktualni = d;
-    tSync('odpov\u011B\u010F \u2713', b.ID, p + ': ' + odp.text);
-  } else {
-    S.Chyby = (Number(S.Chyby) || 0) + 1;
-    const s = tSpatny(b, []);
-    if (s) Object.assign(S, { Aktualni: s.ID, PosledniOtazka: b.ID, Odbocka: tPocet(T.nast.OtazekNaSpatneCeste), OdbockaBody: s.ID, VedlejsiOtazka: '' });
-    tSync('odpov\u011B\u010F \u2717', b.ID, p + ': ' + odp.text);
-  }
-  toast(T.nast.ZpravaPoOdpovedi, 1200);
-  testOtevri();                                          // dal\u0161\u00ED bod hned, bez \u010Dek\u00E1n\u00ED
-}
-
-function testNavic(b, q, i) {
-  const p = 'ABCD'[i], ok = p === q.Spravne;
-  const sp = q.odpovedi.find(a => 'ABCD'[a.i] === q.Spravne);
-  tSync(ok ? 'ot\u00E1zka nav\u00EDc \u2713' : 'ot\u00E1zka nav\u00EDc \u2717', b.ID, (q === b ? '' : q.ID + ' ') + p);
-  const nadpis = ok ? '\u2705 Spr\u00E1vn\u011B!' : '\u274C \u0160patn\u011B';
-  const text = ok ? 'Tuhle ot\u00E1zku jste zodpov\u011Bd\u011Bli spr\u00E1vn\u011B.' : 'Tuhle ot\u00E1zku jste zodpov\u011Bd\u011Bli \u0161patn\u011B. Spr\u00E1vn\u00E1 odpov\u011B\u010F je: ' + (sp ? sp.text : '') + '.';
-  const zbyva = (Number(S.Odbocka) || 1) - 1;
-  if (zbyva > 0) {
-    const nav = String(S.OdbockaBody || '').split(',').filter(Boolean);
-    const s = tSpatny(b, nav);
-    if (s) {
-      Object.assign(S, { Aktualni: s.ID, Odbocka: zbyva, OdbockaBody: nav.concat(s.ID).join(','), VedlejsiOtazka: '' });
-      tSync('', '');
-      okno(nadpis, text + '\n\n\u0160ipka v\u00E1s te\u010F vede na dal\u0161\u00ED m\u00EDsto.', [{ t: 'Pokra\u010Dovat', f: testOtevri }]);
-      return;
-    }
-  }
-  Object.assign(S, { Aktualni: S.PosledniOtazka || tPrvni().ID, Odbocka: 0, OdbockaBody: '', VedlejsiOtazka: '' });
-  tSync('', '');
-  okno(nadpis, text + '\n\n' + T.nast.ZpravaSpatne, [{ t: 'Pokra\u010Dovat', f: testOtevri }]);
-}
-
-async function testKonec(bodId, text) {
-  okno('\uD83C\uDFC1 C\u00EDl', 'Ukl\u00E1d\u00E1m v\u00FDsledek\u2026', []);
-  while (testOdesila) await testOdesila;
-  try {
-    const r = await volat('testKrok', K.kod, tymId, S, testCeka.splice(0).concat([{ akce: '', bod: bodId, text: text || '' }]), true);
-    zavritOkno();
-    ukazCil(r.vysledek, r.text || T.nast.ZpravaCil);
-  } catch (e) { toast(e.message, 8000); }
-}
-
-// ---------------- GPS ----------------
-function startGps() {
-  if (!navigator.geolocation) { $('smer').textContent = 'Telefon nepodporuje GPS.'; return; }
-  if (watchId !== null) return;
-  watchId = navigator.geolocation.watchPosition(p => {
-    pozice = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy };
-    try { posliPolohu(); } catch (e) {}
-    if (K.sber && sberData) { sberCilAuto(true); sberKontrola(); }
-    if (!$('rozm').classList.contains('hidden')) rKresli();
-    if (zdrojKurzu !== 'kompas' && p.coords.heading != null && !isNaN(p.coords.heading) && p.coords.speed > 0.7) {
-      kurz = p.coords.heading; zdrojKurzu = 'gps';
-    }
-    prekreslit();
-  }, err => {
-    $('smer').textContent = 'Poloha nen\u00ED dostupn\u00E1 \u2013 povolte ji v nastaven\u00ED prohl\u00ED\u017Ee\u010De.';
-  }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 20000 });
-}
-// pr\u016Fb\u011B\u017En\u00FD z\u00E1znam trasy do logu (pro mapu postupu v administraci)
-let posledniOdeslana = null;
-function posliPolohu() {
-  if (!K.zaznamTrasy || !tymId || !pozice || $('panel').classList.contains('hidden')) return;
-  const ted = Date.now();
-  if (posledniOdeslana) {
-    const dt = ted - posledniOdeslana.cas;
-    const d = vzdalenost(pozice.lat, pozice.lng, posledniOdeslana.lat, posledniOdeslana.lng);
-    if (!((d >= K.zaznamMetru && dt >= 10000) || dt >= 60000)) return;
-  }
-  posledniOdeslana = { lat: pozice.lat, lng: pozice.lng, cas: ted };
-  volat('poloha', K.kod, tymId, pozice).catch(() => {});
-}
-
-function stopGps() { if (watchId !== null) navigator.geolocation.clearWatch(watchId); watchId = null; }
-
-function prekreslit() {
-  if (!pozice) return;
-  if (mapa && !mJa) mJa = L.circleMarker([pozice.lat, pozice.lng], { radius: 9, color: '#fff', weight: 3, fillColor: '#1565c0', fillOpacity: 1 }).addTo(mapa);
-  if (mJa) mJa.setLatLng([pozice.lat, pozice.lng]);
-  if (!cil) return;
-  if (cil.lat == null) { $('vzd').textContent = '?'; $('smer').textContent = 'Stanovi\u0161t\u011B nem\u00E1 sou\u0159adnice.'; return; }
-
-  const d = vzdalenost(pozice.lat, pozice.lng, cil.lat, cil.lng);
-  azimutCile = azimut(pozice.lat, pozice.lng, cil.lat, cil.lng);
-  $('vzd').textContent = d < 1000 ? Math.round(d) + ' m' : (d / 1000).toFixed(1).replace('.', ',') + ' km';
-  otocSipku();
-
-  if (prvniZoom && mapa) {
-    mapa.fitBounds([[pozice.lat, pozice.lng], [cil.lat, cil.lng]], { padding: [60, 60], maxZoom: 18 });
-    prvniZoom = false;
-  }
-  if (!K.sber && !busy && d <= cil.radius + Math.min(pozice.acc, K.tolerance) && Date.now() - posledniAuto > 8000) {
-    posledniAuto = Date.now();
-    prichod(pozice, '', true);
-  }
-}
-
-// ---------------- hra ----------------
-async function prichod(poz, kod, tiche, test, naStartu) {
-  if (busy) return;
-  busy = true;
-  try {
-    const r = await volat('dorazil', K.kod, tymId, poz, kod, !!test, !!naStartu);
-    if (!r.ok) { busy = false; if (!tiche) toast(r.zprava); return; }
-    if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-    if (r.typ === 'otazka') {
-      oknoOtazky(r.nazev, r.text, r.odpovedi, i => odpovedet(r.id, i), { uvitani: r.uvitani, uvod: r.uvod, obrazek: r.obrazek });
-    } else if (r.typ === 'zprava') {
-      okno(r.nadpis, r.text, [{ t: 'Pokra\u010Dovat', f: () => { zavritOkno(); nastavCil(r.cil); } }]);
-    } else if (r.typ === 'cil') {
-      ukazCil(r.vysledek, r.text);
-    }
-  } catch (e) { busy = false; toast(e.message); }
-}
-
-async function odpovedet(bodId, i) {
-  document.querySelectorAll('#oTlacitka button').forEach(b => b.disabled = true);
-  try {
-    const r = await volat('odpovedet', K.kod, tymId, bodId, i, pozice);
-    zavritOkno();
-    if (r.typ === 'cil') { ukazCil(r.vysledek, r.text); return; }
-    if (r.typ === 'vysledek') {          // ot\u00E1zka na \u0161patn\u00E9 cest\u011B: v\u00FDsledek a kam d\u00E1l
-      if (navigator.vibrate) navigator.vibrate(r.spravne ? 150 : [300, 100, 300]);
-      okno(r.nadpis, r.text, [{ t: 'Pokra\u010Dovat', f: () => { zavritOkno(); nastavCil(r.cil); } }]);
-      busy = true;
-      return;
-    }
-    nastavCil(r.cil);
-    toast(r.zprava);
-  } catch (e) { zavritOkno(); toast(e.message); }
-}
-
-function zadatKod() {
-  const k = $('rucniKod').value.trim();
-  if (!k) return;
-  $('rucniKod').value = ''; $('rucniKod').blur();
-  zavriMenu();
-  if (K.sber) sberPrichod('', null, k); else prichod(pozice, k, false);
-}
-
-async function ukoncitHru() {
-  if (!confirm('Opravdu chcete hru ukon\u010Dit? Pak u\u017E nep\u016Fjde pokra\u010Dovat.')) return;
-  try {
-    await volat('ukoncit', K.kod, tymId);
-    zavriMenu(); stopGps();
-    $('panel').classList.add('hidden');
-    $('btnTest').classList.add('hidden');
-    sberData = null; if (sberVrstva && mapa) mapa.removeLayer(sberVrstva);
-    okno('Hra ukon\u010Dena', 'D\u011Bkujeme za hru!', [{ t: '\uD83C\uDFE0 Moje hry', cls: 'druhe', f: odejit }]);
-  } catch (e) { toast(e.message); }
-}
-
-function ukazCil(v, text) {
-  stopGps();
-  $('btnTest').classList.add('hidden');
-  $('panel').classList.add('hidden');
-  busy = true;
-  okno('\uD83C\uDFC6 Jste v c\u00EDli!', text || '', [{ t: '\uD83C\uDFE0 Moje hry', cls: 'druhe', f: odejit }], vysledekObsah(v));
-}
-
-function vysledekObsah(v) {
-  const obsah = document.createElement('div');
-  if (v) {
-    const p = document.createElement('p');
-    p.textContent = '\u23F1 \u010Cas: ' + v.cas + '\n\u274C \u0160patn\u00FDch odpov\u011Bd\u00ED: ' + v.chyby +
-      (v.poradi ? '\n\uD83C\uDFC5 Po\u0159ad\u00ED: ' + v.poradi + '. z ' + v.celkem + ' t\u00FDm\u016F v c\u00EDli' : '') +
-      (v.hraje ? '\n\uD83D\uDEB6 Je\u0161t\u011B hraje: ' + v.hraje : '') + (v.test ? '\n\uD83E\uDDEA Testovac\u00ED t\u00FDm \u2013 do po\u0159ad\u00ED ostatn\u00EDch se nepo\u010D\u00EDt\u00E1.' : '');
-    obsah.appendChild(p);
-    if (v.tabulka && v.tabulka.length) {
-      const tab = document.createElement('table');
-      tab.innerHTML = '\x3Ctr>\x3Cth>#\x3C/th>\x3Cth>T\u00FDm\x3C/th>\x3Cth>\u010Cas\x3C/th>\x3Cth>Chyby\x3C/th>\x3C/tr>';
-      v.tabulka.forEach(x => {
-        const tr = document.createElement('tr');
-        if (x.ja) tr.className = 'ja';
-        [x.poradi + '.', x.nazev, x.cas, x.chyby].forEach(h => { const td = document.createElement('td'); td.textContent = h; tr.appendChild(td); });
-        tab.appendChild(tr);
-      });
-      obsah.appendChild(tab);
-    }
-  }
-  return obsah;
-}
-
-// ---------------- okna a menu ----------------
-function okno(nadpis, text, tlacitka, obsah, hlavicka, pred) {
-  const stara = document.querySelector('#okno .uvitani'); if (stara) stara.remove();
-  if (hlavicka) $('okno').querySelector('.box').prepend(hlavicka);
-  $('oNadpis').textContent = nadpis || '';
-  $('oPred').innerHTML = ''; if (pred) $('oPred').appendChild(pred);
-  $('oText').textContent = text || '';
-  $('oText').classList.toggle('hidden', !text);
-  const o = $('oObsah'); o.innerHTML = ''; if (obsah) o.appendChild(obsah);
-  const box = $('oTlacitka'); box.innerHTML = '';
-  tlacitka.forEach(x => {
-    const b = document.createElement('button');
-    if (x.cls === 'odp' && jeObrazek(x.t)) { const i = document.createElement('img'); i.src = obrUrl(x.t); i.alt = 'obr\u00E1zek'; b.appendChild(i); }
-    else b.textContent = x.t;
-    if (x.cls) b.className = x.cls; if (x.barva) b.style.background = x.barva; b.onclick = x.f;
-    box.appendChild(b);
-  });
-  $('okno').classList.remove('hidden');
-}
-function zavritOkno() { $('okno').classList.add('hidden'); busy = false; }
-function otevriMenu() { $('menu').classList.remove('hidden'); }
-function zavriMenu() { $('menu').classList.add('hidden'); }
-
-// ---------------- kompas ----------------
-let kurz = null, zdrojKurzu = null, azimutCile = null, natoceni = 0, cekaSnimek = false, posluchac = false;
-
-async function zapnoutKompas() {
-  try {
-    if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      const s = await DeviceOrientationEvent.requestPermission();
-      if (s === 'denied') throw new Error('zam\u00EDtnuto');
-    }
-    if (!posluchac) {
-      window.addEventListener('deviceorientationabsolute', naOrientaci, true);
-      window.addEventListener('deviceorientation', naOrientaci, true);
-      posluchac = true;
-    }
-    $('btnKompas').classList.add('hidden');
-    // kdy\u017E kompas do 3 s nic nehl\u00E1s\u00ED a prohl\u00ED\u017Ee\u010D um\u00ED \u017E\u00E1dat o povolen\u00ED (iPhone), nab\u00EDdnout tla\u010D\u00EDtko
-    setTimeout(() => {
-      if (zdrojKurzu !== 'kompas' && !K.test && typeof DeviceOrientationEvent !== 'undefined' &&
-          typeof DeviceOrientationEvent.requestPermission === 'function') $('btnKompas').classList.remove('hidden');
-    }, 3000);
-  } catch (e) {
-    $('btnKompas').classList.remove('hidden');   // iPhone po obnoven\u00ED str\u00E1nky pot\u0159ebuje klepnut\u00ED
-  }
-}
-
-function naOrientaci(e) {
-  let h = null;
-  if (typeof e.webkitCompassHeading === 'number') h = e.webkitCompassHeading;
-  else if (e.absolute && typeof e.alpha === 'number') h = 360 - e.alpha;
-  if (h === null) return;
-  const uhel = (screen.orientation && screen.orientation.angle) || window.orientation || 0;
-  kurz = (h + uhel + 360) % 360; zdrojKurzu = 'kompas';
-  $('btnKompas').classList.add('hidden');
-  if (!cekaSnimek) { cekaSnimek = true; requestAnimationFrame(() => { cekaSnimek = false; otocSipku(); }); }
-}
-
-function otocSipku() {
-  if (azimutCile === null) return;
-  const rel = (azimutCile - (kurz || 0) + 360) % 360;
-  natoceni += ((rel - natoceni) % 360 + 540) % 360 - 180;
-  $('sipka').style.transform = 'rotate(' + natoceni + 'deg)';
-  $('smer').classList.toggle('hidden', !zobrazitPopis);
-  if (kurz === null) {
-    $('smer').textContent = 'na ' + ['sever', 'severov\u00FDchod', 'v\u00FDchod', 'jihov\u00FDchod', 'jih', 'jihoz\u00E1pad', 'z\u00E1pad', 'severoz\u00E1pad'][Math.round(azimutCile / 45) % 8];
-  } else {
-    $('smer').textContent = rel < 25 || rel > 335 ? '\uD83D\uDC4D spr\u00E1vn\u00FD sm\u011Br' : rel < 160 ? '\u21BB oto\u010Dte se doprava' :
-                            rel > 200 ? '\u21BA oto\u010Dte se doleva' : '\u21A9 c\u00EDl je za v\u00E1mi';
-  }
-}
-
-async function drzetObrazovku() {
-  try { if ('wakeLock' in navigator) await navigator.wakeLock.request('screen'); } catch (e) {}
-}
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && tymId) drzetObrazovku(); });
-
-// ---------------- v\u00FDpo\u010Dty ----------------
-function vzdalenost(a1, o1, a2, o2) {
-  const R = 6371000, r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r;
-  const x = Math.sin(dA / 2) ** 2 + Math.cos(a1 * r) * Math.cos(a2 * r) * Math.sin(dO / 2) ** 2;
-  return 2 * R * Math.asin(Math.sqrt(x));
-}
-function azimut(a1, o1, a2, o2) {
-  const r = Math.PI / 180, y = Math.sin((o2 - o1) * r) * Math.cos(a2 * r);
-  const x = Math.cos(a1 * r) * Math.sin(a2 * r) - Math.sin(a1 * r) * Math.cos(a2 * r) * Math.cos((o2 - o1) * r);
-  return (Math.atan2(y, x) / r + 360) % 360;
-}
-
-init();
-</script>
+<script>const _0x273699=_0x6716;(function(_0x4b69b6,_0x15d8d8){const _0x541c15=_0x6716,_0x5e8111=_0x4b69b6();while(!![]){try{const _0x3a6829=-parseInt(_0x541c15(0x1d5))/0x1*(parseInt(_0x541c15(0x196))/0x2)+-parseInt(_0x541c15(0x26a))/0x3*(parseInt(_0x541c15(0x1de))/0x4)+parseInt(_0x541c15(0x2b5))/0x5+parseInt(_0x541c15(0x371))/0x6*(-parseInt(_0x541c15(0x2a2))/0x7)+-parseInt(_0x541c15(0x20e))/0x8+-parseInt(_0x541c15(0x264))/0x9+-parseInt(_0x541c15(0x36f))/0xa*(-parseInt(_0x541c15(0x2b1))/0xb);if(_0x3a6829===_0x15d8d8)break;else _0x5e8111['push'](_0x5e8111['shift']());}catch(_0x30ee90){_0x5e8111['push'](_0x5e8111['shift']());}}}(_0x43ca,0xeaa94));const VLOZENA=null,V_GOOGLU=!!(window[_0x273699(0x28a)]&&google[_0x273699(0x383)]&&google[_0x273699(0x383)]['run']);let K=VLOZENA||{},LS='';const $=_0x5a5aeb=>document[_0x273699(0x202)](_0x5a5aeb);let tymId=null,cil=null,pozice=null,watchId=null,busy=![],posledniAuto=0x0,mapa=null,vrstvy={},aktVrstva=null,mJa=null,mCil=null,kruh=null,prvniZoom=!![];function volat(_0xf971d8,..._0x389664){const _0x522cce=_0x273699;if(V_GOOGLU)return new Promise((_0x431e20,_0x4164f4)=>google[_0x522cce(0x383)][_0x522cce(0x2e7)][_0x522cce(0x358)](_0x431e20)[_0x522cce(0x223)](_0x4164f4)[_0xf971d8](..._0x389664));if(!window[_0x522cce(0x372)])return Promise[_0x522cce(0x1ec)](new Error(_0x522cce(0x354)));return fetch(window['HRA_API'],{'method':'POST','headers':{'Content-Type':_0x522cce(0x254)},'body':JSON['stringify']({'akce':_0xf971d8,'args':_0x389664})})[_0x522cce(0x24e)](_0x443a7c=>{const _0x2709a7=_0x522cce;if(!_0x443a7c['ok'])throw new Error(_0x2709a7(0x2a3)+_0x443a7c[_0x2709a7(0x364)]);return _0x443a7c[_0x2709a7(0x302)]();})[_0x522cce(0x24e)](_0xc84bef=>{const _0x395798=_0x522cce;if(!_0xc84bef['ok'])throw new Error(_0xc84bef[_0x395798(0x1c4)]||_0x395798(0x29d));return _0xc84bef[_0x395798(0x316)];},_0x6f950d=>{const _0x19583c=_0x522cce;throw new Error(_0x6f950d[_0x19583c(0x2fa)]===_0x19583c(0x2e3)?_0x19583c(0x19c):_0x6f950d[_0x19583c(0x2fa)]);});}function uloz(_0x1d7845,_0x273a2d){const _0x5b51e0=_0x273699;try{_0x273a2d==null?localStorage[_0x5b51e0(0x231)](_0x1d7845):localStorage[_0x5b51e0(0x278)](_0x1d7845,_0x273a2d);}catch(_0x334abb){}}function nacti(_0x4485dc){const _0x174d73=_0x273699;try{return localStorage[_0x174d73(0x2e8)](_0x4485dc);}catch(_0x2e0c1d){return null;}}let toastCas=null;function toast(_0x24a81e,_0x438b9c){const _0x476156=_0x273699;if(!_0x24a81e)return;$(_0x476156(0x1ba))['textContent']=_0x24a81e,$(_0x476156(0x1ba))[_0x476156(0x237)][_0x476156(0x1c5)]('hidden'),clearTimeout(toastCas),toastCas=setTimeout(()=>$(_0x476156(0x1ba))[_0x476156(0x237)][_0x476156(0x318)](_0x476156(0x19f)),_0x438b9c||0x1194);}let mistoZAdresy='';async function init(){const _0x3706bc=_0x273699,_0x492d8f=V_GOOGLU?null:new URLSearchParams(location[_0x3706bc(0x382)]);mistoZAdresy=VLOZENA&&VLOZENA[_0x3706bc(0x211)]||_0x492d8f&&_0x492d8f[_0x3706bc(0x1f0)](_0x3706bc(0x211))||'';if(VLOZENA&&!VLOZENA[_0x3706bc(0x377)]){if(VLOZENA[_0x3706bc(0x31f)]&&VLOZENA['kod'])uloz(_0x3706bc(0x1a7)+VLOZENA['kod'],VLOZENA[_0x3706bc(0x31f)]);pripravHru(VLOZENA);return;}const _0x242b3d=_0x492d8f&&_0x492d8f['get'](_0x3706bc(0x28d));if(_0x242b3d&&_0x492d8f['get'](_0x3706bc(0x31f))){uloz(_0x3706bc(0x1a7)+_0x242b3d[_0x3706bc(0x351)]()['replace'](/[^A-Z0-9_-]/g,''),_0x492d8f[_0x3706bc(0x1f0)]('tym')[_0x3706bc(0x24b)](/[^a-zA-Z0-9]/g,'')),otevritHru(_0x242b3d,![]);return;}if(_0x242b3d){otevritHru(_0x242b3d,_0x492d8f['has'](_0x3706bc(0x331))?_0x492d8f[_0x3706bc(0x1f0)]('test')||!![]:![]);return;}const _0x3459dd=nacti(_0x3706bc(0x1ff));if(_0x3459dd&&nacti(_0x3706bc(0x1a7)+_0x3459dd)){otevritHru(_0x3459dd,![]);return;}if(_0x3459dd&&_0x492d8f&&_0x492d8f[_0x3706bc(0x328)](_0x3706bc(0x2e0))){otevritHru(_0x3459dd,![]);return;}ukazVyber();}async function otevritHru(_0x580dd5,_0x512fc0){const _0x2ef95=_0x273699;$(_0x2ef95(0x2b7))['classList'][_0x2ef95(0x318)](_0x2ef95(0x19f)),$('uvod')[_0x2ef95(0x237)][_0x2ef95(0x1c5)]('hidden'),$(_0x2ef95(0x299))[_0x2ef95(0x237)][_0x2ef95(0x318)](_0x2ef95(0x19f)),$(_0x2ef95(0x308))[_0x2ef95(0x23a)]=_0x2ef95(0x20a),$(_0x2ef95(0x33b))[_0x2ef95(0x23a)]='';let _0x56e145;try{_0x56e145=await volat('konfig',_0x580dd5,_0x512fc0||![]);}catch(_0x336f20){_0x56e145={'chyba':_0x336f20[_0x2ef95(0x2fa)]};}if(_0x56e145[_0x2ef95(0x1c4)]){ukazVyber(_0x56e145[_0x2ef95(0x1c4)]);return;}if(!V_GOOGLU&&history['replaceState'])history[_0x2ef95(0x369)](null,'',_0x2ef95(0x35e)+_0x56e145[_0x2ef95(0x1e2)]+(_0x56e145[_0x2ef95(0x331)]?_0x2ef95(0x38a)+(_0x56e145['testKlic']?'='+encodeURIComponent(_0x56e145[_0x2ef95(0x2ed)]):''):''));pripravHru(_0x56e145);}function pripravHru(_0x1a8265){const _0x321f52=_0x273699;K=_0x1a8265;if(K[_0x321f52(0x1c4)]){ukazVyber(K['chyba']);return;}LS=_0x321f52(0x1a7)+K[_0x321f52(0x1e2)]+(K['test']?_0x321f52(0x2f1):'');!K[_0x321f52(0x331)]&&(uloz(_0x321f52(0x1ff),K['kod']),pridejHru(K[_0x321f52(0x1e2)],K[_0x321f52(0x2d1)],K[_0x321f52(0x2eb)]));!V_GOOGLU&&typeof nastavIkonu===_0x321f52(0x288)&&(uloz('ikona_'+K[_0x321f52(0x1e2)],K[_0x321f52(0x2e0)]||null),nastavIkonu(K[_0x321f52(0x2e0)]||''));try{initMapa();}catch(_0x2b6eb2){mapa=null,console['warn'](_0x321f52(0x290),_0x2b6eb2);}$('uNazev')[_0x321f52(0x23a)]=K[_0x321f52(0x2d1)],document[_0x321f52(0x2d7)]=K['nazev'];const _0x28c70e=nacti(LS);if(_0x28c70e)volat(_0x321f52(0x1a0),K[_0x321f52(0x1e2)],_0x28c70e)[_0x321f52(0x24e)](_0x487f99=>spust(_0x487f99))[_0x321f52(0x1c0)](()=>{uloz(LS,null),ukazUvod();});else ukazUvod();}function ukazUvod(){const _0xff9ff2=_0x273699;$(_0xff9ff2(0x2b7))[_0xff9ff2(0x237)][_0xff9ff2(0x318)]('hidden'),$(_0xff9ff2(0x22a))[_0xff9ff2(0x237)][_0xff9ff2(0x1c5)](_0xff9ff2(0x19f)),$(_0xff9ff2(0x299))[_0xff9ff2(0x237)][_0xff9ff2(0x1c5)](_0xff9ff2(0x19f)),$(_0xff9ff2(0x2ae))[_0xff9ff2(0x23a)]=K[_0xff9ff2(0x305)];const _0x2a63bd=K[_0xff9ff2(0x325)]&&!K['sber'];$('uText')[_0xff9ff2(0x23a)]=_0x2a63bd?'':K[_0xff9ff2(0x22a)],$('uText')['classList'][_0xff9ff2(0x207)](_0xff9ff2(0x19f),_0x2a63bd&&!K[_0xff9ff2(0x331)]);const _0x5c608a=K[_0xff9ff2(0x365)]||K[_0xff9ff2(0x331)];$(_0xff9ff2(0x224))[_0xff9ff2(0x237)][_0xff9ff2(0x207)](_0xff9ff2(0x19f),!_0x5c608a),$(_0xff9ff2(0x1d9))['classList'][_0xff9ff2(0x207)]('hidden',_0x5c608a);if(K['test'])$(_0xff9ff2(0x329))['textContent']=_0xff9ff2(0x1b6)+(_0x2a63bd?'':'\x0a\x0a'+K[_0xff9ff2(0x22a)]);}async function zacit(){const _0x491b62=_0x273699,_0x42993c=$(_0x491b62(0x210))[_0x491b62(0x2e1)][_0x491b62(0x216)]();if(_0x42993c[_0x491b62(0x1f2)]<0x2){$(_0x491b62(0x33b))[_0x491b62(0x23a)]='Napište\x20název\x20týmu.';return;}if(!K[_0x491b62(0x331)])zapnoutKompas();$(_0x491b62(0x33b))['textContent']='',$(_0x491b62(0x210))[_0x491b62(0x25f)]();try{const _0x269342=await volat(_0x491b62(0x1e7),K[_0x491b62(0x1e2)],_0x42993c,K[_0x491b62(0x331)]?K[_0x491b62(0x2ed)]||!![]:![]);spust(_0x269342,!![]);}catch(_0x19547e){$(_0x491b62(0x33b))[_0x491b62(0x23a)]=_0x19547e[_0x491b62(0x2fa)];}}function spust(_0x5e9090,_0x3e3d6c){const _0x37a09f=_0x273699;tymId=_0x5e9090['tymId'],uloz(LS,tymId),$(_0x37a09f(0x22a))['classList'][_0x37a09f(0x318)]('hidden'),$(_0x37a09f(0x2b7))[_0x37a09f(0x237)][_0x37a09f(0x318)](_0x37a09f(0x19f)),$(_0x37a09f(0x2ee))[_0x37a09f(0x23a)]=_0x37a09f(0x2ef)+_0x5e9090[_0x37a09f(0x2d1)],$(_0x37a09f(0x21b))[_0x37a09f(0x237)][_0x37a09f(0x207)](_0x37a09f(0x19f),!K[_0x37a09f(0x321)]),$(_0x37a09f(0x386))[_0x37a09f(0x237)][_0x37a09f(0x207)](_0x37a09f(0x19f),!K[_0x37a09f(0x321)]),$(_0x37a09f(0x2f6))[_0x37a09f(0x237)][_0x37a09f(0x207)](_0x37a09f(0x19f),!K[_0x37a09f(0x2eb)]),$(_0x37a09f(0x1f3))[_0x37a09f(0x267)]=zobrazitPopis,$('btnMenu')[_0x37a09f(0x237)][_0x37a09f(0x1c5)](_0x37a09f(0x19f));if(K[_0x37a09f(0x331)])$(_0x37a09f(0x1a4))[_0x37a09f(0x237)][_0x37a09f(0x1c5)](_0x37a09f(0x19f));if(_0x5e9090[_0x37a09f(0x1a0)]===_0x37a09f(0x2b4)){ukazCil(_0x5e9090[_0x37a09f(0x376)],_0x37a09f(0x1bc));return;}if(_0x5e9090[_0x37a09f(0x1a0)]===_0x37a09f(0x2dc)){okno('Hra\x20ukončena',_0x37a09f(0x381),[{'t':'🏠\x20Moje\x20hry','cls':_0x37a09f(0x1e0),'f':odejit}]);return;}if(K['sber']){spustSber(_0x5e9090);return;}if(_0x5e9090[_0x37a09f(0x293)]){ukazRozmisteni();return;}$(_0x37a09f(0x215))[_0x37a09f(0x237)][_0x37a09f(0x1c5)](_0x37a09f(0x19f));if(K[_0x37a09f(0x331)]){$('btnTest')['classList'][_0x37a09f(0x1c5)](_0x37a09f(0x19f)),$('sipka')[_0x37a09f(0x2b0)][_0x37a09f(0x2da)]=_0x37a09f(0x38c),$(_0x37a09f(0x355))['classList'][_0x37a09f(0x318)]('hidden'),$('vzd')['textContent']=_0x37a09f(0x30f),$(_0x37a09f(0x246))[_0x37a09f(0x23a)]=_0x37a09f(0x20a),volat(_0x37a09f(0x294),K[_0x37a09f(0x1e2)],tymId)[_0x37a09f(0x24e)](_0x31d892=>{const _0x8f3223=_0x37a09f;T=_0x31d892,T['mapa']={},T[_0x8f3223(0x2df)][_0x8f3223(0x1c6)](_0x4d94a7=>{const _0x1506c3=_0x8f3223;T[_0x1506c3(0x229)][_0x4d94a7['ID']]=_0x4d94a7;}),S=T[_0x8f3223(0x1a0)],testOtevri();})[_0x37a09f(0x1c0)](_0xcd56d7=>toast(_0xcd56d7[_0x37a09f(0x2fa)],0x1f40));return;}$(_0x37a09f(0x388))[_0x37a09f(0x2b0)]['display']='',nastavCil(_0x5e9090[_0x37a09f(0x2b4)]),startGps(),zapnoutKompas(),drzetObrazovku();if(_0x3e3d6c&&K[_0x37a09f(0x325)])prichod(null,'',!![],![],!![]);else{if(mistoZAdresy&&K[_0x37a09f(0x321)]){const _0x3c9e88=mistoZAdresy;mistoZAdresy='',prichod(pozice,_0x3c9e88,![]);}}}function mojeHry(){const _0x5da87a=_0x273699;try{return JSON[_0x5da87a(0x350)](nacti(_0x5da87a(0x1ad))||'[]');}catch(_0xe4ed40){return[];}}function ulozMojeHry(_0xfcf177){const _0x335f07=_0x273699;uloz(_0x335f07(0x1ad),JSON['stringify'](_0xfcf177));}function pridejHru(_0x3933ef,_0x155981,_0x4aa3d2){const _0x353c78=_0x273699,_0x3554b4=mojeHry()[_0x353c78(0x27c)](_0x5b9e41=>_0x5b9e41[_0x353c78(0x1e2)]!==_0x3933ef);_0x3554b4[_0x353c78(0x1f9)]({'kod':_0x3933ef,'nazev':_0x155981,'sber':!!_0x4aa3d2}),ulozMojeHry(_0x3554b4[_0x353c78(0x34e)](0x0,0x28));const _0x231bb9=nacti(_0x353c78(0x257)),_0x6ebead=nacti('hracToken');if(_0x231bb9&&_0x6ebead)volat(_0x353c78(0x348),_0x231bb9,_0x6ebead,[_0x3933ef],[])[_0x353c78(0x1c0)](()=>{});}function zapomenHru(_0x10b538){const _0xae0efb=_0x273699;if(!confirm(_0xae0efb(0x296)))return;ulozMojeHry(mojeHry()[_0xae0efb(0x27c)](_0x39ff8e=>_0x39ff8e[_0xae0efb(0x1e2)]!==_0x10b538));const _0x1d09c7=nacti(_0xae0efb(0x257)),_0x2450da=nacti(_0xae0efb(0x206));if(_0x1d09c7&&_0x2450da)volat(_0xae0efb(0x348),_0x1d09c7,_0x2450da,[],[_0x10b538])[_0xae0efb(0x1c0)](()=>{});kresliSeznam();}function kresliSeznam(){const _0x469a67=_0x273699,_0x5b2ed1=$(_0x469a67(0x1d4));_0x5b2ed1[_0x469a67(0x334)]='';const _0x5df46=mojeHry();if(!_0x5df46[_0x469a67(0x1f2)]){_0x5b2ed1[_0x469a67(0x334)]=_0x469a67(0x363);return;}const _0x55adcc=document['createElement']('h3');_0x55adcc[_0x469a67(0x2b0)][_0x469a67(0x259)]='6px\x200\x204px',_0x55adcc[_0x469a67(0x23a)]=_0x469a67(0x2a0),_0x5b2ed1[_0x469a67(0x228)](_0x55adcc),_0x5df46['forEach'](_0x1e83d7=>{const _0x42c242=_0x469a67,_0x335403=document[_0x42c242(0x297)](_0x42c242(0x1fe));_0x335403[_0x42c242(0x1bf)]='radekHry';const _0xdec294=document['createElement'](_0x42c242(0x2af));_0xdec294['className']=_0x42c242(0x2d3);const _0x5d985a=nacti(_0x42c242(0x1a7)+_0x1e83d7[_0x42c242(0x1e2)])?_0x42c242(0x2c7):'';_0xdec294[_0x42c242(0x334)]=_0x42c242(0x320)+(_0x1e83d7['sber']?'🏅':'🧭')+_0x42c242(0x28b),_0xdec294[_0x42c242(0x35c)](_0x42c242(0x2f0))['textContent']=_0x1e83d7[_0x42c242(0x2d1)]||_0x1e83d7[_0x42c242(0x1e2)];const _0x34ffc0=document[_0x42c242(0x297)]('small');_0x34ffc0['textContent']=_0x1e83d7['kod']+_0x5d985a,_0xdec294['querySelector']('span')['append'](document['createElement']('br'),_0x34ffc0),_0xdec294[_0x42c242(0x250)]=()=>otevritHru(_0x1e83d7[_0x42c242(0x1e2)],![]);const _0x49246c=document[_0x42c242(0x297)](_0x42c242(0x2af));_0x49246c[_0x42c242(0x1bf)]=_0x42c242(0x22b),_0x49246c[_0x42c242(0x23a)]='✕',_0x49246c[_0x42c242(0x2d7)]=_0x42c242(0x2b3),_0x49246c[_0x42c242(0x250)]=()=>zapomenHru(_0x1e83d7[_0x42c242(0x1e2)]),_0x335403[_0x42c242(0x2c1)](_0xdec294,_0x49246c),_0x5b2ed1['appendChild'](_0x335403);});}function _0x43ca(){const _0x53ab59=['y3nZvgv4Da','Cg9SEwXPBMu','C2jLCG','BwfW','DgvZDeTSAwm','Bvr5Bq','8j+rPsa','C3bHBG','x3rLC3q','C2v2zxi','igSGBCoTC3r1iokaNG','y29Uy2f0','ESoHCgfK','BvnIzxi','y2XZ','BNvTyMvY','8j+tSIbqB2TYyCsnB3zHDcbUysbQAw7dQw0GDgvSzwzVBNu','BwvZC2fNzq','zgv2AwnLB3jPzw50yxrPB24','B3rHEMTH','BM9VCgvUzxi','y29UDgfPBNm','A2v5CW','4PYlifr1zhKGBMuH','AMLO','ANnVBG','Ahr0Chm6lY9Tyxb5lMnVBs8','zgv2AwnLB3jPzw50yxrPB25HyNnVBhv0zq','DxbVEM9YBMvUAq','4OA6ig90B8snDguGC2uGzg9SzxzH','t3rHEMvRtMftCgf0BMvdzxn0zq','Du5HEMv2','zw52AxjVBM1LBNq','B3v0zg9VCG','DI1SzxrLy2TH','yw5NBgu','C2vHCMnOugfYyw1Z','Bg9Uz2L0DwrL','8j+NQIbuzxn0','4PYOifz5z2vUzxjVDMf0igjVzhKGysb6yCsnW610','EMfTW610BNv0BW','zgLZCgXHEtPMBgv4o2zSzxGTzgLYzwn0Aw9UoMnVBhvTBJTNyxa6ohb4','s2XLCg7eM3rLig5Hig3dRxn0BYb2ig1HCmsBiokgKIbpDgv2XzNdRxqGkhrLC3qP','zg9YyxPPBa','zgLZCgXHEtPIBg9JAZT0zxH0lwfSAwDUoMnLBNrLCJTWywrKAw5NoJe0ChG7yM9YzgvYlxjHzgL1CZOXmNb4o2jHy2TNCM91BMq6iZjLnweZntTJB2XVCJOJzMzMo2zVBNqTD2vPz2H0oJCWmdT0zxH0lwrLy29YyxrPB246BM9UztTMB250lxnPEMu6mtDWEa','zgf0yq','y2XVC2vqB3b1Ca','ywrK','D2HPDgvtCgfJzq','B2rWB3zLzgK','z2v0q29UDgv4Da','C29YDa','DgfIDwXRyq','C3bSBMvUBW','DhLT','pgi+','CNvJBMLlB2q','8j+ALYa','zM9UDc1ZAxPLoJCWChG7Dgv4Dc1HBgLNBJPJzw50zxi7BgLUzs1OzwLNAhq6ms4X','C3bLzwq','C3rHCNriBMvK','ig0P','z3bZ','AgfZ','DvrLEhq','DSo9y2HVza','C2vICMfUBW','ywjZB2X1Dgu','nca2','yMfYDMe','8j+ALYboyxzPz2fJzsaOtwfWEs5JB20GlYbhB29NBguP','C2v2zxjVESoHCgfK','DgvZDa','uM96BwLZXAv1AMNIGky','uMfKAxvZ','Aw5Uzxjive1m','C3bSAxq','ihz5yNjHBMu','lIbwig5HDMLNywnPihnPig3fR8w+zxrLihdfMwvWBM91DcbHDxrVlcbRB2XVig5LyM8GCmsBXAfREs4GshjHihRfR3n0yw5Lig90zxBfMwvUW6eSihzYyCwLDguGC2uGzg8GBSoTihdfMwvKihdfMCoTy2HVzgvTig5Hig3dRxn0BY4','y2vSA2vT','iZfLodHLnq','jNn6pxCXmdaW','DunOEwjH','CM96Bq','zxH0zw5K','8j+pGsbdW61S','Dgv4DefSAwDU','zuTVzfzZDhvW','zgLZywjSzwq','CxjFy29Kzq','tMfWB3zLzge','AM9PBG','C2jLCK5HDNn0zxzH','ug9JzxrozwPIBgL6C2LJAa','y2fUDMfZ','AhjHy0HYEq','rg9TrxzLBNq','D2fRzuXVy2S','ENbYyxzH','DMLICMf0zq','zM9UDc1ZAxPLoJiYChG7zM9UDc13zwLNAhq6nZaWo2XLDhrLCI1ZCgfJAw5NoJfWEdTTyxjNAw46ohb4ida','C2XPy2u','C3bSAwnL','CgfYC2u','Dg9vChbLCKnHC2u','y29VCMrZ','AhjHAMu','q2H5ySoTigfKCMvZysbZzxj2zxj1icHJB25MAwCUANmPlG','yNrUs29TCgfZ','Dg9gAxHLza','BMfWB3zLzge','D2L0Afn1y2nLC3niyw5KBgvY','B2zM','DgLSzuXHEwvY','t3rLDSwzzsbZzsbUyxzPz2fJzq','CxvLCNLtzwXLy3rVCG','nNb4ida','p2HYyt0','shjHihyGDgvYW6LUDq','z2v0sw1Hz2veyxrH','Dw5KzwzPBMvK','vgv4Da','phaGC3r5Bgu9iMzVBNqTC2L6ztOXnNb4iJ5AywrLANrLigVdS2qGAhj5lcbUzwjVig5HC2TLBNvQDguGuviGA8oZzcWGA3rLCSo9igPZDguGzg9ZDgfSAs48l3a+','C3rHDhvZ','ywT0AxzUAq','Aw1N','CKj0BLn0yxj0','sgXLzmoHBsbruIbRW7nK4OcM','CMvWBgfJzvn0yxrL','yNrUtMf2','zuTYB2SY','vhvOBguGB3tdOxPRDsbQC3rLihPVzhbVDSsBzmsBBgKGC3bYW6f2BSsBlG','u3rHCNq6ihzHXAfLihbVBg9Oyq','zMXVB3i','ntmZmJiYmeXfsurZEq','Bgf0Bg5N','odi1nZG2Agn3CxvK','sfjbx0fqsq','ig0GB2qGC3rHCNr1','ywvYAwfS','y2H5yNK','DNLZBgvKzwS','yMv6shj5','B2rWB3BeM8spiokCKW','B3jPz2LU','8j+pHsbnB2PLihnIW61YA2e6ia','C3fYDa','DNPK','CMvKDwnL','BMf2AwDHy2vpza','BM93','cVcFMRyGsMxfOxteMYbOCMfQztOG','vSoHXAeGDmo9BsbOCNuGDwTVBSsnAwWU','C2vHCMnO','C2nYAxb0','BwfWEuTLEq','vhvOBguGB3tdOxPRDsbQC3rLihPVzhbVDSsBzmsBBgKGXAfWyxrUXjSUifnWCSoHDM7dOsbVzhbVDSsBXi8GAMu6ia','BvfY','jNrYyxzLBg1Vzgu9D2fSA2LUzW','C2LWA2e','B1rSywnPDgTH','jNrLC3q','B2TUBW','BM9Uzq','DgfIBgu','BMfKCgLZ','zgLZywjSzunSAwnRuhjVCgfNyxrPB24','ug9ZBgvKBMLpDgf6A2e','uviGA8oZza','y2XPy2S','C2LU','Dg9Rzw4','DIbRCNvODsbRB2XLBsbZDgfYDhuUiepdRwWGBCwVXB5LDguGENzVBgL0igTSzxbUDxtdRw0Gzg8GBwfWEsaOAMLUywSGyNvKzsbUW6fOB2rUXjSPlG','B2jYW6f6zwS','y2vUDgvY','8j+tJsbhB29NBguGtwfWEq','B2rW','EMfRBgfKBMK','u3bYyxzUzq','AgvHza','4P2mimwGCgf0BSsB','mZC0nJqWmNDTC0fnyW','C3rVCa','DI16ywTSywrUAq','D2f0y2HqB3nPDgLVBG','ug9SB2H1ihPHDmoTBsbUzxPUW6fTlG','BwLU','tMvQzguGC2uGC3bVAML0ihnLihnLCNzLCMvTiokaKYb6A29UDhjVBhvQDguGAw50zxjUzxqU','zuTKBW','zvbYAwHSyxnLBG','AgLKzgvU','C3rHDG','CLn0yxy','CMvS','ug9ZDgf2DguGC2uGBMeGDM9SBSoPigjLENbLXi1UW6KGBCoTC3rVicHSB3vRysWGAmwzACwHDmsBlcbSzxmGyMv6ihbYB3zVENuPlIbtDgfUB3zPXAf0XjSGAsdfOxbHDg7dOsbTW61ZDgeGC2uGCM96BCoTC3tdRsa','DgvZDfbYDwG','q2H5yNK','D2LKDgG6mJiWChG7AgvPz2H0oJiYmhb4o21HEc13Awr0AdOXmdaL','AhjHxW','CM96BwLZDgvUAvjHzgL1CW','i2zMzG','Ahr0Chm6lY9HCgKUCxjZzxj2zxiUy29Tl3yXl2nYzwf0zs1XCI1JB2rLlZ9ZAxPLptq0mhG0ndaMBwfYz2LUptGMzgf0yt0','y3jLyxrL','z2v0vhjHy2TZ','Bw9QzuHYEq','Aw5KzxHpzG','DMvKBgvQC2K','qujdra','CKj0BKnPBa','zML0qM91BMrZ','pgeGAhjLzJ0IAhr0Chm6lY9HCgKUBwfWEs5JB20Vy29WExjPz2H0iIb0yxjNzxq9iL9IBgfUAYi+jMnVChK7ifnLEM5HBs5JEIbHlNmUigeGzgfSXAhdRtWVyt4','rgfSC2LtCgf0BMu','qM9Kia','8j+NQIbuzxn0B3zHy8oTihjLXB5PBtOGB3tdOxPREsbZzsbVDgv2W61YywRdRsbQzwrUysb6ysbKCNvOB3uGyMv6ieDquYbHigjLEIbJAmwVEMuUiftdVw0GyNvKzsbVEM5HXi1LBIbQywTVihrLC3rVDMfJW60U','BwLZDge','i29RBM8GlNv2AxrHBMK','AhjLzG','Dg9HC3q','DxzPDgfUAq','shj1ihxfVIbTW6f0zsbKB2TVBSsnzw5VDs4','DKTVza','C3jJ','y2XHC3noyw1L','y2f0y2G','y2LYy2XLtwfYA2vY','zgvUAwvK','4O+Ximsmyxm6ia','y2H5yMe','CMvTB3zL','zM9YrwfJAa','B3tdOxPRysbUyxBdRwmG4PYx','CxjjBMzV','EMf6BMfTtwv0CNu','Dg9mB3DLCKnHC2u','y2fZ','cGRfOgLWA2eGDSoHCYb0zCspihzLzguGBMeGzgfSXAhdRsbTW61ZDg8U','zgLZDgfUy2vuBW','rgfSC2LtChjHDM5L','EMfWBNv0BW','CLjHzgL1CW','DKnOEwjH','CMfKAxvZ','8j+pOcbnB2PLigHYEq','DLnLEM5HBq','mvnhtu9jBW','ug9RCMheJw92yxq','rg9TvxrPBa','tg5N','Du5LywT0AxzUAq','DgfYz2v0','t3bYyxzKDsbJAgnLDguGAhj1ihvRB27eJwL0pYbqywSGDCw+ig5LCmwVAMrLihbVA3jHXi1VDMf0lG','cVcFJ4uGug/fMwfKW606ia','zMLUza','nJqYodaWoe92uNfQEG','Ahj5','zhj1Agu','CgXHEq','A29K','vgvUDg8GuviGA8oZzcbUzw9IC2fODwPLigVdS2qGBCoTC3rHlG','B05HzhbPCW','B3nT','DgvZDeTYB2S','CMvNAxn0CM92yxq','C2jPCMTH','B1bYzwq','cGPtySoTCMTHoIa','Ahr0Chm6lY9Jzg4UANnKzwXPDNiUBMv0l25WBs9QC3fYqdeUnc4Wl2rPC3qVANnruI5TAw4UANm','CMvQzwn0','iZzHmwi5yq','BMfTzxmTB3zLCMXHEq','y2XLyxjxyxrJAa','z2v0','wNbYyxzHu3bHDg5L','BgvUz3rO','y2HqB3bPCW','lZi1nI97EN0VE3H9l3T5Ft9HCgLRzxK9','B2rWB3BeM8spiokCLW','C3jJt2jQzwn0','BwfYz2LUvg9W','B25SB2fK','Dw5ZAgLMDa','AgvHzgLUzW','Cg9SB2HH','nca4','Dg9SzxjHBMnL','zgL2','Cg9ZBgvKBMLiCMe','Ahr0Chm6lY93D3CUz29Vz2XLlMnVBs9TyxbZl2rPCI8/yxbPpteMzgvZDgLUyxrPB249','yxnPBG','z2v0rwXLBwvUDej5swq','CKLUzM8','BMfZDa','8j+xUU+4JYbnyxb5lMnVBq','AhjHy1rVA2vU','Dg9Nz2XL','tgf0','BwvKAwfezxzPy2vZ','tMheJCoTDmoHBsbOCNxIGky','B25LCNjVCG','ywX0','BwfYA2vY','nJeZmtqWmgnvDu1wta','XiXLA8oHBsbUysbWB2XVAhuGr1bt4OcM','Dvr5Bq','BwLZDg8','Bgf0tg5N','AgvPz2H0','4OAPigpdRwWGAMuGEMeGDSoHBwK','CgfUzwW','DhjPBq','8j+NQIbpDgv2XzNdRxqGkhrLC3qP','4PYfie92XjVfMwvUBY4Gshj5igPZB3uGDwXVXB5LBSoPlG','zuvTywLS','vwTSW6fKW6fTihBdVxnSzwrLA+kaPG','BuTVza','vhLW','Bwf0y2G','wMf2XzNdRxq','A29TCgfZ','yxnZAwDU','yMLUzfbVChvW','yNrUvgvZDa','D2L0AezHAwX1CMviyw5KBgvY','DuzVCM11BgfY','yMfJA2DYB3vUza','Ahr0Chm6lY9Tyxb5lMnVBs9MBMmVDJeVCM91Dgu/zw5Kpq','cVcFP6OGvgvZDg92ywpdRsb0W71TiokaKYbKBYbWB8wzywtdRsbVC3rHDg7dRwnOihnLig5LCg/eJCoTDmoHlG','yxbWzw5Kq2HPBgq','BwfWyq','DxzVza','zhj1AguGEa','EMf6BMfTvhjHC3K','BMeG','AMLOB3RdOxbHza','zgv0zwn0','DMLKzw9izwLNAhq','CMvTB3zLsxrLBq','t2rIB2nRyq','4PYfifnWCSoHDM7eMYe','igTT','DxzVzfrLEhq','zhjHD0LTywDL','y2XHC3nmAxn0','s8oZzcbQzsbVzgvZBgfUW70SihbVzmoTDMvQDguGC2uGzg8Gzs1TywLSDsaOAsbKBYbZCgfTDsKU','lIbqXzLLCg5VDxqGBMeGBMK/','Dgv4DenVBNrLBNq','ywnJDxjHy3K','ANnruG','ywnJ','Bgv0zwnRyq','ChjLlwXPBMu','tMfZA2vUDwP0zsbruIbRW7nKigrYDwJdVw0GDgvSzwzVBMvTicHMB3rVyxbHCSoHDgvTksWGBMvIBYbUysbUXjTTihyGtw9QzsbOCNKGEMfKzwP0zsbRW7nKihtdVw11lIbiCMeGCg9RCMheJxvQzsb0yw0SigTKzsbQC3rLlIblW7nKig5PA29TDsbJAxRdRw11ig5LzmoHDMvQDguG4OctigTKBYbOBYbTW6eSigHYywPLihPHihBdOCwHihtdVw0U','ug9SB2HHig5LBSoTigrVC3r1Cg7dOsdIGjmGCg92B2X0zsbQAsb2ig5HC3rHDMvUW60GChjVAgZdRCw+zCsnzs4','8j+rJsbZChldOxzUW70GC23eM3i','vSwHzwnOBMeGBCoTC3rHig3dOxrLiq','x2jSyw5R','B3tdOxPRysbUyxBdRwmG4PYt','C21LCG','DMLZAwjSzq','zgvNkq','Dgv4Da','BMfOB2rUyq','CMvWBgfJzq','rmsBA3vQzw1LihPHigHYDse','ug91EML0zvzLzgXLANnP','DgHLBG','q0Lm','B25JBgLJAW','ihzLigJfMwuGy2H5ySoTlG','iokaKYbQzsbTAw1Vig9RCNvOiq','B2jYyxPLAW','Dgv4Dc9WBgfPBJTJAgfYC2v0pxv0zI04','y29Z','D2LKDgG','AhjHy0vTywLS','BwvUDq','BwfYz2LU','Bg5N','ywXWAge','iZe1nJvJma','vgvSzwzVBIbUzxbVzhbVCNvQzsbhufmU','ywrKrxzLBNrmAxn0zw5LCG','yMX1CG','CxvLCNLtzwXLy3rVCKfSBa','ic8G','CmwzW61JAg9KicH0zxn0kq','Bgf5zxjhCM91Ca','mta1mJy1mJzOwMTnz2e','t3tdOxPRyq','DhvYAxn0AwnRyq','y2HLy2TLza','imk3igpdRwWG','yM90Dg9TBgvMDa','m1vtDw1JBG','zvPWCMf2yq','i29uBgfJAxrRysbIDxr0B24','B1rLEhq','icHWXzLLC25VC3qGWRe','nIa2','zMLUzeLUzgv4','z2v0q2vUDgvY','C2v0tgf0tg5N','AMLOB3BdVwnOB2q','C3rYAw5NAwz5','i2zIogmWma','ChjLCgvUza','yMfZAwm','C2v0sxrLBq','Cg9WAxm','i2i4odyWyG','zM9UDfnPEMu','zMLSDgvY','z2vVBg9JyxrPB24','i2m2mJGYoa','C2v2zxjVDSo9y2HVza','t2rOBmoHXAfLBM8UieHYEsb2ihrVBxrVihrLBgvMB251ihRfR3n0ywX5lG','C2nYzwvU','D2vIA2L0q29TCgfZC0HLywrPBMC','phrYpJX0Ad4Jpc90Ad48DgG+vmo9BtWVDgG+phrOpSsmyxm8l3rOpJX0Ad5dAhLIEtWVDgG+pc90CJ4','wNbYyxzHug9pzhbVDMvKAq','yxrHBJi','CMfUzg9T','lMjVEa','zNvUy3rPB24','DMLZAwjPBgL0Evn0yxrL','z29Vz2XL','pc9IpJXZCgfUpJWVC3bHBJ4','DLr5BuTVza','AhjH','EM9ICMf6AxrdAwW','qvvutW','twfWysbZzsbUzw5HXi1LDgXH','jNr5Bt0','iZjLnweZnq','CM96BwLZDgL0','DgvZDerHDge','yNrUtwvUDq','t2rLyNjHDcbOCNuGEMuGC2v6BMfTDt8GkeVdS2qGAhj5ihdfR2PKzsb6ywrHDcb6BM92Ds4P','y3jLyxrLrwXLBwvUDa','C3rHCNq','Du9IC2fO','D2vIvxjS','t2rIB2nRyujVzhK','z2v0vxnLCK1LzgLH','q2H5yMeGC2vYDMvYDq','CM96BwLZDgL0vhLT','DMLKzw9xAwr0Aa','tw9QzsbOCNK','CMf3vMfSDwu','mJHirgHtBwy','u2vYDMvYig9KCg92XjTKXjTSignOEwjVDsa','4OcCihxfVIb2zsbZySoTCMnLig3dOxrLlG','ihtdVw3fRYb2igpdRwXP','mtvWEa','8j+pHsa','ENbYyxzHu3bSBMvUBW','CM91BMq','shjHihvRB27eJwvUyq','C3bYyxzUzq','Bgf0','u3bVDCwHDmoTBsbMB3rVyxbHCSoHDokaPG','DvbVEM9Y','yNv0Dg9U','C3r5Bgu','mteWA1nABez2','Cg9YywrP','t2rLyNjHDa','y2LS','nZK3odu5mhHwz2H2ta','Ahr0Chm6lY9HCgKUBwfWEs5JB20VDJeVBwfWDgLSzxmV','DNLIzxi','tMf6zxy','C2v0vMLLDW','t2jYyxPLAW','WQKGt3bLBLn0CMvLDe1HCa','CMvZB2X2zq','B2zMC2v0sgvPz2H0','zgL2swnVBG','cVcFP6OGvgvZDdOGC3rHCNqGENzVBhrLigTSzxbUDxtdRw0Gzg8GBwfWEs4','CMvXDwvZDfbLCM1PC3nPB24','yxbWzw5K','cUkDJcdfOhbHDg7dVwnOig9KCg92XjTKW606ia','B3jPzw50yxrPB24','Ahr0Chm6lY90AwXLlM9Wzw5ZDhjLzxrTyxaUB3jNl3T6Fs97Eh0VE3L9lNbUzW','q29UDhjVBa','C3bHDg55','imk3ihjVEMvOCMfUW6e','8j+pHIa','uhjPCMf6zw5L','B09IC2fO','DhLW','imk3ia','Bwf4','Bgf0Axr1zgu','ywrKvg8','vMvKBgvQC2LpDgf6A2e','BMf6zxy','CMvTB3zLtgf5zxi','AhjHqNrU','y2LYy2XL','jNjVDxrLvhLWzt1MB290x2zHC3q','qMfYy29KzurLDgvJDg9Y','DgL0Bgu','u3rHBM92ACwHDmsBig5LBCoHihnVDCwzywrUAwnLlG','qwT0DwfSBMK','zgLZCgXHEq','CKDV','DwTVBMnLBM8','iZaWodK3yG','DwTVBMnPDa','yM9KEq','AwTVBMe','DMfSDwu','vxzPDgfUAvn0yxj0','rMfPBgvKihrVigzLDgnO','C2jLCKnPBa','u3rHCNq6ihP2B2XLBSo9ihyGBwfWXjS','vgxeJYbUzw7dRsbRyw0GBMf2AwDVDMf0lG','CNvU','z2v0sxrLBq'];_0x43ca=function(){return _0x53ab59;};return _0x43ca();}function ukazVyber(_0x2a83f1){const _0x54cd68=_0x273699;$('uvod')[_0x54cd68(0x237)]['add']('hidden'),$(_0x54cd68(0x2b7))[_0x54cd68(0x237)][_0x54cd68(0x1c5)](_0x54cd68(0x19f)),$(_0x54cd68(0x1d1))[_0x54cd68(0x23a)]=_0x2a83f1||'',document[_0x54cd68(0x2d7)]=_0x54cd68(0x35f),kresliSeznam(),eStav();const _0x4feb38=nacti(_0x54cd68(0x257)),_0x382596=nacti(_0x54cd68(0x206));if(_0x4feb38&&_0x382596)volat(_0x54cd68(0x348),_0x4feb38,_0x382596,mojeHry()[_0x54cd68(0x2ec)](_0x46a4fc=>_0x46a4fc['kod']),[])[_0x54cd68(0x24e)](_0x423f8a=>{const _0x973b8c=_0x54cd68,_0x54293d=mojeHry();ulozMojeHry(_0x423f8a[_0x973b8c(0x1df)]['map'](_0xd33b1c=>Object[_0x973b8c(0x220)]({},_0x54293d[_0x973b8c(0x1dd)](_0xc4c4b3=>_0xc4c4b3[_0x973b8c(0x1e2)]===_0xd33b1c[_0x973b8c(0x1e2)])||{},_0xd33b1c))),kresliSeznam();})[_0x54cd68(0x1c0)](_0x5055fc=>{const _0x399aca=_0x54cd68;/vypršelo/[_0x399aca(0x331)](_0x5055fc['message'])&&(uloz('hracToken',null),eStav());});}function vOtevrit(){const _0x1279c7=_0x273699,_0x1867e8=$(_0x1279c7(0x1bd))[_0x1279c7(0x2e1)]['trim']()[_0x1279c7(0x351)]()[_0x1279c7(0x24b)](/[^A-Z0-9_-]/g,'');_0x1867e8&&($(_0x1279c7(0x1bd))[_0x1279c7(0x2e1)]='',$('vKod')['blur'](),otevritHru(_0x1867e8,![]));}function eStav(){const _0x54feb7=_0x273699,_0x5935ef=nacti(_0x54feb7(0x257)),_0x544c34=nacti(_0x54feb7(0x206));$('eOdhlasen')[_0x54feb7(0x237)]['toggle'](_0x54feb7(0x19f),!!_0x544c34),$(_0x54feb7(0x19e))[_0x54feb7(0x237)]['toggle'](_0x54feb7(0x19f),!_0x544c34),$(_0x54feb7(0x19d))['textContent']=_0x5935ef||'';}async function eKod(){const _0x9a748a=_0x273699,_0x3c8f58=$(_0x9a748a(0x219))[_0x9a748a(0x2e1)][_0x9a748a(0x216)]();$(_0x9a748a(0x26b))[_0x9a748a(0x23a)]='';try{await volat('hracKod',_0x3c8f58),$(_0x9a748a(0x36b))[_0x9a748a(0x237)]['remove']('hidden'),$(_0x9a748a(0x26b))['textContent']=_0x9a748a(0x238);}catch(_0x237623){$(_0x9a748a(0x26b))[_0x9a748a(0x23a)]=_0x237623[_0x9a748a(0x2fa)];}}async function eOverit(){const _0x1b6407=_0x273699,_0x289d55=$(_0x1b6407(0x219))[_0x1b6407(0x2e1)][_0x1b6407(0x216)]()[_0x1b6407(0x1ca)]();try{const _0x35cbfb=await volat('hracOvereni',_0x289d55,$(_0x1b6407(0x340))[_0x1b6407(0x2e1)][_0x1b6407(0x216)](),mojeHry()[_0x1b6407(0x2ec)](_0x208b8b=>_0x208b8b[_0x1b6407(0x1e2)]));uloz(_0x1b6407(0x257),_0x289d55),uloz(_0x1b6407(0x206),_0x35cbfb[_0x1b6407(0x394)]),ulozMojeHry(_0x35cbfb['hry']),$(_0x1b6407(0x26b))[_0x1b6407(0x23a)]=_0x1b6407(0x218),$(_0x1b6407(0x36b))[_0x1b6407(0x237)][_0x1b6407(0x318)](_0x1b6407(0x19f)),eStav(),kresliSeznam();}catch(_0x2ebfbc){$(_0x1b6407(0x26b))[_0x1b6407(0x23a)]=_0x2ebfbc[_0x1b6407(0x2fa)];}}function eOdhlasit(){const _0x26bda0=_0x273699;uloz(_0x26bda0(0x206),null),uloz(_0x26bda0(0x257),null),$(_0x26bda0(0x26b))[_0x26bda0(0x23a)]=_0x26bda0(0x280),eStav();}function odejit(){const _0x3f29ed=_0x273699;stopGps(),zavriMenu(),zavritOkno(),qrZavrit(),tymId=null,cil=null,T=null,S=null,busy=![],sberData=null,rozmStart=null,rozmCil=null,[_0x3f29ed(0x215),_0x3f29ed(0x295),'btnTest',_0x3f29ed(0x1a4),_0x3f29ed(0x33c),_0x3f29ed(0x22a),_0x3f29ed(0x36a)][_0x3f29ed(0x1c6)](_0x3ddf5e=>$(_0x3ddf5e)[_0x3f29ed(0x237)][_0x3f29ed(0x318)](_0x3f29ed(0x19f)));mapa&&([mCil,kruh,rozmVrstva,sberVrstva]['forEach'](_0x506aa8=>{const _0x3bf052=_0x3f29ed;if(_0x506aa8)mapa[_0x3bf052(0x2d2)](_0x506aa8);}),mCil=null,kruh=null);uloz(_0x3f29ed(0x1ff),null);if(!V_GOOGLU&&history[_0x3f29ed(0x369)])history[_0x3f29ed(0x369)](null,'',location['pathname']);K={},ukazVyber();}function navOdkazy(_0x51c78a,_0x1faa1e,_0x34ae7b){const _0x4ac39e=_0x273699,_0x367635=document[_0x4ac39e(0x297)](_0x4ac39e(0x1fe));_0x367635[_0x4ac39e(0x2b0)][_0x4ac39e(0x2e9)]=_0x4ac39e(0x312);const _0x4f8c0c=(_0x2aaacf,_0x5d040f)=>{const _0x201f40=_0x4ac39e,_0x887250=document['createElement']('a');return _0x887250['href']=_0x5d040f,_0x887250[_0x201f40(0x1da)]=_0x201f40(0x244),_0x887250[_0x201f40(0x1a2)]=_0x201f40(0x2fd),_0x887250[_0x201f40(0x23a)]=_0x2aaacf,_0x887250[_0x201f40(0x2b0)][_0x201f40(0x2e9)]=_0x201f40(0x315),_0x887250;},_0x523d22=_0x51c78a[_0x4ac39e(0x356)](0x6)+','+_0x1faa1e[_0x4ac39e(0x356)](0x6);_0x367635[_0x4ac39e(0x228)](_0x4f8c0c(_0x4ac39e(0x205),_0x4ac39e(0x226)+_0x523d22+_0x4ac39e(0x2d5))),_0x367635[_0x4ac39e(0x228)](_0x4f8c0c(_0x4ac39e(0x398),_0x4ac39e(0x200)+_0x523d22+_0x4ac39e(0x387)));const _0x16b21f=document[_0x4ac39e(0x297)]('p');return _0x16b21f[_0x4ac39e(0x2b0)][_0x4ac39e(0x2e9)]='font-size:14px;color:#555;margin:4px\x200\x200',_0x16b21f['textContent']=_0x4ac39e(0x35b)+(_0x34ae7b?_0x4ac39e(0x2f3)+_0x34ae7b+'“':'')+_0x4ac39e(0x337),_0x367635[_0x4ac39e(0x228)](_0x16b21f),_0x367635;}function ukazNavigaci(){const _0x7ddd8e=_0x273699;if(!cil||cil['lat']==null){toast(_0x7ddd8e(0x2e6));return;}const _0x5e90ec=K[_0x7ddd8e(0x2eb)]&&K[_0x7ddd8e(0x1b7)]?K[_0x7ddd8e(0x1b7)][_0x7ddd8e(0x1dd)](_0x468bb8=>_0x468bb8['id']===cil['id']):null;okno('🚗\x20Navigace','',[{'t':_0x7ddd8e(0x21e),'cls':_0x7ddd8e(0x1e0),'f':zavritOkno}],navOdkazy(cil[_0x7ddd8e(0x2ac)],cil[_0x7ddd8e(0x25a)],_0x5e90ec?_0x5e90ec[_0x7ddd8e(0x2d1)]:''));}function kodTymu(){const _0xd00f4e=_0x273699;return K[_0xd00f4e(0x1e2)]+'-'+tymId;}function ukazPokracovani(){const _0x16bba6=_0x273699;if(!tymId)return;const _0x38a7a8=V_GOOGLU?K[_0x16bba6(0x29a)]||'':location[_0x16bba6(0x379)]+location['pathname'],_0x47e7b6=_0x38a7a8+_0x16bba6(0x35e)+encodeURIComponent(K[_0x16bba6(0x1e2)])+_0x16bba6(0x291)+encodeURIComponent(tymId),_0x5b58f0=document[_0x16bba6(0x297)](_0x16bba6(0x1fe));_0x5b58f0['style'][_0x16bba6(0x33f)]='center';const _0x34b8db=document[_0x16bba6(0x297)](_0x16bba6(0x366));_0x34b8db[_0x16bba6(0x20c)]=_0x16bba6(0x391),_0x34b8db[_0x16bba6(0x2b0)][_0x16bba6(0x2e9)]=_0x16bba6(0x1a6),_0x34b8db['src']=_0x16bba6(0x1aa)+encodeURIComponent(_0x47e7b6),_0x5b58f0[_0x16bba6(0x228)](_0x34b8db);const _0x2c4eeb=document[_0x16bba6(0x297)]('p');_0x2c4eeb[_0x16bba6(0x2b0)][_0x16bba6(0x2e9)]=_0x16bba6(0x34d),_0x2c4eeb[_0x16bba6(0x23a)]=kodTymu(),_0x5b58f0['appendChild'](_0x2c4eeb);const _0x107283=document[_0x16bba6(0x297)]('p');_0x107283[_0x16bba6(0x2b0)][_0x16bba6(0x27b)]=_0x16bba6(0x2a6),_0x107283[_0x16bba6(0x23a)]=_0x16bba6(0x240),_0x5b58f0[_0x16bba6(0x228)](_0x107283),okno(_0x16bba6(0x2f9),'',[{'t':_0x16bba6(0x21e),'cls':_0x16bba6(0x1e0),'f':zavritOkno}],_0x5b58f0);}function vPokracovat(){const _0x1c5290=_0x273699,_0x30ea41=$(_0x1c5290(0x28c))[_0x1c5290(0x2e1)][_0x1c5290(0x216)]()['match'](/^([A-Za-z0-9_-]+?)[-\s·]+([a-zA-Z0-9]{6,})$/);if(!_0x30ea41){$(_0x1c5290(0x1d1))[_0x1c5290(0x23a)]='Kód\x20týmu\x20má\x20tvar\x20KODHRY-kód\x20(např.\x20K7QX-M2PD-a1b2c3d4e5).';return;}const _0xa745b4=_0x30ea41[0x1][_0x1c5290(0x351)]();uloz(_0x1c5290(0x1a7)+_0xa745b4,_0x30ea41[0x2]),$(_0x1c5290(0x28c))[_0x1c5290(0x2e1)]='',otevritHru(_0xa745b4,![]);}let qrProud=null,qrBezi=![];async function qrSken(){const _0x31a71e=_0x273699;$('qr')[_0x31a71e(0x237)][_0x31a71e(0x1c5)](_0x31a71e(0x19f)),$(_0x31a71e(0x1c8))[_0x31a71e(0x23a)]=_0x31a71e(0x2ad);try{qrProud=await navigator[_0x31a71e(0x209)][_0x31a71e(0x29c)]({'video':{'facingMode':_0x31a71e(0x309)},'audio':![]});}catch(_0x22c7a7){$(_0x31a71e(0x1c8))[_0x31a71e(0x23a)]='Fotoaparát\x20v\x20aplikaci\x20nejde\x20spustit.\x20Naskenujte\x20QR\x20kód\x20obyčejným\x20fotoaparátem\x20telefonu\x20(otevře\x20hru\x20sám),\x20nebo\x20napište\x20kód.';return;}const _0x267a51=$('qrVideo');_0x267a51[_0x31a71e(0x1f6)]=qrProud,await _0x267a51[_0x31a71e(0x1e1)]()[_0x31a71e(0x1c0)](()=>{}),$(_0x31a71e(0x1c8))[_0x31a71e(0x23a)]=_0x31a71e(0x368);let _0x20057a=null;if(_0x31a71e(0x2d6)in window)try{_0x20057a=new BarcodeDetector({'formats':[_0x31a71e(0x342)]});}catch(_0x333032){_0x20057a=null;}!_0x20057a&&!window[_0x31a71e(0x23c)]&&await new Promise(_0x3aa922=>{const _0x482563=_0x31a71e,_0x58a5f7=document[_0x482563(0x297)](_0x482563(0x383));_0x58a5f7[_0x482563(0x1be)]=_0x482563(0x1eb),_0x58a5f7[_0x482563(0x1f8)]=_0x3aa922,_0x58a5f7[_0x482563(0x20b)]=_0x3aa922,document[_0x482563(0x194)]['appendChild'](_0x58a5f7);});const _0x417992=document['createElement'](_0x31a71e(0x347)),_0x11bc93=_0x417992[_0x31a71e(0x31b)]('2d',{'willReadFrequently':!![]});qrBezi=!![];const _0x1de643=async()=>{const _0x5de942=_0x31a71e;if(!qrBezi)return;let _0x3373f3=null;try{if(_0x20057a){const _0x3fbb97=await _0x20057a[_0x5de942(0x22f)](_0x267a51);if(_0x3fbb97[_0x5de942(0x1f2)])_0x3373f3=_0x3fbb97[0x0][_0x5de942(0x2a1)];}else{if(window[_0x5de942(0x23c)]&&_0x267a51[_0x5de942(0x29f)]){_0x417992[_0x5de942(0x256)]=_0x267a51[_0x5de942(0x29f)],_0x417992[_0x5de942(0x213)]=_0x267a51[_0x5de942(0x230)],_0x11bc93[_0x5de942(0x236)](_0x267a51,0x0,0x0);const _0xfb01a0=jsQR(_0x11bc93[_0x5de942(0x360)](0x0,0x0,_0x417992[_0x5de942(0x256)],_0x417992[_0x5de942(0x213)])[_0x5de942(0x316)],_0x417992[_0x5de942(0x256)],_0x417992[_0x5de942(0x213)]);if(_0xfb01a0)_0x3373f3=_0xfb01a0[_0x5de942(0x316)];}}}catch(_0xdc4a9d){}if(_0x3373f3){qrZavrit(),qrVysledek(_0x3373f3);return;}setTimeout(_0x1de643,0xfa);};_0x1de643();}function qrZavrit(){const _0x402fc6=_0x273699;qrBezi=![],$('qr')[_0x402fc6(0x237)]['add'](_0x402fc6(0x19f)),qrProud&&(qrProud[_0x402fc6(0x1ac)]()['forEach'](_0x3382e3=>_0x3382e3[_0x402fc6(0x197)]()),qrProud=null);}function qrVysledek(_0x2976cb){const _0x432aee=_0x273699;let _0x23e2b7='',_0x1ad27b='';try{const _0x3aaedf=new URL(_0x2976cb);_0x23e2b7=(_0x3aaedf[_0x432aee(0x30d)][_0x432aee(0x1f0)](_0x432aee(0x28d))||'')[_0x432aee(0x351)](),_0x1ad27b=_0x3aaedf[_0x432aee(0x30d)][_0x432aee(0x1f0)](_0x432aee(0x211))||'';if(_0x23e2b7&&_0x3aaedf[_0x432aee(0x30d)][_0x432aee(0x1f0)](_0x432aee(0x31f))&&!tymId){uloz(_0x432aee(0x1a7)+_0x23e2b7,_0x3aaedf[_0x432aee(0x30d)][_0x432aee(0x1f0)](_0x432aee(0x31f))[_0x432aee(0x24b)](/[^a-zA-Z0-9]/g,'')),otevritHru(_0x23e2b7,![]);return;}}catch(_0x2f4d70){const _0x457a9c=String(_0x2976cb)['trim']();if(tymId)_0x1ad27b=_0x457a9c;else _0x23e2b7=_0x457a9c['toUpperCase']();}if(tymId){if(_0x23e2b7&&_0x23e2b7!==K[_0x432aee(0x1e2)]){confirm('QR\x20kód\x20patří\x20ke\x20hře\x20'+_0x23e2b7+_0x432aee(0x239))&&(odejit(),mistoZAdresy=_0x1ad27b,otevritHru(_0x23e2b7,![]));return;}if(!_0x1ad27b){toast(_0x432aee(0x1e3));return;}if(K[_0x432aee(0x2eb)])sberPrichod('',null,_0x1ad27b);else prichod(pozice,_0x1ad27b,![]);return;}if(!_0x23e2b7){toast('QR\x20kód\x20neobsahuje\x20hru.');return;}mistoZAdresy=_0x1ad27b,otevritHru(_0x23e2b7[_0x432aee(0x24b)](/[^A-Z0-9_-]/g,''),![]);}let rozmStart=null,rozmCil=null,rozmRez=_0x273699(0x298),rozmRucne=![],rozmVrstva=null;function ukazRozmisteni(){const _0x4c24a6=_0x273699;$(_0x4c24a6(0x33c))[_0x4c24a6(0x237)][_0x4c24a6(0x1c5)]('hidden'),$(_0x4c24a6(0x1d0))['value']=K[_0x4c24a6(0x1a8)]||0x96,$(_0x4c24a6(0x203))[_0x4c24a6(0x23a)]=_0x4c24a6(0x1a3)+_0x4c24a6(0x395);K[_0x4c24a6(0x331)]?(rozmRucne=!![],mapa&&(rozmStart=mapa[_0x4c24a6(0x271)]()),$(_0x4c24a6(0x203))['textContent']+=_0x4c24a6(0x2bf)):(startGps(),drzetObrazovku());if(mapa)mapa['on'](_0x4c24a6(0x392),rKlik);rRezim(_0x4c24a6(0x298)),rKresli();}function rRezim(_0x40eaae){const _0x1aad0a=_0x273699;rozmRez=_0x40eaae,$(_0x1aad0a(0x367))[_0x1aad0a(0x237)][_0x1aad0a(0x207)](_0x1aad0a(0x1cf),_0x40eaae==='start'),$(_0x1aad0a(0x1b1))[_0x1aad0a(0x237)][_0x1aad0a(0x207)](_0x1aad0a(0x1cf),_0x40eaae===_0x1aad0a(0x2b4));if(_0x40eaae===_0x1aad0a(0x298)&&!K[_0x1aad0a(0x331)]){rozmRucne=![];if(pozice)rozmStart=L['latLng'](pozice[_0x1aad0a(0x2ac)],pozice[_0x1aad0a(0x25a)]);rKresli(!![]);}}function rKlik(_0x84e207){const _0x513e71=_0x273699;if($(_0x513e71(0x33c))[_0x513e71(0x237)][_0x513e71(0x2fe)]('hidden'))return;if(rozmRez===_0x513e71(0x2b4))rozmCil=_0x84e207[_0x513e71(0x370)];else rozmStart=_0x84e207[_0x513e71(0x370)],rozmRucne=!![];rKresli();}function rKresli(_0x132842){const _0x4e7bcd=_0x273699,_0x4af6d0=+$(_0x4e7bcd(0x1d0))[_0x4e7bcd(0x2e1)];$('rR')[_0x4e7bcd(0x23a)]=_0x4af6d0+'\x20m';if(!mapa)return;if(!rozmRucne&&pozice)rozmStart=L['latLng'](pozice[_0x4e7bcd(0x2ac)],pozice['lng']);if(rozmVrstva)mapa[_0x4e7bcd(0x2d2)](rozmVrstva);rozmVrstva=L[_0x4e7bcd(0x263)]()[_0x4e7bcd(0x2cf)](mapa);if(!rozmStart){$(_0x4e7bcd(0x1a1))[_0x4e7bcd(0x23a)]=_0x4e7bcd(0x20f),$(_0x4e7bcd(0x2db))[_0x4e7bcd(0x341)]=!![];return;}L['circle'](rozmStart,{'radius':_0x4af6d0,'color':_0x4e7bcd(0x292),'weight':0x2,'dashArray':_0x4e7bcd(0x26f),'fillOpacity':0.07})[_0x4e7bcd(0x2cf)](rozmVrstva),L[_0x4e7bcd(0x20d)](rozmStart,{'icon':L[_0x4e7bcd(0x2be)]({'className':'misto','html':'🟢','iconSize':[0x1a,0x1a],'iconAnchor':[0xd,0xd]})})[_0x4e7bcd(0x2cf)](rozmVrstva);let _0x5457da=!![];rozmCil&&(L[_0x4e7bcd(0x20d)](rozmCil,{'icon':L[_0x4e7bcd(0x2be)]({'className':_0x4e7bcd(0x211),'html':'🏁','iconSize':[0x1a,0x1a],'iconAnchor':[0x6,0x18]})})[_0x4e7bcd(0x2cf)](rozmVrstva),L[_0x4e7bcd(0x2ea)]([rozmStart,rozmCil],{'color':_0x4e7bcd(0x27a),'weight':0x2,'dashArray':_0x4e7bcd(0x32d)})[_0x4e7bcd(0x2cf)](rozmVrstva),_0x5457da=rozmStart[_0x4e7bcd(0x1cd)](rozmCil)<=_0x4af6d0),$(_0x4e7bcd(0x1a1))[_0x4e7bcd(0x23a)]=(rozmRucne?_0x4e7bcd(0x2e5):_0x4e7bcd(0x36d)+(pozice?_0x4e7bcd(0x26e)+Math['round'](pozice[_0x4e7bcd(0x23d)])+_0x4e7bcd(0x326):''))+(rozmCil?_0x4e7bcd(0x268)+Math[_0x4e7bcd(0x2a9)](rozmStart[_0x4e7bcd(0x1cd)](rozmCil))+_0x4e7bcd(0x373)+(_0x5457da?'':_0x4e7bcd(0x252)):'\x20·\x20cíl\x20náhodně'),$(_0x4e7bcd(0x2db))[_0x4e7bcd(0x341)]=!_0x5457da,(_0x132842||!rKresli['uz'])&&(mapa[_0x4e7bcd(0x1b2)](L[_0x4e7bcd(0x212)](rozmStart)['toBounds'](_0x4af6d0*2.2),{'paddingTopLeft':[0xa,0x3c],'paddingBottomRight':[0xa,$(_0x4e7bcd(0x33c))[_0x4e7bcd(0x2bd)]+0xa]}),rKresli['uz']=!![]);}async function rGenerovat(){const _0x273a6d=_0x273699;if(!rozmStart)return;$(_0x273a6d(0x2db))['disabled']=!![],$(_0x273a6d(0x2db))[_0x273a6d(0x23a)]=_0x273a6d(0x332);try{const _0x11b471=await volat(_0x273a6d(0x29e),K[_0x273a6d(0x1e2)],tymId,{'start':{'lat':rozmStart[_0x273a6d(0x2ac)],'lng':rozmStart[_0x273a6d(0x25a)]},'cil':rozmCil?{'lat':rozmCil[_0x273a6d(0x2ac)],'lng':rozmCil['lng']}:null,'radius':+$(_0x273a6d(0x1d0))['value']});$('rozm')[_0x273a6d(0x237)][_0x273a6d(0x318)]('hidden');if(mapa){mapa[_0x273a6d(0x359)](_0x273a6d(0x392),rKlik);if(rozmVrstva)mapa[_0x273a6d(0x2d2)](rozmVrstva);}if(mapa)L[_0x273a6d(0x2d4)](rozmStart,{'radius':+$(_0x273a6d(0x1d0))[_0x273a6d(0x2e1)],'color':_0x273a6d(0x292),'weight':0x1,'dashArray':_0x273a6d(0x1fc),'fill':![],'interactive':![]})[_0x273a6d(0x2cf)](mapa);spust(_0x11b471,!![]);}catch(_0x5a92a4){toast(_0x5a92a4[_0x273a6d(0x2fa)],0x1b58);}$('rGo')[_0x273a6d(0x341)]=![],$(_0x273a6d(0x2db))[_0x273a6d(0x23a)]=_0x273a6d(0x310);}let sberData=null,sberVrstva=null,sberZnacky={},sberVybrane=null,sberRucne=![],sberPosledni={};function spustSber(_0x576b47){const _0x16a6ca=_0x273699;sberData={'sebrano':_0x576b47[_0x16a6ca(0x32b)]||[],'vysledek':_0x576b47[_0x16a6ca(0x376)]||null},$('panel')[_0x16a6ca(0x237)][_0x16a6ca(0x1c5)](_0x16a6ca(0x19f)),$(_0x16a6ca(0x388))[_0x16a6ca(0x2b0)][_0x16a6ca(0x2da)]=K[_0x16a6ca(0x331)]?_0x16a6ca(0x38c):'';K[_0x16a6ca(0x331)]&&($('vzd')[_0x16a6ca(0x23a)]=_0x16a6ca(0x30f),$(_0x16a6ca(0x246))[_0x16a6ca(0x23a)]=_0x16a6ca(0x313),$(_0x16a6ca(0x246))['classList'][_0x16a6ca(0x1c5)](_0x16a6ca(0x19f)));sberKresli();if(mapa&&K[_0x16a6ca(0x1b7)]['length'])mapa[_0x16a6ca(0x1b2)](K[_0x16a6ca(0x1b7)][_0x16a6ca(0x2ec)](_0x268015=>[_0x268015['lat'],_0x268015[_0x16a6ca(0x25a)]]),{'padding':[0x32,0x32],'maxZoom':0x10});!K['test']&&(startGps(),zapnoutKompas(),drzetObrazovku());sberCilAuto();if(mistoZAdresy){const _0x588036=mistoZAdresy;mistoZAdresy='',sberPrichod('',null,_0x588036);}}function sberKresli(){const _0x3f5ec8=_0x273699;if(!mapa)return;if(sberVrstva)mapa[_0x3f5ec8(0x2d2)](sberVrstva);sberVrstva=L[_0x3f5ec8(0x263)]()['addTo'](mapa),sberZnacky={},K[_0x3f5ec8(0x1b7)]['forEach'](_0x29c7fe=>{const _0x517343=_0x3f5ec8,_0x105cb0=sberData[_0x517343(0x32b)][_0x517343(0x1ae)](_0x29c7fe['id'])>=0x0,_0x3465f8=L['marker']([_0x29c7fe['lat'],_0x29c7fe[_0x517343(0x25a)]],{'icon':L[_0x517343(0x2be)]({'className':_0x517343(0x211)+(sberVybrane===_0x29c7fe['id']?_0x517343(0x336):''),'html':_0x105cb0?'✅':'📍','iconSize':[0x1e,0x1e],'iconAnchor':[0xf,0x1c]})})['addTo'](sberVrstva);_0x3465f8[_0x517343(0x221)](()=>sberPopup(_0x29c7fe)),sberZnacky[_0x29c7fe['id']]=_0x3465f8;if(sberVybrane===_0x29c7fe['id'])L[_0x517343(0x2d4)]([_0x29c7fe[_0x517343(0x2ac)],_0x29c7fe[_0x517343(0x25a)]],{'radius':_0x29c7fe['radius'],'color':_0x517343(0x27e),'weight':0x2,'fillOpacity':0.1,'interactive':![]})[_0x517343(0x2cf)](sberVrstva);}),$(_0x3f5ec8(0x357))[_0x3f5ec8(0x23a)]=_0x3f5ec8(0x2a7)+sberData['sebrano'][_0x3f5ec8(0x1f2)]+_0x3f5ec8(0x261)+K[_0x3f5ec8(0x2e4)]+(sberVybrane?_0x3f5ec8(0x2cc)+(K[_0x3f5ec8(0x1b7)][_0x3f5ec8(0x1dd)](_0x1dd746=>_0x1dd746['id']===sberVybrane)||{})[_0x3f5ec8(0x2d1)]:'');}function sberPopup(_0x5e81d6){const _0x525009=_0x273699,_0x5bb0f9=document[_0x525009(0x297)](_0x525009(0x1fe)),_0x2fdf90=sberData['sebrano'][_0x525009(0x1ae)](_0x5e81d6['id'])>=0x0,_0x14f65e=document[_0x525009(0x297)]('b');_0x14f65e[_0x525009(0x23a)]=(_0x2fdf90?'✅\x20':'')+_0x5e81d6[_0x525009(0x2d1)],_0x5bb0f9[_0x525009(0x228)](_0x14f65e);if(_0x5e81d6[_0x525009(0x253)]){const _0x573996=document['createElement']('img');_0x573996[_0x525009(0x1be)]=obrUrl(_0x5e81d6[_0x525009(0x253)]),_0x573996[_0x525009(0x1bf)]=_0x525009(0x253),_0x573996[_0x525009(0x2b0)][_0x525009(0x1f7)]='6px',_0x5bb0f9['appendChild'](_0x573996);}if(_0x5e81d6['popis']){const _0x50d136=document[_0x525009(0x297)](_0x525009(0x1fe));_0x50d136[_0x525009(0x2b0)][_0x525009(0x319)]=_0x525009(0x23f),_0x50d136['style'][_0x525009(0x259)]=_0x525009(0x35d),_0x50d136[_0x525009(0x23a)]=_0x5e81d6[_0x525009(0x279)],_0x5bb0f9[_0x525009(0x228)](_0x50d136);}const _0x15555c=document[_0x525009(0x297)](_0x525009(0x2af));_0x15555c[_0x525009(0x23a)]='🧭\x20Navigovat\x20sem',_0x15555c['onclick']=()=>{const _0x51372d=_0x525009;sberVybrane=_0x5e81d6['id'],sberRucne=!![],mapa[_0x51372d(0x317)](),sberKresli(),sberNastavCil();};if(!_0x2fdf90)_0x5bb0f9[_0x525009(0x228)](_0x15555c);if(!_0x2fdf90&&!K['test']){const _0x2f83f1=document['createElement'](_0x525009(0x2af));_0x2f83f1[_0x525009(0x1bf)]=_0x525009(0x1e0),_0x2f83f1[_0x525009(0x23a)]=_0x525009(0x32f),_0x2f83f1[_0x525009(0x250)]=()=>{const _0x3c6f54=_0x525009;mapa[_0x3c6f54(0x317)](),okno(_0x3c6f54(0x322)+_0x5e81d6[_0x3c6f54(0x2d1)],'',[{'t':_0x3c6f54(0x21e),'cls':_0x3c6f54(0x1e0),'f':zavritOkno}],navOdkazy(_0x5e81d6[_0x3c6f54(0x2ac)],_0x5e81d6[_0x3c6f54(0x25a)],_0x5e81d6['nazev']));},_0x5bb0f9['appendChild'](_0x2f83f1);}if(K['test']&&!_0x2fdf90){const _0x3e7276=document[_0x525009(0x297)](_0x525009(0x2af));_0x3e7276[_0x525009(0x23a)]=_0x525009(0x217),_0x3e7276[_0x525009(0x2b0)][_0x525009(0x225)]=_0x525009(0x1ed),_0x3e7276[_0x525009(0x250)]=()=>{mapa['closePopup'](),sberPrichod(_0x5e81d6['id'],null,'',!![]);},_0x5bb0f9['appendChild'](_0x3e7276);}return _0x5bb0f9;}function sberNastavCil(_0x2ce7aa){const _0x418d53=_0x273699,_0x57d695=K[_0x418d53(0x1b7)]['find'](_0x132231=>_0x132231['id']===sberVybrane);cil=_0x57d695?{'id':_0x57d695['id'],'lat':_0x57d695[_0x418d53(0x2ac)],'lng':_0x57d695['lng'],'radius':_0x57d695[_0x418d53(0x1d2)]}:null,prvniZoom=![];if(!_0x57d695){$(_0x418d53(0x37c))[_0x418d53(0x23a)]='🏆',$(_0x418d53(0x246))['textContent']=_0x418d53(0x243);return;}if(!_0x2ce7aa)prekreslit();}function sberCilAuto(_0x27d875){const _0x2d6dcd=_0x273699;if(sberRucne&&sberVybrane&&sberData[_0x2d6dcd(0x32b)][_0x2d6dcd(0x1ae)](sberVybrane)<0x0)return;const _0x2a7d0d=K[_0x2d6dcd(0x1b7)][_0x2d6dcd(0x27c)](_0xd3ce85=>sberData[_0x2d6dcd(0x32b)]['indexOf'](_0xd3ce85['id'])<0x0);if(!_0x2a7d0d[_0x2d6dcd(0x1f2)]){sberVybrane=null,sberKresli(),sberNastavCil();return;}let _0x4cf7d8=_0x2a7d0d[0x0];if(pozice)_0x4cf7d8=_0x2a7d0d[_0x2d6dcd(0x37d)]((_0x3eced5,_0x6feb3)=>vzdalenost(pozice['lat'],pozice[_0x2d6dcd(0x25a)],_0x6feb3[_0x2d6dcd(0x2ac)],_0x6feb3[_0x2d6dcd(0x25a)])<vzdalenost(pozice[_0x2d6dcd(0x2ac)],pozice[_0x2d6dcd(0x25a)],_0x3eced5[_0x2d6dcd(0x2ac)],_0x3eced5[_0x2d6dcd(0x25a)])?_0x6feb3:_0x3eced5,_0x2a7d0d[0x0]);(_0x4cf7d8['id']!==sberVybrane||!cil)&&(sberVybrane=_0x4cf7d8['id'],sberRucne=![],sberKresli(),sberNastavCil(_0x27d875));}function sberKontrola(){const _0x4f8f4e=_0x273699;if(busy||!pozice)return;for(const _0x4f8423 of K[_0x4f8f4e(0x1b7)]){if(sberData['sebrano'][_0x4f8f4e(0x1ae)](_0x4f8423['id'])>=0x0)continue;if(vzdalenost(pozice[_0x4f8f4e(0x2ac)],pozice['lng'],_0x4f8423[_0x4f8f4e(0x2ac)],_0x4f8423[_0x4f8f4e(0x25a)])<=_0x4f8423[_0x4f8f4e(0x1d2)]+Math[_0x4f8f4e(0x19b)](pozice[_0x4f8f4e(0x23d)],K[_0x4f8f4e(0x1fd)])&&Date['now']()-(sberPosledni[_0x4f8423['id']]||0x0)>0x3a98){sberPosledni[_0x4f8423['id']]=Date[_0x4f8f4e(0x37f)](),sberPrichod(_0x4f8423['id'],pozice,'');return;}}}async function sberPrichod(_0x277007,_0x1e5e2c,_0x3caa03,_0x57608e){const _0x1d8987=_0x273699;if(busy)return;busy=!![];try{const _0x54e867=await volat(_0x1d8987(0x345),K[_0x1d8987(0x1e2)],tymId,_0x277007,_0x1e5e2c,_0x3caa03||'',!!_0x57608e);if(!_0x54e867['ok']){busy=![],toast(_0x54e867[_0x1d8987(0x34b)]);return;}if(navigator[_0x1d8987(0x34c)])navigator[_0x1d8987(0x34c)]([0xc8,0x64,0xc8]);if(_0x54e867[_0x1d8987(0x2cb)]==='uz'){busy=![],toast('„'+_0x54e867[_0x1d8987(0x2d1)]+_0x1d8987(0x2a4));return;}if(_0x54e867[_0x1d8987(0x2cb)]===_0x1d8987(0x2fc)){oknoOtazky(_0x54e867['nazev'],_0x54e867[_0x1d8987(0x249)],_0x54e867[_0x1d8987(0x31a)],_0x22f21d=>sberOdpovedet(_0x54e867['id'],_0x22f21d),{'obrazek':_0x54e867['obrazek']});return;}sberRazitko(_0x54e867);}catch(_0xfe175){busy=![],toast(_0xfe175[_0x1d8987(0x2fa)]);}}async function sberOdpovedet(_0x14fc81,_0x3df926){const _0x31086b=_0x273699;document[_0x31086b(0x260)](_0x31086b(0x26c))[_0x31086b(0x1c6)](_0xb8e69a=>_0xb8e69a[_0x31086b(0x341)]=!![]);try{const _0x8339d9=await volat('sberOdpoved',K[_0x31086b(0x1e2)],tymId,_0x14fc81,_0x3df926);if(_0x8339d9[_0x31086b(0x2cb)]==='spatne'){if(navigator[_0x31086b(0x34c)])navigator[_0x31086b(0x34c)]([0x12c,0x64,0x12c]);toast('❌\x20'+_0x8339d9['text'],0xbb8),document[_0x31086b(0x260)](_0x31086b(0x26c))[_0x31086b(0x1c6)](_0x5d2772=>_0x5d2772[_0x31086b(0x341)]=![]);return;}if(_0x8339d9[_0x31086b(0x2cb)]==='uz'){zavritOkno();return;}sberRazitko(_0x8339d9);}catch(_0x3d8542){zavritOkno(),toast(_0x3d8542[_0x31086b(0x2fa)]);}}function sberRazitko(_0x108403){const _0x3da4f8=_0x273699;sberData[_0x3da4f8(0x32b)]=_0x108403[_0x3da4f8(0x32b)];if(_0x108403[_0x3da4f8(0x376)])sberData[_0x3da4f8(0x376)]=_0x108403[_0x3da4f8(0x376)];sberRucne=![],sberKresli(),sberCilAuto();const _0x1f7c2c=document[_0x3da4f8(0x297)](_0x3da4f8(0x1fe)),_0x23736c=document[_0x3da4f8(0x297)](_0x3da4f8(0x1fe));_0x23736c[_0x3da4f8(0x2b0)][_0x3da4f8(0x2e9)]=_0x3da4f8(0x323),_0x23736c[_0x3da4f8(0x23a)]='🏅',_0x1f7c2c[_0x3da4f8(0x228)](_0x23736c);const _0x2ed463=document['createElement']('p');_0x2ed463[_0x3da4f8(0x2b0)][_0x3da4f8(0x33f)]=_0x3da4f8(0x397),_0x2ed463[_0x3da4f8(0x23a)]=(_0x108403['text']||'')+_0x3da4f8(0x1ea)+_0x108403[_0x3da4f8(0x32b)][_0x3da4f8(0x1f2)]+_0x3da4f8(0x261)+_0x108403[_0x3da4f8(0x2b4)],_0x1f7c2c['appendChild'](_0x2ed463);if(_0x108403[_0x3da4f8(0x31e)]){okno(_0x3da4f8(0x2c8)+(_0x108403[_0x3da4f8(0x2a8)]||'Sbírka\x20je\x20kompletní!'),'',[{'t':'Sbírat\x20dál','f':zavritOkno}],vysledekObsah(_0x108403['vysledek']));return;}okno(_0x108403[_0x3da4f8(0x2d1)],'',[{'t':_0x3da4f8(0x1d6),'f':zavritOkno}],_0x1f7c2c);}function ukazSbirku(){const _0x20005b=_0x273699,_0x45e3f4=document['createElement']('div');_0x45e3f4[_0x20005b(0x1bf)]=_0x20005b(0x1e8),K[_0x20005b(0x1b7)][_0x20005b(0x1c6)](_0x58154e=>{const _0x126640=_0x20005b,_0x242a63=document[_0x126640(0x297)](_0x126640(0x1fe));_0x242a63[_0x126640(0x23a)]=(sberData[_0x126640(0x32b)][_0x126640(0x1ae)](_0x58154e['id'])>=0x0?'✅\x20':'⬜\x20')+_0x58154e[_0x126640(0x2d1)],_0x45e3f4[_0x126640(0x228)](_0x242a63);});if(sberData[_0x20005b(0x376)])_0x45e3f4['appendChild'](vysledekObsah(sberData[_0x20005b(0x376)]));okno(_0x20005b(0x37a)+sberData[_0x20005b(0x32b)][_0x20005b(0x1f2)]+_0x20005b(0x261)+K[_0x20005b(0x2e4)],'',[{'t':_0x20005b(0x21e),'cls':_0x20005b(0x1e0),'f':zavritOkno}],_0x45e3f4);}function obrUrl(_0x5967bd){const _0x1a8799=_0x273699;_0x5967bd=String(_0x5967bd||'')[_0x1a8799(0x216)]();const _0x160f84=_0x5967bd[_0x1a8799(0x21d)](/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);return _0x160f84?'https://drive.google.com/thumbnail?id='+_0x160f84[0x1]+_0x1a8799(0x33a):_0x5967bd;}const jeObrazek=_0x20d209=>/^https?:\/\/\S+$/i[_0x273699(0x331)](String(_0x20d209||'')['trim']());function oknoOtazky(_0x393131,_0x252402,_0x3f05e9,_0x4bf40c,_0x1aa7c8){const _0x3e62b0=_0x273699;_0x1aa7c8=_0x1aa7c8||{};const _0x9e397f=_0x3f05e9[_0x3e62b0(0x34e)]()[_0x3e62b0(0x31c)](()=>Math[_0x3e62b0(0x286)]()-0.5),_0x3993e8=[_0x3e62b0(0x339),_0x3e62b0(0x275),'#8e24aa',_0x3e62b0(0x2dd)];let _0xe07c4e=null;_0x1aa7c8[_0x3e62b0(0x1bb)]&&(_0xe07c4e=document[_0x3e62b0(0x297)]('div'),_0xe07c4e[_0x3e62b0(0x1bf)]=_0x3e62b0(0x1bb),_0xe07c4e[_0x3e62b0(0x23a)]=_0x1aa7c8[_0x3e62b0(0x1bb)]);const _0x49e987=document[_0x3e62b0(0x297)]('div');if(_0x1aa7c8[_0x3e62b0(0x22a)]){const _0x2c0048=document[_0x3e62b0(0x297)](_0x3e62b0(0x1fe));_0x2c0048[_0x3e62b0(0x1bf)]=_0x3e62b0(0x235),_0x2c0048['textContent']=_0x1aa7c8[_0x3e62b0(0x22a)],_0x49e987[_0x3e62b0(0x228)](_0x2c0048);}if(_0x1aa7c8[_0x3e62b0(0x253)]){const _0x4a415e=document['createElement'](_0x3e62b0(0x366));_0x4a415e[_0x3e62b0(0x1bf)]='obrazek',_0x4a415e[_0x3e62b0(0x1be)]=obrUrl(_0x1aa7c8[_0x3e62b0(0x253)]),_0x4a415e[_0x3e62b0(0x20c)]='',_0x49e987[_0x3e62b0(0x228)](_0x4a415e);}okno('❓\x20'+(_0x393131||_0x3e62b0(0x265)),_0x252402,_0x9e397f[_0x3e62b0(0x2ec)]((_0x3e13fe,_0x23496e)=>({'t':_0x3e13fe['text'],'cls':_0x3e62b0(0x399),'barva':_0x3993e8[_0x23496e%0x4],'f':()=>_0x4bf40c(_0x3e13fe['i'])})),null,_0xe07c4e,_0x49e987),busy=!![];}function initMapa(){const _0x35f7f2=_0x273699;if(mapa)return;mapa=L[_0x35f7f2(0x2ec)](_0x35f7f2(0x229),{'zoomControl':![]})['setView']([49.82,15.47],0x7);if(K[_0x35f7f2(0x384)]){const _0x39eb74=_0x5e837=>_0x35f7f2(0x2b6)+_0x5e837+_0x35f7f2(0x1f4)+encodeURIComponent(K[_0x35f7f2(0x384)]),_0x5adb2a=_0x35f7f2(0x1b3);vrstvy['turisticka']=L[_0x35f7f2(0x35a)](_0x39eb74(_0x35f7f2(0x30a)),{'maxZoom':0x13,'attribution':_0x5adb2a}),vrstvy[_0x35f7f2(0x39a)]=L[_0x35f7f2(0x35a)](_0x39eb74(_0x35f7f2(0x277)),{'maxZoom':0x13,'attribution':_0x5adb2a}),vrstvy[_0x35f7f2(0x23e)]=L[_0x35f7f2(0x263)]([L[_0x35f7f2(0x35a)](_0x39eb74(_0x35f7f2(0x374)),{'maxZoom':0x13,'attribution':_0x5adb2a}),L[_0x35f7f2(0x35a)](_0x39eb74(_0x35f7f2(0x1ee)),{'maxZoom':0x13})]);const _0x8af5b0=L[_0x35f7f2(0x2c5)][_0x35f7f2(0x33d)]({'options':{'position':_0x35f7f2(0x269)},'onAdd':()=>{const _0x16391e=_0x35f7f2,_0x1dc748=L[_0x16391e(0x1d7)][_0x16391e(0x1ab)]('a');return _0x1dc748[_0x16391e(0x1b9)]=_0x16391e(0x303),_0x1dc748[_0x16391e(0x1da)]='_blank',_0x1dc748[_0x16391e(0x334)]='<img\x20src=\x22https://api.mapy.com/img/api/logo.svg\x22\x20alt=\x22Mapy.com\x22\x20style=\x22height:22px\x22>',L[_0x16391e(0x349)][_0x16391e(0x38f)](_0x1dc748),_0x1dc748;}});logoMapy=new _0x8af5b0();}else['v-turisticka',_0x35f7f2(0x198),_0x35f7f2(0x30b)]['forEach'](_0x354c31=>$(_0x354c31)['classList'][_0x35f7f2(0x318)]('hidden'));vrstvy[_0x35f7f2(0x1e5)]=L[_0x35f7f2(0x35a)](_0x35f7f2(0x2c4),{'maxZoom':0x13,'attribution':_0x35f7f2(0x2bb)}),nastavVrstvu(nacti('mapa')||K[_0x35f7f2(0x229)]||'turisticka');}let logoMapy=null;function nastavVrstvu(_0x283135){const _0x52b277=_0x273699;if(!mapa)return;if(!vrstvy[_0x283135])_0x283135=vrstvy[_0x52b277(0x266)]?_0x52b277(0x266):_0x52b277(0x1e5);if(aktVrstva)mapa['removeLayer'](aktVrstva);aktVrstva=vrstvy[_0x283135][_0x52b277(0x2cf)](mapa);if(logoMapy){if(_0x283135==='osm')logoMapy[_0x52b277(0x1c5)]();else logoMapy[_0x52b277(0x2cf)](mapa);}uloz(_0x52b277(0x229),_0x283135),[_0x52b277(0x266),'zakladni',_0x52b277(0x23e),'osm'][_0x52b277(0x1c6)](_0x6de6c=>$('v-'+_0x6de6c)[_0x52b277(0x237)]['toggle'](_0x52b277(0x365),_0x6de6c===_0x283135));}let zobrazitPopis=nacti(_0x273699(0x279))==='1';function nastavPopis(_0x4e1bc2){const _0x19c504=_0x273699;zobrazitPopis=_0x4e1bc2,uloz(_0x19c504(0x279),_0x4e1bc2?'1':'0'),otocSipku();}function najdiMe(){const _0x5eb2e5=_0x273699;zavriMenu();if(pozice&&mapa)mapa[_0x5eb2e5(0x2b9)]([pozice[_0x5eb2e5(0x2ac)],pozice[_0x5eb2e5(0x25a)]],0x12);else toast(_0x5eb2e5(0x19a));}function nastavCil(_0x3ddeee){const _0x561505=_0x273699;cil=_0x3ddeee,$(_0x561505(0x357))[_0x561505(0x23a)]=_0x3ddeee[_0x561505(0x357)]||'';mapa&&mCil&&(mapa[_0x561505(0x2d2)](mCil),mapa['removeLayer'](kruh),mCil=null);mapa&&K[_0x561505(0x28e)]&&_0x3ddeee[_0x561505(0x2ac)]!=null&&(mCil=L['marker']([_0x3ddeee['lat'],_0x3ddeee[_0x561505(0x25a)]])['addTo'](mapa),kruh=L['circle']([_0x3ddeee[_0x561505(0x2ac)],_0x3ddeee[_0x561505(0x25a)]],{'radius':_0x3ddeee[_0x561505(0x1d2)],'color':_0x561505(0x27e),'weight':0x2,'fillOpacity':0.12})[_0x561505(0x2cf)](mapa));prvniZoom=!![];if(K['test']){$(_0x561505(0x37c))[_0x561505(0x23a)]=_0x561505(0x30f),$('smer')[_0x561505(0x237)][_0x561505(0x1c5)](_0x561505(0x19f)),$(_0x561505(0x246))['textContent']='Přesun\x20na\x20další\x20stanoviště…';if(mapa&&_0x3ddeee['lat']!=null)mapa[_0x561505(0x2b9)]([_0x3ddeee['lat'],_0x3ddeee[_0x561505(0x25a)]],0x11);return;}prekreslit();}let T=null,S=null,testCeka=[],testOdesila=null;function testPrichod(){if(T&&!busy)testOtevri();}const tTrasa=()=>T[_0x273699(0x2df)][_0x273699(0x27c)](_0x262dfe=>[_0x273699(0x2fc),'info',_0x273699(0x2b4)]['indexOf'](_0x262dfe['Typ'])>=0x0),tPrvni=()=>tTrasa()[0x0];function tSync(_0x6735ac,_0x52fa98,_0x540c24){testCeka['push']({'akce':_0x6735ac,'bod':_0x52fa98,'detail':_0x540c24||''}),tOdeslat();}function tOdeslat(){const _0x4595ae=_0x273699;if(testOdesila||!testCeka[_0x4595ae(0x1f2)])return testOdesila||Promise[_0x4595ae(0x2bc)]();const _0x5150f5=testCeka[_0x4595ae(0x34f)](0x0),_0x4adff4=Object[_0x4595ae(0x220)]({},S);return testOdesila=volat('testKrok',K[_0x4595ae(0x1e2)],tymId,_0x4adff4,_0x5150f5)[_0x4595ae(0x1c0)](()=>{})[_0x4595ae(0x24e)](()=>{return testOdesila=null,tOdeslat();}),testOdesila;}function tDalsi(_0x1830ae){const _0x2336e4=_0x273699,_0x4ceaed=String(_0x1830ae[_0x2336e4(0x1ce)]||'')[_0x2336e4(0x216)]();if(_0x4ceaed[_0x2336e4(0x351)]()===_0x2336e4(0x24f))return _0x2336e4(0x24f);if(_0x4ceaed)return _0x4ceaed;const _0x4e42c0=tTrasa(),_0xcf9805=_0x4e42c0[_0x2336e4(0x270)](_0x56c74b=>_0x56c74b['ID']===_0x1830ae['ID']);return _0x4e42c0[_0xcf9805+0x1]?_0x4e42c0[_0xcf9805+0x1]['ID']:_0x2336e4(0x24f);}function tSpatny(_0x107b1b,_0x578216){const _0x52390c=_0x273699,_0x39e311=_0x107b1b[_0x52390c(0x21c)]===_0x52390c(0x2fc)?String(_0x107b1b[_0x52390c(0x1b4)]||'')[_0x52390c(0x216)]():'';let _0x2617e7;if(_0x39e311&&_0x39e311[_0x52390c(0x351)]()!==_0x52390c(0x28f))_0x2617e7=_0x39e311[_0x52390c(0x335)](/[,; ]+/)[_0x52390c(0x2ec)](_0x91ddf1=>T[_0x52390c(0x229)][_0x91ddf1])['filter'](Boolean);else{const _0x30dff9=T[_0x52390c(0x2df)]['filter'](_0x514d87=>_0x514d87['Typ']===_0x52390c(0x2c6)&&_0x578216[_0x52390c(0x1ae)](_0x514d87['ID'])<0x0&&_0x514d87['ID']!==_0x107b1b['ID']),_0x39fcf7=_0x30dff9['filter'](_0x3525c5=>_0x3525c5[_0x52390c(0x208)]!=null);if(_0x39fcf7['length']&&_0x107b1b[_0x52390c(0x208)]!=null)_0x39fcf7['sort']((_0x10f11a,_0x16da72)=>vzdalenost(_0x107b1b['Lat'],_0x107b1b['Lng'],_0x10f11a['Lat'],_0x10f11a[_0x52390c(0x1d8)])-vzdalenost(_0x107b1b[_0x52390c(0x208)],_0x107b1b[_0x52390c(0x1d8)],_0x16da72[_0x52390c(0x208)],_0x16da72[_0x52390c(0x1d8)])),_0x2617e7=_0x39fcf7['slice'](0x0,T['nast'][_0x52390c(0x346)]);else _0x2617e7=_0x30dff9;}return _0x2617e7[_0x52390c(0x1f2)]?_0x2617e7[Math[_0x52390c(0x36e)](Math[_0x52390c(0x286)]()*_0x2617e7[_0x52390c(0x1f2)])]:null;}function tPocet(_0x2b6de0){const _0x2b6863=_0x273699,_0x372b4b=(String(_0x2b6de0||'')[_0x2b6863(0x21d)](/\d+/g)||[])[_0x2b6863(0x2ec)](Number);if(!_0x372b4b['length'])return 0x1;if(_0x372b4b[_0x2b6863(0x1f2)]===0x1)return _0x372b4b[0x0];const _0x4aac1b=Math[_0x2b6863(0x19b)](_0x372b4b[0x0],_0x372b4b[0x1]),_0x3eadc6=Math[_0x2b6863(0x2cd)](_0x372b4b[0x0],_0x372b4b[0x1]);return _0x4aac1b+Math[_0x2b6863(0x36e)](Math['random']()*(_0x3eadc6-_0x4aac1b+0x1));}function tVedlejsi(_0x58e5be){const _0xea0e69=_0x273699;if(_0x58e5be[_0xea0e69(0x31a)][_0xea0e69(0x1f2)]>=0x2&&_0x58e5be[_0xea0e69(0x39b)])return _0x58e5be;const _0x4e8ed9=T[_0xea0e69(0x2df)][_0xea0e69(0x27c)](_0x538e0c=>_0x538e0c[_0xea0e69(0x21c)]===_0xea0e69(0x1af)&&_0x538e0c[_0xea0e69(0x31a)][_0xea0e69(0x1f2)]>=0x2&&_0x538e0c[_0xea0e69(0x39b)]);if(!_0x4e8ed9[_0xea0e69(0x1f2)])return null;const _0x664834=String(S[_0xea0e69(0x24d)]||'')[_0xea0e69(0x335)](',');let _0x35e0b7=_0x4e8ed9['filter'](_0x280954=>_0x664834['indexOf'](_0x280954['ID'])<0x0);return!_0x35e0b7[_0xea0e69(0x1f2)]&&(_0x35e0b7=_0x4e8ed9,S[_0xea0e69(0x24d)]=''),_0x35e0b7[Math[_0xea0e69(0x36e)](Math[_0xea0e69(0x286)]()*_0x35e0b7['length'])];}function tOtazkaBodu(_0x1641e2){const _0x5a6af3=_0x273699;if(_0x1641e2[_0x5a6af3(0x31a)][_0x5a6af3(0x1f2)]>=0x2&&_0x1641e2[_0x5a6af3(0x39b)])return _0x1641e2;const _0x5a5033=T[_0x5a6af3(0x2df)][_0x5a6af3(0x27c)](_0x44655c=>_0x44655c[_0x5a6af3(0x21c)]===_0x5a6af3(0x24a)&&_0x44655c['odpovedi']['length']>=0x2&&_0x44655c['Spravne']);if(!_0x5a5033[_0x5a6af3(0x1f2)])return _0x1641e2;let _0x3ccd4b={};try{_0x3ccd4b=JSON[_0x5a6af3(0x350)](S[_0x5a6af3(0x2c9)]||'{}')||{};}catch(_0x19f251){}if(_0x3ccd4b[_0x1641e2['ID']]&&T[_0x5a6af3(0x229)][_0x3ccd4b[_0x1641e2['ID']]])return T[_0x5a6af3(0x229)][_0x3ccd4b[_0x1641e2['ID']]];const _0x4ada8c=Object[_0x5a6af3(0x2ff)](_0x3ccd4b)[_0x5a6af3(0x2ec)](_0x3bdfc6=>_0x3ccd4b[_0x3bdfc6]);let _0x56a0d0=_0x5a5033[_0x5a6af3(0x27c)](_0x52b76f=>_0x4ada8c[_0x5a6af3(0x1ae)](_0x52b76f['ID'])<0x0);if(!_0x56a0d0[_0x5a6af3(0x1f2)])_0x56a0d0=_0x5a5033;const _0x194c74=_0x56a0d0[Math[_0x5a6af3(0x36e)](Math[_0x5a6af3(0x286)]()*_0x56a0d0[_0x5a6af3(0x1f2)])];return _0x3ccd4b[_0x1641e2['ID']]=_0x194c74['ID'],S[_0x5a6af3(0x2c9)]=JSON[_0x5a6af3(0x274)](_0x3ccd4b),_0x194c74;}function tCil(_0x5e58d8){const _0x557014=_0x273699,_0x267fc4={'id':_0x5e58d8['ID'],'lat':_0x5e58d8['Lat'],'lng':_0x5e58d8[_0x557014(0x1d8)],'radius':_0x5e58d8[_0x557014(0x333)]||0xa,'napoveda':_0x5e58d8[_0x557014(0x343)]||''};nastavCil(_0x267fc4);}function testOtevri(){const _0x28010c=_0x273699;zavritOkno();const _0x3d5018=T[_0x28010c(0x229)][S[_0x28010c(0x2d9)]];if(!_0x3d5018){toast(_0x28010c(0x1b5)+S[_0x28010c(0x2d9)]+_0x28010c(0x251));return;}tCil(_0x3d5018);if(_0x3d5018[_0x28010c(0x21c)]===_0x28010c(0x2fc)){tSync(_0x28010c(0x262),_0x3d5018['ID']);const _0x142c37=tOtazkaBodu(_0x3d5018),_0x52751b=_0x3d5018['ID']===tPrvni()['ID'];oknoOtazky(_0x3d5018[_0x28010c(0x2b8)]||_0x142c37[_0x28010c(0x2b8)],_0x142c37[_0x28010c(0x362)],_0x142c37[_0x28010c(0x31a)],_0x16f6f5=>testOdpoved(_0x3d5018,_0x142c37,_0x16f6f5),{'uvitani':_0x52751b?T[_0x28010c(0x204)][_0x28010c(0x2e2)]:'','uvod':_0x52751b?T[_0x28010c(0x22a)]:'','obrazek':_0x142c37[_0x28010c(0x2ba)]});return;}if(_0x3d5018[_0x28010c(0x21c)]===_0x28010c(0x2c6)){if((Number(S[_0x28010c(0x232)])||0x0)>0x0){let _0x205558=S[_0x28010c(0x2d0)]?T[_0x28010c(0x229)][S[_0x28010c(0x2d0)]]:null;if(!_0x205558){_0x205558=tVedlejsi(_0x3d5018);if(_0x205558){S[_0x28010c(0x2d0)]=_0x205558['ID'];if(_0x205558!==_0x3d5018)S[_0x28010c(0x24d)]=String(S['PouziteVedlejsi']||'')[_0x28010c(0x335)](',')[_0x28010c(0x27c)](Boolean)[_0x28010c(0x2f4)](_0x205558['ID'])[_0x28010c(0x344)](',');}}if(_0x205558){tSync(_0x28010c(0x262),_0x3d5018['ID']),oknoOtazky(_0x205558===_0x3d5018?'':_0x205558['Nazev'],_0x205558['Text'],_0x205558['odpovedi'],_0x5a3e1c=>testNavic(_0x3d5018,_0x205558,_0x5a3e1c),{'obrazek':_0x205558[_0x28010c(0x2ba)]});return;}}const _0xabe929=S['PosledniOtazka']||tPrvni()['ID'];Object[_0x28010c(0x220)](S,{'Aktualni':_0xabe929,'Odbocka':0x0,'OdbockaBody':'','VedlejsiOtazka':''}),tSync(_0x28010c(0x262),_0x3d5018['ID']),okno(_0x28010c(0x300),T[_0x28010c(0x204)][_0x28010c(0x1f1)],[{'t':_0x28010c(0x1d6),'f':testOtevri}]);return;}if(_0x3d5018[_0x28010c(0x21c)]==='cil'){testKonec(_0x3d5018['ID'],_0x3d5018['Text']);return;}const _0x1536d6=tDalsi(_0x3d5018);if(_0x1536d6==='CIL'){testKonec(_0x3d5018['ID'],_0x3d5018[_0x28010c(0x362)]);return;}S[_0x28010c(0x2d9)]=_0x1536d6,tSync(_0x28010c(0x262),_0x3d5018['ID']),okno(_0x3d5018[_0x28010c(0x2b8)]||'Informace',_0x3d5018[_0x28010c(0x362)],[{'t':_0x28010c(0x1d6),'f':testOtevri}]);}function testOdpoved(_0x366d9d,_0x2469d8,_0x189d26){const _0x3c2c14=_0x273699,_0x39bffe=_0x3c2c14(0x1b0)[_0x189d26],_0x147a8b=_0x39bffe===_0x2469d8[_0x3c2c14(0x39b)],_0x3eb6de=_0x2469d8['odpovedi'][_0x3c2c14(0x1dd)](_0xf5efe1=>_0xf5efe1['i']===_0x189d26);if(_0x147a8b){const _0x4ae589=tDalsi(_0x366d9d);if(_0x4ae589===_0x3c2c14(0x24f)){tSync(_0x3c2c14(0x378),_0x366d9d['ID'],_0x39bffe+':\x20'+_0x3eb6de[_0x3c2c14(0x249)]),testKonec(_0x366d9d['ID'],'');return;}S[_0x3c2c14(0x2d9)]=_0x4ae589,tSync('odpověď\x20✓',_0x366d9d['ID'],_0x39bffe+':\x20'+_0x3eb6de[_0x3c2c14(0x249)]);}else{S[_0x3c2c14(0x1a5)]=(Number(S[_0x3c2c14(0x1a5)])||0x0)+0x1;const _0x4f53d5=tSpatny(_0x366d9d,[]);if(_0x4f53d5)Object[_0x3c2c14(0x220)](S,{'Aktualni':_0x4f53d5['ID'],'PosledniOtazka':_0x366d9d['ID'],'Odbocka':tPocet(T[_0x3c2c14(0x204)][_0x3c2c14(0x307)]),'OdbockaBody':_0x4f53d5['ID'],'VedlejsiOtazka':''});tSync(_0x3c2c14(0x1f5),_0x366d9d['ID'],_0x39bffe+':\x20'+_0x3eb6de[_0x3c2c14(0x249)]);}toast(T[_0x3c2c14(0x204)][_0x3c2c14(0x284)],0x4b0),testOtevri();}function testNavic(_0x4d0601,_0x3125bc,_0x319b86){const _0x5491ae=_0x273699,_0x1f60a9=_0x5491ae(0x1b0)[_0x319b86],_0x1d71f7=_0x1f60a9===_0x3125bc[_0x5491ae(0x39b)],_0x43d0a7=_0x3125bc[_0x5491ae(0x31a)]['find'](_0x566601=>'ABCD'[_0x566601['i']]===_0x3125bc['Spravne']);tSync(_0x1d71f7?_0x5491ae(0x245):_0x5491ae(0x1c7),_0x4d0601['ID'],(_0x3125bc===_0x4d0601?'':_0x3125bc['ID']+'\x20')+_0x1f60a9);const _0x1b142e=_0x1d71f7?_0x5491ae(0x233):_0x5491ae(0x195),_0x25534e=_0x1d71f7?_0x5491ae(0x36c):_0x5491ae(0x385)+(_0x43d0a7?_0x43d0a7[_0x5491ae(0x249)]:'')+'.',_0x399bc7=(Number(S[_0x5491ae(0x232)])||0x1)-0x1;if(_0x399bc7>0x0){const _0xb44259=String(S[_0x5491ae(0x29b)]||'')[_0x5491ae(0x335)](',')[_0x5491ae(0x27c)](Boolean),_0x4b2767=tSpatny(_0x4d0601,_0xb44259);if(_0x4b2767){Object[_0x5491ae(0x220)](S,{'Aktualni':_0x4b2767['ID'],'Odbocka':_0x399bc7,'OdbockaBody':_0xb44259['concat'](_0x4b2767['ID'])[_0x5491ae(0x344)](','),'VedlejsiOtazka':''}),tSync('',''),okno(_0x1b142e,_0x25534e+_0x5491ae(0x1cc),[{'t':_0x5491ae(0x1d6),'f':testOtevri}]);return;}}Object[_0x5491ae(0x220)](S,{'Aktualni':S[_0x5491ae(0x390)]||tPrvni()['ID'],'Odbocka':0x0,'OdbockaBody':'','VedlejsiOtazka':''}),tSync('',''),okno(_0x1b142e,_0x25534e+'\x0a\x0a'+T[_0x5491ae(0x204)][_0x5491ae(0x1f1)],[{'t':_0x5491ae(0x1d6),'f':testOtevri}]);}async function testKonec(_0x10ffab,_0x306a05){const _0x33a6e5=_0x273699;okno(_0x33a6e5(0x33e),_0x33a6e5(0x21a),[]);while(testOdesila)await testOdesila;try{const _0x32bcce=await volat(_0x33a6e5(0x1e6),K[_0x33a6e5(0x1e2)],tymId,S,testCeka[_0x33a6e5(0x34f)](0x0)[_0x33a6e5(0x2f4)]([{'akce':'','bod':_0x10ffab,'text':_0x306a05||''}]),!![]);zavritOkno(),ukazCil(_0x32bcce[_0x33a6e5(0x376)],_0x32bcce['text']||T['nast']['ZpravaCil']);}catch(_0xfc06a1){toast(_0xfc06a1['message'],0x1f40);}}function startGps(){const _0x17bde3=_0x273699;if(!navigator[_0x17bde3(0x27d)]){$(_0x17bde3(0x246))['textContent']=_0x17bde3(0x25d);return;}if(watchId!==null)return;watchId=navigator[_0x17bde3(0x27d)][_0x17bde3(0x199)](_0x4d94bb=>{const _0x27eab9=_0x17bde3;pozice={'lat':_0x4d94bb[_0x27eab9(0x352)][_0x27eab9(0x2ce)],'lng':_0x4d94bb[_0x27eab9(0x352)][_0x27eab9(0x30e)],'acc':_0x4d94bb[_0x27eab9(0x352)][_0x27eab9(0x23b)]};try{posliPolohu();}catch(_0x3dfffb){}K[_0x27eab9(0x2eb)]&&sberData&&(sberCilAuto(!![]),sberKontrola());if(!$(_0x27eab9(0x33c))[_0x27eab9(0x237)][_0x27eab9(0x2fe)](_0x27eab9(0x19f)))rKresli();zdrojKurzu!==_0x27eab9(0x21f)&&_0x4d94bb[_0x27eab9(0x352)][_0x27eab9(0x1fa)]!=null&&!isNaN(_0x4d94bb[_0x27eab9(0x352)][_0x27eab9(0x1fa)])&&_0x4d94bb[_0x27eab9(0x352)][_0x27eab9(0x324)]>0.7&&(kurz=_0x4d94bb[_0x27eab9(0x352)][_0x27eab9(0x1fa)],zdrojKurzu=_0x27eab9(0x327)),prekreslit();},_0x2479ba=>{const _0x287036=_0x17bde3;$(_0x287036(0x246))[_0x287036(0x23a)]=_0x287036(0x241);},{'enableHighAccuracy':!![],'maximumAge':0xbb8,'timeout':0x4e20});}let posledniOdeslana=null;function posliPolohu(){const _0x9ce0ed=_0x273699;if(!K[_0x9ce0ed(0x22c)]||!tymId||!pozice||$(_0x9ce0ed(0x215))['classList']['contains'](_0x9ce0ed(0x19f)))return;const _0x121598=Date[_0x9ce0ed(0x37f)]();if(posledniOdeslana){const _0x4333ed=_0x121598-posledniOdeslana[_0x9ce0ed(0x1cb)],_0x6dce15=vzdalenost(pozice[_0x9ce0ed(0x2ac)],pozice[_0x9ce0ed(0x25a)],posledniOdeslana[_0x9ce0ed(0x2ac)],posledniOdeslana[_0x9ce0ed(0x25a)]);if(!(_0x6dce15>=K[_0x9ce0ed(0x1c9)]&&_0x4333ed>=0x2710||_0x4333ed>=0xea60))return;}posledniOdeslana={'lat':pozice['lat'],'lng':pozice[_0x9ce0ed(0x25a)],'cas':_0x121598},volat(_0x9ce0ed(0x1fb),K[_0x9ce0ed(0x1e2)],tymId,pozice)[_0x9ce0ed(0x1c0)](()=>{});}function stopGps(){const _0x9ae2b1=_0x273699;if(watchId!==null)navigator[_0x9ae2b1(0x27d)][_0x9ae2b1(0x1ef)](watchId);watchId=null;}function prekreslit(){const _0x58e7a9=_0x273699;if(!pozice)return;if(mapa&&!mJa)mJa=L[_0x58e7a9(0x1c1)]([pozice[_0x58e7a9(0x2ac)],pozice[_0x58e7a9(0x25a)]],{'radius':0x9,'color':_0x58e7a9(0x1a9),'weight':0x3,'fillColor':_0x58e7a9(0x25c),'fillOpacity':0x1})['addTo'](mapa);if(mJa)mJa[_0x58e7a9(0x272)]([pozice[_0x58e7a9(0x2ac)],pozice['lng']]);if(!cil)return;if(cil[_0x58e7a9(0x2ac)]==null){$(_0x58e7a9(0x37c))[_0x58e7a9(0x23a)]='?',$(_0x58e7a9(0x246))[_0x58e7a9(0x23a)]=_0x58e7a9(0x2d8);return;}const _0xdb532d=vzdalenost(pozice[_0x58e7a9(0x2ac)],pozice[_0x58e7a9(0x25a)],cil[_0x58e7a9(0x2ac)],cil[_0x58e7a9(0x25a)]);azimutCile=azimut(pozice['lat'],pozice[_0x58e7a9(0x25a)],cil[_0x58e7a9(0x2ac)],cil[_0x58e7a9(0x25a)]),$(_0x58e7a9(0x37c))[_0x58e7a9(0x23a)]=_0xdb532d<0x3e8?Math[_0x58e7a9(0x2a9)](_0xdb532d)+'\x20m':(_0xdb532d/0x3e8)['toFixed'](0x1)['replace']('.',',')+_0x58e7a9(0x234),$(_0x58e7a9(0x36a))[_0x58e7a9(0x237)][_0x58e7a9(0x207)](_0x58e7a9(0x19f),!!K[_0x58e7a9(0x331)]||_0xdb532d<(K[_0x58e7a9(0x37e)]||0x190)),otocSipku(),prvniZoom&&mapa&&(mapa[_0x58e7a9(0x1b2)]([[pozice[_0x58e7a9(0x2ac)],pozice['lng']],[cil[_0x58e7a9(0x2ac)],cil[_0x58e7a9(0x25a)]]],{'padding':[0x3c,0x3c],'maxZoom':0x12}),prvniZoom=![]),!K[_0x58e7a9(0x2eb)]&&!busy&&_0xdb532d<=cil['radius']+Math[_0x58e7a9(0x19b)](pozice[_0x58e7a9(0x23d)],K[_0x58e7a9(0x1fd)])&&Date['now']()-posledniAuto>0x1f40&&(posledniAuto=Date['now'](),prichod(pozice,'',!![]));}async function prichod(_0x1e301a,_0x4ed9ef,_0x365812,_0xcfdfc3,_0xe71568){const _0x3193c3=_0x273699;if(busy)return;busy=!![];try{const _0x428bcc=await volat(_0x3193c3(0x314),K[_0x3193c3(0x1e2)],tymId,_0x1e301a,_0x4ed9ef,!!_0xcfdfc3,!!_0xe71568);if(!_0x428bcc['ok']){busy=![];if(!_0x365812)toast(_0x428bcc[_0x3193c3(0x34b)]);return;}if(navigator['vibrate'])navigator['vibrate']([0xc8,0x64,0xc8]);if(_0x428bcc['typ']===_0x3193c3(0x2fc))oknoOtazky(_0x428bcc[_0x3193c3(0x2d1)],_0x428bcc[_0x3193c3(0x249)],_0x428bcc[_0x3193c3(0x31a)],_0x1c982b=>odpovedet(_0x428bcc['id'],_0x1c982b),{'uvitani':_0x428bcc[_0x3193c3(0x1bb)],'uvod':_0x428bcc[_0x3193c3(0x22a)],'obrazek':_0x428bcc[_0x3193c3(0x253)]});else{if(_0x428bcc[_0x3193c3(0x2cb)]===_0x3193c3(0x34b))okno(_0x428bcc[_0x3193c3(0x38e)],_0x428bcc['text'],[{'t':_0x3193c3(0x1d6),'f':()=>{const _0x306f7c=_0x3193c3;zavritOkno(),nastavCil(_0x428bcc[_0x306f7c(0x2b4)]);}}]);else _0x428bcc['typ']===_0x3193c3(0x2b4)&&ukazCil(_0x428bcc[_0x3193c3(0x376)],_0x428bcc[_0x3193c3(0x249)]);}}catch(_0x199197){busy=![],toast(_0x199197[_0x3193c3(0x2fa)]);}}async function odpovedet(_0x2445d2,_0x356b91){const _0x48b38e=_0x273699;document['querySelectorAll']('#oTlacitka\x20button')['forEach'](_0x708c84=>_0x708c84[_0x48b38e(0x341)]=!![]);try{const _0x3bd118=await volat('odpovedet',K[_0x48b38e(0x1e2)],tymId,_0x2445d2,_0x356b91,pozice);zavritOkno();if(_0x3bd118[_0x48b38e(0x2cb)]==='cil'){ukazCil(_0x3bd118[_0x48b38e(0x376)],_0x3bd118[_0x48b38e(0x249)]);return;}if(_0x3bd118[_0x48b38e(0x2cb)]===_0x48b38e(0x376)){if(navigator[_0x48b38e(0x34c)])navigator[_0x48b38e(0x34c)](_0x3bd118[_0x48b38e(0x2ab)]?0x96:[0x12c,0x64,0x12c]);okno(_0x3bd118[_0x48b38e(0x38e)],_0x3bd118['text'],[{'t':_0x48b38e(0x1d6),'f':()=>{zavritOkno(),nastavCil(_0x3bd118['cil']);}}]),busy=!![];return;}nastavCil(_0x3bd118[_0x48b38e(0x2b4)]),toast(_0x3bd118['zprava']);}catch(_0x26021f){zavritOkno(),toast(_0x26021f[_0x48b38e(0x2fa)]);}}function _0x6716(_0x2d8855,_0x2b996e){_0x2d8855=_0x2d8855-0x194;const _0x43cab5=_0x43ca();let _0x6716b9=_0x43cab5[_0x2d8855];if(_0x6716['hUTkaY']===undefined){var _0x3ccd7a=function(_0x53ee32){const _0x2b974f='abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789+/=';let _0x5a5aeb='',_0xf971d8='';for(let _0x389664=0x0,_0x431e20,_0x4164f4,_0x443a7c=0x0;_0x4164f4=_0x53ee32['charAt'](_0x443a7c++);~_0x4164f4&&(_0x431e20=_0x389664%0x4?_0x431e20*0x40+_0x4164f4:_0x4164f4,_0x389664++%0x4)?_0x5a5aeb+=String['fromCharCode'](0xff&_0x431e20>>(-0x2*_0x389664&0x6)):0x0){_0x4164f4=_0x2b974f['indexOf'](_0x4164f4);}for(let _0xc84bef=0x0,_0x6f950d=_0x5a5aeb['length'];_0xc84bef<_0x6f950d;_0xc84bef++){_0xf971d8+='%'+('00'+_0x5a5aeb['charCodeAt'](_0xc84bef)['toString'](0x10))['slice'](-0x2);}return decodeURIComponent(_0xf971d8);};_0x6716['AiiUkI']=_0x3ccd7a,_0x6716['IfcqPL']={},_0x6716['hUTkaY']=!![];}const _0x1767b4=_0x43cab5[0x0],_0xa22065=_0x2d8855+_0x1767b4,_0x298509=_0x6716['IfcqPL'][_0xa22065];return!_0x298509?(_0x6716b9=_0x6716['AiiUkI'](_0x6716b9),_0x6716['IfcqPL'][_0xa22065]=_0x6716b9):_0x6716b9=_0x298509,_0x6716b9;}function zadatKod(){const _0x3870ae=_0x273699,_0x24f956=$(_0x3870ae(0x321))['value']['trim']();if(!_0x24f956)return;$('rucniKod')['value']='',$(_0x3870ae(0x321))['blur'](),zavriMenu();if(K[_0x3870ae(0x2eb)])sberPrichod('',null,_0x24f956);else prichod(pozice,_0x24f956,![]);}async function ukoncitHru(){const _0x11e584=_0x273699;if(!confirm(_0x11e584(0x1db)))return;try{await volat(_0x11e584(0x2de),K[_0x11e584(0x1e2)],tymId),zavriMenu(),stopGps(),$(_0x11e584(0x215))['classList'][_0x11e584(0x318)](_0x11e584(0x19f)),$(_0x11e584(0x222))['classList'][_0x11e584(0x318)](_0x11e584(0x19f)),sberData=null;if(sberVrstva&&mapa)mapa[_0x11e584(0x2d2)](sberVrstva);okno(_0x11e584(0x2aa),_0x11e584(0x24c),[{'t':'🏠\x20Moje\x20hry','cls':_0x11e584(0x1e0),'f':odejit}]);}catch(_0x38bf67){toast(_0x38bf67[_0x11e584(0x2fa)]);}}function ukazCil(_0x29894b,_0x2b3a51){const _0x154877=_0x273699;stopGps(),$(_0x154877(0x222))[_0x154877(0x237)][_0x154877(0x318)](_0x154877(0x19f)),$(_0x154877(0x215))[_0x154877(0x237)]['add']('hidden'),busy=!![],okno('🏆\x20Jste\x20v\x20cíli!',_0x2b3a51||'',[{'t':_0x154877(0x1d3),'cls':'druhe','f':odejit}],vysledekObsah(_0x29894b));}function vysledekObsah(_0x9cde9a){const _0x321c80=_0x273699,_0x18ba09=document[_0x321c80(0x297)](_0x321c80(0x1fe));if(_0x9cde9a){const _0x5e36ba=document[_0x321c80(0x297)]('p');_0x5e36ba[_0x321c80(0x23a)]=_0x321c80(0x1c3)+_0x9cde9a[_0x321c80(0x1cb)]+_0x321c80(0x2c2)+_0x9cde9a[_0x321c80(0x375)]+(_0x9cde9a[_0x321c80(0x2b2)]?_0x321c80(0x1dc)+_0x9cde9a[_0x321c80(0x2b2)]+'.\x20z\x20'+_0x9cde9a[_0x321c80(0x338)]+_0x321c80(0x2a5):'')+(_0x9cde9a[_0x321c80(0x353)]?_0x321c80(0x380)+_0x9cde9a['hraje']:'')+(_0x9cde9a[_0x321c80(0x331)]?_0x321c80(0x227):''),_0x18ba09[_0x321c80(0x228)](_0x5e36ba);if(_0x9cde9a[_0x321c80(0x31d)]&&_0x9cde9a[_0x321c80(0x31d)][_0x321c80(0x1f2)]){const _0x7e0661=document['createElement'](_0x321c80(0x38d));_0x7e0661[_0x321c80(0x334)]=_0x321c80(0x283),_0x9cde9a[_0x321c80(0x31d)][_0x321c80(0x1c6)](_0x10900e=>{const _0x1d7a99=_0x321c80,_0x581d5d=document[_0x1d7a99(0x297)]('tr');if(_0x10900e['ja'])_0x581d5d[_0x1d7a99(0x1bf)]='ja';[_0x10900e[_0x1d7a99(0x2b2)]+'.',_0x10900e[_0x1d7a99(0x2d1)],_0x10900e[_0x1d7a99(0x1cb)],_0x10900e[_0x1d7a99(0x375)]][_0x1d7a99(0x1c6)](_0x37890a=>{const _0x4b4ad6=_0x1d7a99,_0x2304e3=document[_0x4b4ad6(0x297)]('td');_0x2304e3['textContent']=_0x37890a,_0x581d5d[_0x4b4ad6(0x228)](_0x2304e3);}),_0x7e0661[_0x1d7a99(0x228)](_0x581d5d);}),_0x18ba09['appendChild'](_0x7e0661);}}return _0x18ba09;}function okno(_0x1bf166,_0x5efe8f,_0x42bf0e,_0x19c297,_0x1698d6,_0x389119){const _0x1133a9=_0x273699,_0x342930=document[_0x1133a9(0x35c)](_0x1133a9(0x1b8));if(_0x342930)_0x342930['remove']();if(_0x1698d6)$(_0x1133a9(0x38b))[_0x1133a9(0x35c)](_0x1133a9(0x287))[_0x1133a9(0x276)](_0x1698d6);$(_0x1133a9(0x1e4))['textContent']=_0x1bf166||'',$(_0x1133a9(0x1e9))['innerHTML']='';if(_0x389119)$('oPred')[_0x1133a9(0x228)](_0x389119);$(_0x1133a9(0x26d))[_0x1133a9(0x23a)]=_0x5efe8f||'',$(_0x1133a9(0x26d))[_0x1133a9(0x237)][_0x1133a9(0x207)](_0x1133a9(0x19f),!_0x5efe8f);const _0x5e3e5e=$(_0x1133a9(0x2ca));_0x5e3e5e[_0x1133a9(0x334)]='';if(_0x19c297)_0x5e3e5e[_0x1133a9(0x228)](_0x19c297);const _0x3361c1=$(_0x1133a9(0x389));_0x3361c1[_0x1133a9(0x334)]='',_0x42bf0e[_0x1133a9(0x1c6)](_0x2fe241=>{const _0xbc6a95=_0x1133a9,_0x52ab38=document[_0xbc6a95(0x297)](_0xbc6a95(0x2af));if(_0x2fe241['cls']===_0xbc6a95(0x399)&&jeObrazek(_0x2fe241['t'])){const _0x3be0f3=document['createElement'](_0xbc6a95(0x366));_0x3be0f3[_0xbc6a95(0x1be)]=obrUrl(_0x2fe241['t']),_0x3be0f3[_0xbc6a95(0x20c)]=_0xbc6a95(0x396),_0x52ab38[_0xbc6a95(0x228)](_0x3be0f3);}else _0x52ab38['textContent']=_0x2fe241['t'];if(_0x2fe241[_0xbc6a95(0x2f7)])_0x52ab38[_0xbc6a95(0x1bf)]=_0x2fe241[_0xbc6a95(0x2f7)];if(_0x2fe241[_0xbc6a95(0x32e)])_0x52ab38[_0xbc6a95(0x2b0)][_0xbc6a95(0x225)]=_0x2fe241['barva'];_0x52ab38[_0xbc6a95(0x250)]=_0x2fe241['f'],_0x3361c1['appendChild'](_0x52ab38);}),$(_0x1133a9(0x38b))[_0x1133a9(0x237)][_0x1133a9(0x1c5)](_0x1133a9(0x19f));}function zavritOkno(){const _0x5c52bd=_0x273699;$(_0x5c52bd(0x38b))['classList'][_0x5c52bd(0x318)](_0x5c52bd(0x19f)),busy=![];}function otevriMenu(){const _0x51113e=_0x273699;$(_0x51113e(0x258))[_0x51113e(0x237)][_0x51113e(0x1c5)](_0x51113e(0x19f));}function zavriMenu(){const _0x3f5408=_0x273699;$(_0x3f5408(0x258))[_0x3f5408(0x237)][_0x3f5408(0x318)](_0x3f5408(0x19f));}let kurz=null,zdrojKurzu=null,azimutCile=null,natoceni=0x0,cekaSnimek=![],posluchac=![];async function zapnoutKompas(){const _0x38d044=_0x273699;try{if(typeof DeviceOrientationEvent!==_0x38d044(0x361)&&typeof DeviceOrientationEvent[_0x38d044(0x2c0)]==='function'){const _0x44e5bb=await DeviceOrientationEvent[_0x38d044(0x2c0)]();if(_0x44e5bb===_0x38d044(0x1c2))throw new Error(_0x38d044(0x311));}!posluchac&&(window[_0x38d044(0x25e)](_0x38d044(0x304),naOrientaci,!![]),window['addEventListener'](_0x38d044(0x2fb),naOrientaci,!![]),posluchac=!![]),$(_0x38d044(0x355))[_0x38d044(0x237)][_0x38d044(0x318)](_0x38d044(0x19f)),setTimeout(()=>{const _0x385be6=_0x38d044;if(zdrojKurzu!==_0x385be6(0x21f)&&!K[_0x385be6(0x331)]&&typeof DeviceOrientationEvent!==_0x385be6(0x361)&&typeof DeviceOrientationEvent[_0x385be6(0x2c0)]===_0x385be6(0x288))$(_0x385be6(0x355))[_0x385be6(0x237)][_0x385be6(0x1c5)]('hidden');},0xbb8);}catch(_0x43768d){$('btnKompas')[_0x38d044(0x237)][_0x38d044(0x1c5)]('hidden');}}function naOrientaci(_0x2b84e8){const _0x3229bb=_0x273699;let _0xed0a0f=null;if(typeof _0x2b84e8[_0x3229bb(0x282)]===_0x3229bb(0x2f8))_0xed0a0f=_0x2b84e8['webkitCompassHeading'];else{if(_0x2b84e8[_0x3229bb(0x32c)]&&typeof _0x2b84e8[_0x3229bb(0x25b)]===_0x3229bb(0x2f8))_0xed0a0f=0x168-_0x2b84e8['alpha'];}if(_0xed0a0f===null)return;const _0x2d9b77=screen[_0x3229bb(0x2c3)]&&screen[_0x3229bb(0x2c3)][_0x3229bb(0x30c)]||window['orientation']||0x0;kurz=(_0xed0a0f+_0x2d9b77+0x168)%0x168,zdrojKurzu=_0x3229bb(0x21f),$(_0x3229bb(0x355))['classList']['add']('hidden'),!cekaSnimek&&(cekaSnimek=!![],requestAnimationFrame(()=>{cekaSnimek=![],otocSipku();}));}function otocSipku(){const _0x42b9e4=_0x273699;if(azimutCile===null)return;const _0x5ebc8c=(azimutCile-(kurz||0x0)+0x168)%0x168;natoceni+=((_0x5ebc8c-natoceni)%0x168+0x21c)%0x168-0xb4,$(_0x42b9e4(0x388))[_0x42b9e4(0x2b0)]['transform']='rotate('+natoceni+_0x42b9e4(0x248),$(_0x42b9e4(0x246))[_0x42b9e4(0x237)]['toggle'](_0x42b9e4(0x19f),!zobrazitPopis),kurz===null?$(_0x42b9e4(0x246))[_0x42b9e4(0x23a)]=_0x42b9e4(0x22d)+[_0x42b9e4(0x2f2),_0x42b9e4(0x27f),_0x42b9e4(0x32a),_0x42b9e4(0x273),_0x42b9e4(0x301),_0x42b9e4(0x22e),_0x42b9e4(0x2f5),_0x42b9e4(0x330)][Math[_0x42b9e4(0x2a9)](azimutCile/0x2d)%0x8]:$(_0x42b9e4(0x246))[_0x42b9e4(0x23a)]=_0x5ebc8c<0x19||_0x5ebc8c>0x14f?_0x42b9e4(0x242):_0x5ebc8c<0xa0?'↻\x20otočte\x20se\x20doprava':_0x5ebc8c>0xc8?_0x42b9e4(0x306):_0x42b9e4(0x214);}async function drzetObrazovku(){const _0x4b052e=_0x273699;try{if(_0x4b052e(0x34a)in navigator)await navigator[_0x4b052e(0x34a)]['request'](_0x4b052e(0x281));}catch(_0x4074ca){}}document[_0x273699(0x25e)]('visibilitychange',()=>{const _0x36179e=_0x273699;if(document[_0x36179e(0x289)]===_0x36179e(0x247)&&tymId)drzetObrazovku();});function vzdalenost(_0x426767,_0x599842,_0x5428f2,_0x44842c){const _0x249180=_0x273699,_0x3f2ae6=0x6136b8,_0x425dbc=Math['PI']/0xb4,_0x2c2f28=(_0x5428f2-_0x426767)*_0x425dbc,_0x76b35=(_0x44842c-_0x599842)*_0x425dbc,_0x24ada1=Math[_0x249180(0x393)](_0x2c2f28/0x2)**0x2+Math[_0x249180(0x255)](_0x426767*_0x425dbc)*Math[_0x249180(0x255)](_0x5428f2*_0x425dbc)*Math['sin'](_0x76b35/0x2)**0x2;return 0x2*_0x3f2ae6*Math[_0x249180(0x201)](Math[_0x249180(0x37b)](_0x24ada1));}function azimut(_0x2b9de0,_0x34cfaf,_0x34392b,_0xccb126){const _0x158366=_0x273699,_0x5bb39c=Math['PI']/0xb4,_0x494622=Math[_0x158366(0x393)]((_0xccb126-_0x34cfaf)*_0x5bb39c)*Math[_0x158366(0x255)](_0x34392b*_0x5bb39c),_0x4ba443=Math[_0x158366(0x255)](_0x2b9de0*_0x5bb39c)*Math[_0x158366(0x393)](_0x34392b*_0x5bb39c)-Math[_0x158366(0x393)](_0x2b9de0*_0x5bb39c)*Math[_0x158366(0x255)](_0x34392b*_0x5bb39c)*Math['cos']((_0xccb126-_0x34cfaf)*_0x5bb39c);return(Math[_0x158366(0x285)](_0x494622,_0x4ba443)/_0x5bb39c+0x168)%0x168;}init();</script>
 <script>
 if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 </script>

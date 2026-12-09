@@ -11,3 +11,6 @@ window.IKONY_TEMAT = {
   vlastiveda: 'Vlastivěda',
   advent: 'Advent'
 };
+
+// Soukromá adresa administrace (implementace s přístupem „Jen já“), končí /exec. Prázdné = veřejná adresa výše.
+window.HRA_ADMIN = '';
