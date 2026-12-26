@@ -57,3 +57,7 @@ Kódy her do repozitáře nepatří – je veřejný.
 - Repozitář je veřejný, ale obsahuje jen vzhled aplikace. Otázky, týmy a výsledky jsou dál jen ve vaší Google tabulce.
 - Klíč Mapy.com posílá server, v repozitáři není. Na developer.mapy.com si ho můžete omezit na doménu `VAS-UZIVATEL.github.io` (a `script.googleusercontent.com` pro Google verzi).
 - Administrace zůstává na Google adrese `…/exec?admin`.
+
+## Další aplikace v repozitáři
+
+- [`lesni-straz/`](lesni-straz/) – příprava na zkoušku lesní stráže (samostatná aplikace v Apps Scriptu, s hrou nesouvisí).

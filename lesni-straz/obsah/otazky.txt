@@ -1,0 +1,850 @@
+# Formát: otázka / + správná / - špatné / @ předpis | ustanovení | doslovná citace / * poznámka (nepovinná)
+# Předpisy: LZ lesní zákon, V vyhláška 101/1996, PZ zákon 250/2016, TZ trestní zákoník, TR trestní řád
+== LZ
+? Kdo je lesní stráž?
++ Fyzická osoba zajišťující ochrannou službu v lesích při obecném užívání lesů občany
+- Právnická osoba pověřená vlastníkem lesa k ostraze dříví
+- Zaměstnanec obecní policie určený pro lesní pozemky
+@ LZ | § 38 odst. 1 | Lesní stráž je fyzická osoba zajišťující ochrannou službu v lesích při obecném užívání lesů občany.
+? Kdo ustanovuje lesní stráž?
++ Orgán státní správy lesů
+- Vlastník lesa jmenovacím dekretem
+- Policie České republiky
+@ LZ | § 38 odst. 2 | Lesní stráž ustanovuje na návrh vlastníka lesa nebo z vlastního podnětu orgán státní správy lesů
+? Na čí podnět může být lesní stráž ustanovena?
++ Na návrh vlastníka lesa nebo z vlastního podnětu orgánu státní správy lesů
+- Jen na návrh vlastníka lesa
+- Jen na žádost uživatele honitby
+@ LZ | § 38 odst. 2 | Lesní stráž ustanovuje na návrh vlastníka lesa nebo z vlastního podnětu orgán státní správy lesů
+? Kde je stanoven obvod působnosti lesní stráže?
++ V průkazu lesní stráže
+- V lesním hospodářském plánu
+- Na služebním odznaku
+@ LZ | § 38 odst. 2 | v průkazu lesní stráže současně stanoví obvod její působnosti
+? Jaký věk musí splňovat osoba, která má být ustanovena lesní stráží?
++ Musí být starší 21 let
+- Musí být starší 18 let
+- Musí být starší 25 let
+@ LZ | § 38 odst. 3 | je občanem České republiky, je starší 21 let
+? Může být lesní stráží ustanoven cizinec s trvalým pobytem v České republice?
++ Ne, lesní stráží může být jen občan České republiky
+- Ano, stačí trvalý pobyt
+- Ano, pokud s tím souhlasí vlastník lesa
+@ LZ | § 38 odst. 3 | je občanem České republiky, je starší 21 let
+? Jaká je podmínka bezúhonnosti pro ustanovení lesní stráží?
++ Osoba nebyla odsouzena pro úmyslný trestný čin
+- Osoba nikdy nespáchala žádný přestupek
+- Osoba nebyla odsouzena za trestný čin v posledních pěti letech
+@ LZ | § 38 odst. 3 | nebyla odsouzena pro úmyslný trestný čin
+? Před kým skládá lesní stráž slib?
++ Před orgánem státní správy lesů
+- Před soudem
+- Před vlastníkem lesa
+@ LZ | § 38 odst. 3 | složila před orgánem státní správy lesů slib tohoto znění
+? Co lesní stráž slibuje ve vztahu ke svým oprávněním?
++ Že nepřekročí oprávnění příslušející lesní stráži
+- Že bude oprávnění užívat jen za přítomnosti policie
+- Že za každé porušení zákona uloží pokutu
+@ LZ | § 38 odst. 3 | nepřekročím oprávnění příslušející lesní stráži
+? Co lesní stráži vydá orgán státní správy lesů?
++ Služební odznak a průkaz lesní stráže
+- Služební stejnokroj a průkaz
+- Služební zbraň a odznak
+@ LZ | § 38 odst. 4 | Lesní stráži vydá orgán státní správy lesů služební odznak a průkaz lesní stráže.
+? Kdo vede evidenci lesních stráží?
++ Orgán státní správy lesů, který vydal průkaz a odznak
+- Okresní soud
+- Vlastník lesa
+@ LZ | § 38 odst. 4 | Tento orgán také vede evidenci lesních stráží.
+? Do kdy musí lesní stráž oznámit změnu podmínek, za kterých byla ustanovena?
++ Do 30 dnů od vzniku změny
+- Do 15 dnů od vzniku změny
+- Do konce kalendářního roku
+@ LZ | § 38 odst. 5 | do 30 dnů od jejich vzniku všechny změny týkající se podmínek uvedených v odstavci 3
+? Komu lesní stráž oznamuje změny podmínek pro výkon funkce?
++ Orgánu státní správy lesů
+- Policii České republiky
+- Odbornému lesnímu hospodáři
+@ LZ | § 38 odst. 5 | Lesní stráž je povinna oznámit orgánu státní správy lesů do 30 dnů
+? Kdy musí orgán státní správy lesů ustanovení lesní stráže zrušit?
++ Když osoba přestala funkci vykonávat nebo splňovat zákonné podmínky
+- Když za rok neuloží žádnou pokutu
+- Po uplynutí pěti let od ustanovení
+@ LZ | § 38 odst. 6 | zruší, pokud fyzická osoba přestala tuto funkci vykonávat, splňovat podmínky stanovené v odstavci 3 nebo se prokáže, že byla ustanovena na podkladě nesprávných údajů
+? Co musí udělat osoba, které bylo ustanovení lesní stráží zrušeno?
++ Neprodleně odevzdat služební odznak a průkaz
+- Do 30 dnů odevzdat průkaz, odznak si ponechá
+- Zničit průkaz a oznámit to písemně
+@ LZ | § 38 odst. 6 | je povinna neprodleně odevzdat tomuto orgánu služební odznak a průkaz lesní stráže
+? Čím se lesní stráž při své činnosti prokazuje a co musí nosit?
++ Prokazuje se průkazem a nosí služební odznak
+- Prokazuje se občanským průkazem a nosí stejnokroj
+- Prokazuje se zbrojním průkazem a nosí reflexní vestu
+@ LZ | § 39 odst. 1 písm. a) | prokázat se průkazem lesní stráže a nosit služební odznak
+? Na co je lesní stráž povinna dohlížet?
++ Na dodržování povinností spojených s obecným užíváním lesů
+- Na plnění lesního hospodářského plánu
+- Na dodržování pravidel silničního provozu v obci
+@ LZ | § 39 odst. 1 písm. b) | dohlížet na dodržování povinností spojených s obecným užíváním lesů
+? Komu lesní stráž běžně oznamuje zjištěné závady, nedostatky a škody?
++ Podle povahy vlastníku či uživateli lesa, nebo orgánu, který ji ustanovil
+- Vždy jen Policii České republiky
+- Ministerstvu zemědělství jednou ročně
+@ LZ | § 39 odst. 1 písm. c) | oznamovat neodkladně zjištěné závady, nedostatky a škody podle jejich povahy buď vlastníku nebo uživateli lesa, nebo orgánu, který ji ustanovil
+? Kdy smí lesní stráž zastavit dopravní prostředek?
++ Je-li důvodné podezření, že osoba, která ho užívá, porušuje lesní zákon
+- Kdykoli a kdekoli, i mimo les
+- Jen na pokyn Policie České republiky
+@ LZ | § 39 odst. 2 písm. a) | zastavit dopravní prostředek, je-li důvodné podezření, že osoba užívající dopravní prostředek porušuje ustanovení tohoto zákona
+? Řidič v lese tvrdí, že má výjimku ze zákazu vjezdu. Co smí lesní stráž?
++ Požadovat předložení souhlasu nebo výjimky vlastníka lesa
+- Zabavit řidiči klíče od vozidla
+- Nic, výjimky kontroluje pouze soud
+@ LZ | § 39 odst. 2 písm. b) | požadovat předložení souhlasu nebo výjimky vlastníka lesa pro příslušnou činnost
+? U koho smí lesní stráž zjišťovat totožnost?
++ U osoby, která při obecném užívání lesa porušuje lesní zákon
+- U každého návštěvníka lesa bez důvodu
+- Jen u osob starších 18 let
+@ LZ | § 39 odst. 2 písm. c) | zjistit totožnost osoby, která při obecném užívání lesa porušuje ustanovení tohoto zákona
+? Smí lesní stráž pořídit obrazový záznam o průběhu svého úkonu?
++ Ano, je-li to nezbytné pro plnění jejího úkolu
+- Ne, nikdy
+- Jen s písemným souhlasem natáčené osoby
+@ LZ | § 39 odst. 2 písm. d) | zvukový, obrazový nebo jiný záznam o průběhu úkonu, je-li to nezbytné pro plnění jejího úkolu
+? Jak může lesní stráž sama projednat přestupek podle § 53 lesního zákona?
++ Příkazem na místě
+- Rozsudkem
+- Zákazem činnosti
+@ LZ | § 39 odst. 2 písm. e) | projednat příkazem na místě přestupky podle § 53 tohoto zákona
+? Kdy smí lesní stráž zadržet osobu, která při obecném užívání lesa porušuje lesní zákon?
++ Nelze-li jinak zjistit její totožnost
+- Odmítne-li zaplatit pokutu na místě
+- Vždy, když jde o opakovaný přestupek
+@ LZ | § 39 odst. 2 písm. f) | nelze-li jinak zjistit její totožnost
+? Co musí lesní stráž udělat po zadržení osoby neznámé totožnosti?
++ Bezodkladně přivolat policii nebo jí zadrženého předvést
+- Do 48 hodin sepsat hlášení vlastníku lesa
+- Osobu po hodině propustit bez dalšího
+@ LZ | § 39 odst. 2 písm. f) | bezodkladně přivolat orgán Policie České republiky nebo zadrženou osobu bezodkladně orgánu Policie České republiky předvést
+? Koho může lesní stráž požádat o pomoc, když si nevystačí vlastními silami?
++ Policii České republiky, popřípadě obecní policii
+- Pouze Armádu České republiky
+- Pouze jinou lesní stráž
+@ LZ | § 39 odst. 2 písm. g) | požadovat pomoc nebo součinnost orgánů Policie České republiky, popřípadě obecní policie
+? Kdo odpovídá za škodu osobě, která na žádost pomohla lesní stráži?
++ Stát
+- Lesní stráž osobně
+- Vlastník lesa
+@ LZ | § 39a odst. 1 | Stát odpovídá za škodu osobě, která poskytla pomoc lesní stráži na její žádost nebo s jejím vědomím
+? Kdo odpovídá za škodu způsobenou lesní stráží při plnění jejích úkolů?
++ Stát, ledaže poškozený oprávněný a přiměřený zákrok sám vyvolal protiprávním jednáním
+- Vždy výhradně lesní stráž
+- Pojišťovna vlastníka lesa
+@ LZ | § 39a odst. 6 | Stát odpovídá i za škodu způsobenou lesní stráží v souvislosti s plněním jejích úkolů
+? Kdo má právo vstupovat do lesa?
++ Každý, na vlastní nebezpečí
+- Jen občané České republiky
+- Jen osoby se souhlasem vlastníka lesa
+@ LZ | § 19 odst. 1 | Každý má právo vstupovat do lesa na vlastní nebezpečí
+? Co si smí každý v lese sbírat pro vlastní potřebu?
++ Lesní plody a suchou klest ležící na zemi
+- Lesní plody, klest i jmelí
+- Lesní plody a sazenice z náletu
+@ LZ | § 19 odst. 1 | sbírat tam pro vlastní potřebu lesní plody a suchou na zemi ležící klest
+? Smí návštěvník sbírat lesní plody na prodej na základě práva obecného užívání lesa?
++ Ne, zákon dovoluje sběr pro vlastní potřebu
+- Ano, bez omezení
+- Ano, do 10 kg denně
+@ LZ | § 19 odst. 1 | sbírat tam pro vlastní potřebu lesní plody
+? Čích pokynů musí návštěvník lesa dbát?
++ Pokynů vlastníka lesa
+- Pokynů ostatních návštěvníků
+- Žádných, v lese platí jen zákon
+@ LZ | § 19 odst. 1 | dbát pokynů vlastníka lesa
+? Kdy odpovídá vlastník lesa za úraz návštěvníka při obecném užívání lesa?
++ Jen způsobil-li škodu úmyslně
+- Vždy
+- Jen když se úraz stal mimo cestu
+@ LZ | § 19 odst. 2 | ledaže by škodu způsobil úmyslně
+? Na jak dlouho lze nejdéle jedním opatřením omezit nebo vyloučit vstup do lesa?
++ Na 3 měsíce
+- Na 1 měsíc
+- Na 1 rok
+@ LZ | § 19 odst. 4 | vydat opatření obecné povahy o dočasném omezení nebo vyloučení vstupu do lesa na dobu nejdéle 3 měsíců
+* Platnost lze prodloužit i opakovaně, pokaždé nejdéle o 3 měsíce.
+? Kdo může vydat dočasný zákaz vstupu do lesa?
++ Orgán státní správy lesů
+- Lesní stráž
+- Myslivecký spolek
+@ LZ | § 19 odst. 4 | Orgán státní správy lesů může z důvodu ochrany lesa nebo v zájmu zdraví nebo bezpečnosti fyzických osob vydat opatření obecné povahy
+? Co z uvedeného je v lese zakázáno?
++ Rušit klid a ticho
+- Chodit pěšky mimo cesty
+- Sbírat borůvky pro vlastní potřebu
+@ LZ | § 20 odst. 1 písm. a) | rušit klid a ticho
+? Smí návštěvník lesa sbírat semena lesních dřevin a jmelí?
++ Ne, je to zakázáno
+- Ano, pro vlastní potřebu
+- Ano, ale jen ze země
+@ LZ | § 20 odst. 1 písm. e) | sbírat semena lesních dřevin, jmelí a ochmet
+? Jak se smí návštěvník pohybovat mimo lesní cesty a vyznačené trasy?
++ Pouze pěšky
+- Pěšky a na kole
+- Pěšky, na kole a na koni
+@ LZ | § 20 odst. 1 písm. j) | pohybovat se mimo lesní cesty a vyznačené trasy jinak než pěšky
+? Cyklista jede volně lesním porostem mimo cesty bez výjimky vlastníka. Porušuje zákon?
++ Ano, mimo cesty a vyznačené trasy se smí jen pěšky
+- Ne, zákaz platí jen pro motorová vozidla
+- Ne, pokud nejede rychleji než 20 km/h
+@ LZ | § 20 odst. 1 písm. j) | pohybovat se mimo lesní cesty a vyznačené trasy jinak než pěšky
+? Platí zákaz i pro stání motorového vozidla v lese, nebo jen pro jízdu?
++ Zakázáno je jezdit i stát
+- Zakázána je jen jízda
+- Stát se smí nejvýše dvě hodiny
+@ LZ | § 20 odst. 1 písm. g) | jezdit a stát s motorovými vozidly
+? Smí návštěvník vstoupit do porostu, kde právě probíhá těžba?
++ Ne, vstup do porostů s těžbou, manipulací nebo dopravou dříví je zakázán
+- Ano, na vlastní nebezpečí
+- Ano, pokud má ochrannou přilbu
+@ LZ | § 20 odst. 1 písm. i) | vstupovat do lesních porostů, kde se provádí těžba, manipulace nebo doprava dříví
+? Kde je v lese dovoleno tábořit a rozdělávat oheň?
++ Na vyhrazených místech
+- Kdekoli u vody
+- Na každé mýtině
+@ LZ | § 20 odst. 1 písm. k) | kouřit, rozdělávat nebo udržovat otevřené ohně a tábořit mimo vyhrazená místa
+? Do jaké vzdálenosti od okraje lesa je zakázáno rozdělávat otevřený oheň?
++ Do 50 m
+- Do 100 m
+- Do 30 m
+@ LZ | § 20 odst. 2 | do vzdálenosti 50 m od okraje lesa
+? Kdo může povolit výjimku ze zákazu ohně do 50 m od okraje lesa?
++ Vlastník dotčeného lesa
+- Lesní stráž
+- Starosta nejbližší obce
+@ LZ | § 20 odst. 2 | Výjimku z tohoto zákazu může povolit vlastník dotčeného lesa.
+? Který zákaz se vztahuje i na samotného vlastníka lesa?
++ Odhazovat hořící nebo doutnající předměty
+- Jezdit v lese motorovým vozidlem
+- Vstupovat do oplocených míst
+@ LZ | § 20 odst. 3 | zákazy uvedené v odstavci 1 písm. l), m) a o) se vztahují i na vlastníka lesa
+* Písmena l), m) a o) jsou odhazování hořících předmětů, narušování vodního režimu s hrabáním steliva a znečišťování odpady.
+? Ze kterých zákazů může vlastník lesa povolit výjimku podle § 20 odst. 4?
++ Ze zákazů pod písmeny a) až k)
+- Ze všech zákazů bez omezení
+- Jen ze zákazu vjezdu
+@ LZ | § 20 odst. 4 | Vlastník lesa může povolit výjimku ze zákazů uvedených v odstavci 1 písm. a) až k).
+? Může vlastník lesa podle § 20 odst. 4 povolit odhazování odpadků v lese?
++ Ne, z tohoto zákazu výjimku povolit nelze
+- Ano, písemně
+- Ano, se souhlasem obce
+@ LZ | § 20 odst. 4 | Vlastník lesa může povolit výjimku ze zákazů uvedených v odstavci 1 písm. a) až k).
+* Znečišťování odpady je pod písmenem o), na které se možnost výjimky nevztahuje.
+? Co potřebuje pořadatel hromadné sportovní akce v lese od vlastníka lesa?
++ Písemný souhlas
+- Ústní souhlas
+- Nic, stačí oznámení úřadu
+@ LZ | § 20 odst. 5 | lze konat pouze s písemným souhlasem vlastníka lesa
+? Kolik dní předem musí pořadatel písemně oznámit organizovanou akci v lese?
++ Nejpozději 30 dnů přede dnem konání
+- Nejpozději 7 dnů přede dnem konání
+- Nejpozději 60 dnů přede dnem konání
+@ LZ | § 20 odst. 5 | nejpozději 30 dnů přede dnem jejího konání
+? Komu pořadatel oznamuje akci v lese, která nepřesahuje obvod obce s rozšířenou působností?
++ Obecnímu úřadu obce s rozšířenou působností
+- Policii České republiky
+- Ministerstvu zemědělství
+@ LZ | § 20 odst. 5 | povinen písemně oznámit pořádání této akce obecnímu úřadu obce s rozšířenou působností
+? Pro koho neplatí zákaz jezdit a stát v lese motorovým vozidlem?
++ Pro zaměstnance orgánu státní správy lesů
+- Pro houbaře s trvalým pobytem v obci
+- Pro členy turistických spolků
+@ LZ | § 20 odst. 6 písm. a) | pro zaměstnance orgánu státní správy lesů
+? Kdo musí zajistit, aby při užití vozidla nebyl porušen zákaz vjezdu do lesa?
++ Provozovatel motorového vozidla
+- Výrobce vozidla
+- Pouze spolujezdec
+@ LZ | § 20 odst. 8 | Provozovatel motorového vozidla je povinen zajistit, aby při užití motorového vozidla nebyl porušen některý ze zákazů podle odstavce 1 písm. g).
+? Myslivec při výkonu práva myslivosti chce vjet do lesa autem. Co potřebuje?
++ Souhlas vlastníka lesa
+- Nic, zákaz vjezdu pro něj neplatí nikdy
+- Povolení lesní stráže
+@ LZ | § 20 odst. 7 | se souhlasem vlastníka lesa také pod písmeny b) a g) se nevztahují na výkon práva myslivosti
+? Do kterých tří kategorií se člení lesy?
++ Ochranné, zvláštního určení a hospodářské
+- Státní, obecní a soukromé
+- Listnaté, jehličnaté a smíšené
+@ LZ | § 6 | na lesy ochranné, lesy zvláštního určení a lesy hospodářské
+? Do které kategorie patří lesy na mimořádně nepříznivých stanovištích, třeba na sutích a prudkých svazích?
++ Lesy ochranné
+- Lesy hospodářské
+- Lesy zvláštního určení
+@ LZ | § 7 odst. 1 písm. a) | lesy na mimořádně nepříznivých stanovištích (sutě, kamenná moře, prudké svahy
+? Do které kategorie patří lesy na území národních parků, pokud nejsou lesy ochrannými?
++ Lesy zvláštního určení
+- Lesy hospodářské
+- Lesy rekreační
+@ LZ | § 8 odst. 1 písm. c) | na území národních parků, prvních zón chráněných krajinných oblastí
+? Co rozumí lesní zákon pojmem les?
++ Lesní porosty s jejich prostředím a pozemky určené k plnění funkcí lesa
+- Každou skupinu více než deseti stromů
+- Pouze pozemky s dospělými stromy
+@ LZ | § 2 písm. a) | lesem lesní porosty s jejich prostředím a pozemky určené k plnění funkcí lesa
+? Které lesní dřeviny tvoří lesní porost podle zákona?
++ Stromy a keře lesních dřevin
+- Jen stromy vyšší než 5 m
+- Jen jehličnaté stromy
+@ LZ | § 2 písm. c) | lesními porosty stromy a keře lesních dřevin
+? Co je těžba nahodilá?
++ Mimo jiné zpracování stromů suchých, vyvrácených, nemocných nebo poškozených
+- Těžba prováděná bez vědomí vlastníka lesa
+- Těžba za účelem obnovy lesního porostu
+@ LZ | § 2 písm. n) | za účelem zpracování stromů suchých, vyvrácených, nemocných nebo poškozených
+? Kdo rozhoduje v pochybnostech, zda jde o pozemek určený k plnění funkcí lesa?
++ Orgán státní správy lesů
+- Lesní stráž
+- Zeměměřič
+@ LZ | § 3 odst. 3 | V pochybnostech o tom, zda jde o pozemky určené k plnění funkcí lesa, rozhoduje orgán státní správy lesů.
+? Na koho se vztahuje povinnost počínat si tak, aby nedocházelo k ohrožování nebo poškozování lesů?
++ Na každého
+- Jen na vlastníky lesů
+- Jen na lesní dělníky
+@ LZ | § 11 odst. 1 | Každý si musí počínat tak, aby nedocházelo k ohrožování nebo poškozování lesů
+? Smí vlastník oplotit les, aby do něj lidé nechodili?
++ Ne, oplocení z vlastnických důvodů nebo k omezení obecného užívání je zakázáno
+- Ano, je to jeho pozemek
+- Ano, ale jen do výměry 1 ha
+@ LZ | § 32 odst. 8 | Je zakázáno oplocovat les z důvodů vlastnických nebo za účelem omezení obecného užívání lesa
+? Které oplocení v lese zákon připouští?
++ Lesní školky nebo oplocení na ochranu porostů před zvěří
+- Oplocení rekreační chaty se zahradou bez povolení
+- Oplocení celého lesa na hranici pozemku
+@ LZ | § 32 odst. 8 | to se netýká lesních školek, semenných sadů, oplocení zřízeného k ochraně lesních porostů před zvěří
+? Jaké oleje se smí v lese používat k mazání řetězů motorových pil?
++ Výhradně biologicky odbouratelné
+- Jakékoli minerální
+- Vyjetý motorový olej
+@ LZ | § 32 odst. 9 | používat výhradně biologicky odbouratelné oleje k mazání řetězů motorových pil
+? Jaká je základní největší velikost holé seče při úmyslné mýtní těžbě?
++ 1 ha
+- 3 ha
+- 5 ha
+@ LZ | § 31 odst. 2 | nesmí velikost holé seče překročit 1 ha
+* V odůvodněných případech může orgán státní správy lesů povolit výjimku.
+? Do kdy musí být holina na lesních pozemcích zalesněna nebo obnovena, není-li povolena delší lhůta?
++ Do 5 let od vzniku
+- Do 2 let od vzniku
+- Do 10 let od vzniku
+@ LZ | § 31 odst. 6 | musí být zalesněna nebo obnovena do 5 let a lesní porosty na ní zajištěny do 10 let od jejího vzniku
+? V porostech lesa vysokého mladších než kolik let je zakázána úmyslná mýtní těžba, není-li povolena výjimka?
++ 60 let
+- 40 let
+- 80 let
+@ LZ | § 33 odst. 6 | v lesních porostech lesa vysokého mladších než 60 let
+? Co potřebuje ten, kdo chce v lese pást hospodářská zvířata?
++ Předchozí písemný souhlas vlastníka lesa
+- Ústní dohodu s lesní stráží
+- Povolení krajské veterinární správy
+@ LZ | § 36a odst. 1 | pouze po předchozím písemném souhlasu vlastníka lesa
+? Smí pastva v lese omezit právo vstupu do lesa?
++ Ne
+- Ano, po celou dobu pastvy
+- Ano, nejvýše na 3 měsíce
+@ LZ | § 36a odst. 2 | Při pastvě v lese nesmí docházet k omezování práva vstupu do lesa.
+? S kým je vlastník lesa povinen v součinnosti zajišťovat hospodaření v lese?
++ S odborným lesním hospodářem
+- S lesní stráží
+- S mysliveckým hospodářem
+@ LZ | § 37 odst. 1 | povinen zajišťovat v součinnosti s odborným lesním hospodářem
+? Kdo projednává přestupky podle lesního zákona a vybírá za ně pokuty?
++ Orgán státní správy lesů
+- Okresní soud
+- Finanční úřad
+@ LZ | § 55 | Přestupky podle tohoto zákona projednává a pokuty vybírá orgán státní správy lesů.
+* Lesní stráž může přestupky podle § 53 projednat příkazem na místě.
+? Jaká je horní hranice pokuty pro fyzickou osobu, která v lese ruší klid?
++ 10 000 Kč
+- 5 000 Kč
+- 30 000 Kč
+@ LZ | § 53 odst. 1 písm. a), odst. 2 písm. a) | 10000 Kč, jde-li o přestupek podle odstavce 1 písm. a) až k)
+? Jaká je horní hranice pokuty pro fyzickou osobu, která v lese rozdělá oheň mimo vyhrazené místo?
++ 30 000 Kč
+- 10 000 Kč
+- 15 000 Kč
+@ LZ | § 53 odst. 1 písm. o), odst. 2 písm. b) | 30000 Kč, jde-li o přestupek podle odstavce 1 písm. l) až r)
+? Jaká je horní hranice pokuty za kouření v lese v rámci obecného užívání lesa?
++ 30 000 Kč
+- 5 000 Kč
+- 10 000 Kč
+@ LZ | § 53 odst. 1 písm. r), odst. 2 písm. b) | 30000 Kč, jde-li o přestupek podle odstavce 1 písm. l) až r)
+? Jaká je horní hranice pokuty za vjezd autem do lesa bez souhlasu vlastníka podle § 53?
++ 10 000 Kč
+- 30 000 Kč
+- 100 000 Kč
+@ LZ | § 53 odst. 1 písm. g), odst. 2 písm. a) | 10000 Kč, jde-li o přestupek podle odstavce 1 písm. a) až k)
+? Jaká je horní hranice pokuty za znečištění lesa odpadky při obecném užívání lesa?
++ 30 000 Kč
+- 10 000 Kč
+- 1 000 Kč
+@ LZ | § 53 odst. 1 písm. q), odst. 2 písm. b) | 30000 Kč, jde-li o přestupek podle odstavce 1 písm. l) až r)
+? Který přestupek má nižší horní hranici pokuty, tedy 10 000 Kč?
++ Táboření mimo vyhrazená místa
+- Poškozování stromů
+- Kouření
+@ LZ | § 53 odst. 1 písm. f), odst. 2 písm. a) | táboří mimo vyhrazená místa
+? Jaká pokuta hrozí pořadateli, který koná organizovanou akci v lese v rozporu se zákonem?
++ Do 100 000 Kč
+- Do 10 000 Kč
+- Do 30 000 Kč
+@ LZ | § 54 odst. 1 písm. g), odst. 3 písm. a) | v rozporu s § 20 odst. 5 koná organizovanou akci v lese
+* Horní hranice pro přestupky podle § 54 odst. 1 je 100 000 Kč.
+? Jaká je horní hranice pokuty za značné škody na lese způsobené porušením § 11 odst. 1?
++ 1 000 000 Kč
+- 100 000 Kč
+- 30 000 Kč
+@ LZ | § 54 odst. 2 písm. d), odst. 3 písm. b) | 1000000 Kč, jde-li o přestupek podle odstavce 2
+? Kdo je povinen zjišťovat a evidovat výskyt škodlivých činitelů v lese?
++ Vlastník lesa
+- Lesní stráž
+- Obec
+@ LZ | § 32 odst. 1 písm. a) | zjišťovat a evidovat výskyt a rozsah škodlivých činitelů a jimi působených poškození
+? Které tři stavy populační hustoty škůdce rozlišuje vyhláška č. 101/1996 Sb.?
++ Základní, zvýšený a kalamitní
+- Nízký, střední a vysoký
+- Zelený, žlutý a červený
+@ V | § 2 odst. 2 | kalamitní stav jako stav populační hustoty škůdce
+? Který hmyz patří mezi kalamitní škůdce podle vyhlášky?
++ Lýkožrout smrkový
+- Tesařík alpský
+- Mravenec lesní
+@ V | § 3 odst. 1 | bekyně mniška, lýkožrout smrkový, lýkožrout lesklý, lýkožrout severský, klikoroh borový, obaleč modřínový a ploskohřbetky
+? Do kdy musí být zpracovány polomy a vývraty vzniklé do 31. března v polohách do 600 m n. m.?
++ Do 31. května
+- Do 30. dubna
+- Do 31. srpna
+@ V | § 4 odst. 3 | musí být zpracovány nebo asanovány nejpozději do 31. května
+* V porostech, které alespoň zčásti leží nad 600 m n. m., je lhůta do 30. června.
+? Nastane zvýšený stav škůdce. Co udělá vlastník lesa vůči úřadu?
++ Písemně informuje orgán státní správy lesů
+- Zavolá lesní stráž
+- Nic, informuje až při kalamitním stavu
+@ V | § 2 odst. 3 | Nastane-li zvýšený stav, informuje vlastník lesa písemně orgán státní správy lesů.
+? Kolik otázek má písemný test lesní stráže?
++ 20
+- 15
+- 30
+@ V | § 9b odst. 2 | Písemný test obsahuje celkem 20 otázek
+? Kolik správných odpovědí je potřeba k úspěchu v písemném testu lesní stráže?
++ Nejméně 15
+- Nejméně 10
+- Nejméně 18
+@ V | § 9b odst. 3 | pokud správně zodpověděl nejméně 15 otázek
+? Jak dlouho může nejdéle trvat ústní pohovor lesní stráže?
++ 30 minut
+- 15 minut
+- 60 minut
+@ V | § 9b odst. 4 | Ústní pohovor netrvá déle než 30 minut
+? Kdy nejdříve může uchazeč opakovat neúspěšný písemný test lesní stráže?
++ Za tři měsíce
+- Za jeden měsíc
+- Za rok
+@ V | § 9b odst. 6 | nejdříve za tři měsíce od předchozího neúspěšného písemného testu
+? Kolikrát lze nejvýše opakovat písemný test a ústní pohovor lesní stráže?
++ Dvakrát
+- Jednou
+- Bez omezení
+@ V | § 9b odst. 6 | Písemný test a ústní pohovor lze opakovat nejvýše dvakrát.
+? Kdo vydává posudek o zdravotní způsobilosti uchazeče o funkci lesní stráže?
++ Praktický lékař, u kterého je uchazeč registrován
+- Lékař určený vlastníkem lesa
+- Lékař Policie České republiky
+@ V | § 9a odst. 2 | Posuzujícím lékařem se rozumí zvolený praktický lékař, u kterého je uchazeč registrován k léčebné péči.
+== PR
+? Co je přestupek?
++ Společensky škodlivý protiprávní čin, který zákon za přestupek výslovně označuje a nejde o trestný čin
+- Každé porušení slušného chování
+- Méně závažný trestný čin
+@ PZ | § 5 | Přestupkem je společensky škodlivý protiprávní čin, který je v zákoně za přestupek výslovně označen
+? Od jakého věku odpovídá člověk za přestupek?
++ Od dovršení 15 let
+- Od dovršení 18 let
+- Od dovršení 14 let
+@ PZ | § 18 | kdo v době jeho spáchání nedovršil patnáctý rok svého věku
+? Jaké zavinění postačí k odpovědnosti fyzické osoby za přestupek, nestanoví-li zákon jinak?
++ Zavinění z nedbalosti
+- Jen přímý úmysl
+- Zavinění se nevyžaduje
+@ PZ | § 15 odst. 1 | Postačí zavinění z nedbalosti, nestanoví-li zákon výslovně, že je třeba úmyslného zavinění.
+? Pachatel chtěl svým jednáním porušit zájem chráněný zákonem. O jakou formu zavinění jde?
++ O úmysl
+- O nedbalost
+- O krajní nouzi
+@ PZ | § 15 odst. 2 | chtěl svým jednáním porušit nebo ohrozit zájem chráněný zákonem
+? Někdo nevěděl, že porušuje zákon, ačkoli to vědět měl a mohl. Jak se jeho jednání posoudí?
++ Jako nedbalost
+- Jako úmysl
+- Jako jednání bez zavinění
+@ PZ | § 15 odst. 3 | ač to vzhledem k okolnostem a svým osobním poměrům vědět měl a mohl
+? Který trest lze uložit za přestupek?
++ Napomenutí nebo pokutu
+- Odnětí svobody
+- Domácí vězení
+@ PZ | § 35 | Za přestupek lze uložit správní trest a) napomenutí, b) pokuty, c) zákazu činnosti, d) propadnutí věci nebo náhradní hodnoty, e) zveřejnění rozhodnutí o přestupku.
+? Co z uvedeného není správní trest za přestupek?
++ Odnětí svobody
+- Zákaz činnosti
+- Propadnutí věci
+@ PZ | § 35 | Za přestupek lze uložit správní trest a) napomenutí, b) pokuty, c) zákazu činnosti, d) propadnutí věci nebo náhradní hodnoty, e) zveřejnění rozhodnutí o přestupku.
+? Jakou nejvyšší pokutu lze uložit příkazem na místě dospělému?
++ 10 000 Kč
+- 5 000 Kč
+- 30 000 Kč
+@ PZ | § 91 odst. 1 | Příkazem na místě lze uložit pokutu nejvýše 10000 Kč.
+? Jakou nejvyšší pokutu lze příkazem na místě uložit mladistvému, který není podnikatelem?
++ 2 500 Kč
+- 5 000 Kč
+- 1 000 Kč
+@ PZ | § 91 odst. 1 | Mladistvému obviněnému lze příkazem na místě uložit pokutu nejvýše 2500 Kč
+? Za kouření v lese hrozí pokuta do 30 000 Kč. Kolik může nejvýše uložit lesní stráž příkazem na místě?
++ 10 000 Kč
+- 30 000 Kč
+- 15 000 Kč
+@ PZ | § 91 odst. 1 | Příkazem na místě lze uložit pokutu nejvýše 10000 Kč.
+* Sazba v lesním zákoně platí pro řízení u úřadu. Příkaz na místě má vlastní strop.
+? S čím musí obviněný souhlasit, aby šlo uložit pokutu příkazem na místě?
++ Se zjištěným stavem věci, právní kvalifikací, uložením a výší pokuty i vydáním bloku
+- Jen s výší pokuty
+- S ničím, souhlas není potřeba
+@ PZ | § 91 odst. 1 | souhlasí se zjištěným stavem věci, s právní kvalifikací skutku, s uložením pokuty a její výší a s vydáním příkazového bloku
+? Podezřelý s pokutou na místě nesouhlasí. Co z toho plyne?
++ Pokutu příkazem na místě uložit nelze, věc se řeší v řízení o přestupku
+- Pokuta se automaticky zdvojnásobí
+- Podezřelého lze kvůli nesouhlasu zadržet
+@ PZ | § 91 odst. 1 | souhlasí se zjištěným stavem věci, s právní kvalifikací skutku, s uložením pokuty a její výší
+? Který správní trest lze uložit příkazem na místě?
++ Pouze pokutu
+- Pokutu i zákaz činnosti
+- Pouze napomenutí
+@ PZ | § 91 odst. 1 | Správní orgán může příkazem na místě uložit pouze pokutu
+? Kdy se pokuta příkazem na místě ukládá?
++ Když nestačí domluva
+- Vždy, domluva není možná
+- Jen při opakovaném přestupku
+@ PZ | § 91 odst. 1 | pokud nestačí domluva
+? Čím se příkaz na místě stává pravomocným a vykonatelným?
++ Podpisem příkazového bloku obviněným
+- Uplynutím 15 dnů od vydání
+- Zaplacením pokuty
+@ PZ | § 92 odst. 2 | Příkaz na místě se stává pravomocným a vykonatelným rozhodnutím vlastnoručním podpisem příkazového bloku
+? Co se vydá, když se pokuta ukládá příkazem na místě?
++ Příkazový blok
+- Trestní příkaz
+- Rozsudek
+@ PZ | § 92 odst. 1 | vydá se příkazový blok
+? Obviněný nemá peníze na zaplacení pokuty na místě. Co dostane?
++ Příkazový blok na pokutu na místě nezaplacenou s poučením o zaplacení
+- Nic, pokuta se ruší
+- Předvolání k soudu
+@ PZ | § 92 odst. 3 | příkazového bloku na peněžitou povinnost na místě nezaplacenou spolu s poučením o způsobu zaplacení
+? Který údaj o obviněném musí být v příkazovém bloku?
++ Datum narození fyzické osoby
+- Rodné číslo manžela nebo manželky
+- Číslo řidičského průkazu
+@ PZ | § 92 odst. 4 písm. b) | datum narození obviněného
+? Co musí příkazový blok uvést o skutku?
++ Popis s označením místa, času a způsobu spáchání
+- Jen název přestupku
+- Jen částku pokuty
+@ PZ | § 92 odst. 4 písm. e) | popis skutku s označením místa, času a způsobu jeho spáchání
+? Jaká je promlčecí doba přestupku s horní hranicí pokuty 30 000 Kč?
++ 1 rok
+- 3 roky
+- 6 měsíců
+@ PZ | § 30 | 1 rok, nebo b) 3 roky, jde-li o přestupek, za který zákon stanoví sazbu pokuty, jejíž horní hranice je alespoň 100000 Kč
+? Jaká je promlčecí doba přestupku s horní hranicí pokuty 100 000 Kč?
++ 3 roky
+- 1 rok
+- 10 let
+@ PZ | § 30 | 3 roky, jde-li o přestupek, za který zákon stanoví sazbu pokuty, jejíž horní hranice je alespoň 100000 Kč
+? Co způsobí uplynutí promlčecí doby?
++ Odpovědnost za přestupek zanikne
+- Pokuta se sníží na polovinu
+- Přestupek se změní na trestný čin
+@ PZ | § 29 | Odpovědnost za přestupek zaniká a) uplynutím promlčecí doby
+? Kdy se jednání, které odvrací přímo hrozící nebezpečí, neposoudí jako přestupek?
++ V krajní nouzi
+- Při opakování přestupku
+- Při nedbalosti
+@ PZ | § 24 odst. 1 | není přestupkem, jestliže jím někdo odvrací nebezpečí přímo hrozící zájmu chráněnému zákonem
+? Kdy nejde o krajní nouzi?
++ Když šlo nebezpečí za daných okolností odvrátit jinak
+- Když nebezpečí hrozilo přímo
+- Když způsobený následek byl menší než hrozící
+@ PZ | § 24 odst. 2 | Nejde o krajní nouzi, jestliže toto nebezpečí bylo možno za daných okolností odvrátit jinak
+? Kdy nejde o nutnou obranu?
++ Když byla obrana zcela zjevně nepřiměřená způsobu útoku
+- Když útok ještě trvá
+- Když se bráníte sami
+@ PZ | § 25 odst. 2 | Nejde o nutnou obranu, byla-li tato obrana zcela zjevně nepřiměřená způsobu útoku.
+? Kdo je k řízení o přestupku místně příslušný?
++ Správní orgán, v jehož obvodu byl přestupek spáchán
+- Vždy úřad podle bydliště pachatele
+- Úřad, který si pachatel vybere
+@ PZ | § 62 odst. 1 | v jehož správním obvodu byl přestupek spáchán
+? Který orgán je k řízení o přestupku věcně příslušný, nestanoví-li zákon jinak?
++ Obecní úřad obce s rozšířenou působností
+- Krajský soud
+- Policie České republiky
+@ PZ | § 60 odst. 1 | je správním orgánem příslušným k řízení obecní úřad obce s rozšířenou působností
+? Kdy se podezřelý z přestupku stává obviněným?
++ Jakmile vůči němu správní orgán učiní první úkon v řízení
+- Jakmile ho zastaví lesní stráž
+- Až po pravomocném rozhodnutí
+@ PZ | § 69 odst. 1 | jakmile vůči němu správní orgán učiní první úkon v řízení
+? Jak se hledí na obviněného, dokud o jeho vině není pravomocně rozhodnuto?
++ Jako na nevinného
+- Jako na viníka
+- Jako na svědka
+@ PZ | § 69 odst. 2 | hledí se na něj jako na nevinného
+? V pochybnostech rozhodne správní orgán ve prospěch koho?
++ Obviněného
+- Poškozeného
+- Oznamovatele
+@ PZ | § 69 odst. 2 | V pochybnostech správní orgán rozhodne ve prospěch obviněného.
+? Při šetření přestupku vyjde najevo podezření z trestného činu. Co udělá správní orgán?
++ Věc bezodkladně předá orgánu činnému v trestním řízení
+- Uloží nejvyšší pokutu a věc uzavře
+- Počká na žádost poškozeného
+@ PZ | § 64 odst. 1 písm. a) | orgánu činnému v trestním řízení, nasvědčují-li zjištěné skutečnosti tomu, že byl spáchán trestný čin
+? Které údaje patří do oznámení přestupku podle přestupkového zákona?
++ Podezřelý, popis skutku, místo, čas, porušené ustanovení a známé důkazy
+- Jen jméno podezřelého a jeho podpis
+- Návrh výše pokuty a doklad o příjmu
+@ PZ | § 73 | kdo je podezřelým z přestupku, pokud je mu znám, popis skutku, ve kterém je přestupek spatřován, místo a čas
+? Podezřelému bylo v době přestupku 13 let. Jak správní orgán postupuje?
++ Věc odloží
+- Uloží pokutu do 2 500 Kč
+- Uloží pokutu rodičům
+@ PZ | § 76 odst. 1 písm. d) | podezřelý z přestupku v době spáchání skutku nedovršil patnáctý rok svého věku
+? Komu správní orgán oznámí odložení věci pro nízký věk podezřelého?
++ Orgánu sociálně-právní ochrany dětí a zákonnému zástupci nebo opatrovníkovi
+- Pouze škole
+- Nikomu
+@ PZ | § 76 odst. 6 | oznámí tuto skutečnost orgánu sociálně-právní ochrany dětí a zákonnému zástupci nebo opatrovníkovi dítěte
+? Které přestupky zjištěné správním orgánem se projednávají z moci úřední?
++ Každý přestupek, který zjistí, nestanoví-li zákon podmínku souhlasu
+- Jen přestupky oznámené poškozeným
+- Jen přestupky se škodou nad 10 000 Kč
+@ PZ | § 78 odst. 1 | Správní orgán zahájí řízení o každém přestupku, který zjistí, a postupuje v řízení z moci úřední.
+? Do kdy je splatná pokuta z rozhodnutí o přestupku, nestanoví-li správní orgán jinak?
++ Do 30 dnů ode dne právní moci
+- Do 8 dnů od doručení
+- Do konce roku
+@ PZ | § 46 odst. 2 | Pokuta je splatná do 30 dnů ode dne, kdy rozhodnutí o přestupku nabylo právní moci
+? O čem nelze rozhodnout příkazem?
++ O nároku na náhradu škody
+- O pokutě
+- O napomenutí
+@ PZ | § 90 odst. 2 písm. b) | o nároku na náhradu škody nebo nároku na vydání bezdůvodného obohacení
+== TR
+? Je lesní stráž úřední osobou podle trestního zákoníku?
++ Ano, pokud plní úkoly státu nebo společnosti a používá přitom svěřené pravomoci
+- Ne, úřední osobou je jen policista
+- Ano, nepřetržitě i ve volném čase
+@ TZ | § 127 odst. 1 písm. i) | fyzická osoba, která byla ustanovena lesní stráží, stráží přírody, mysliveckou stráží nebo rybářskou stráží
+? Co se vyžaduje pro trestní odpovědnost a ochranu úřední osoby?
++ Aby čin byl spáchán v souvislosti s její pravomocí a odpovědností
+- Aby měla na sobě stejnokroj
+- Aby šlo o zaměstnance státu
+@ TZ | § 127 odst. 2 | aby trestný čin byl spáchán v souvislosti s její pravomocí a odpovědností
+? Co je trestný čin?
++ Protiprávní čin, který trestní zákon označuje za trestný a který má znaky v něm uvedené
+- Každé porušení zákona se škodou
+- Přestupek spáchaný opakovaně
+@ TZ | § 13 odst. 1 | Trestným činem je protiprávní čin, který trestní zákon označuje za trestný a který vykazuje znaky uvedené v takovém zákoně.
+? Jaké zavinění se vyžaduje k trestní odpovědnosti, nestanoví-li zákon výslovně jinak?
++ Úmyslné
+- Z nedbalosti
+- Žádné
+@ TZ | § 13 odst. 2 | K trestní odpovědnosti za trestný čin je třeba úmyslného zavinění
+* U přestupků je to naopak: tam zpravidla stačí nedbalost.
+? Jak se dělí trestné činy?
++ Na přečiny a zločiny
+- Na přestupky a zločiny
+- Na delikty a přečiny
+@ TZ | § 14 odst. 1 | Trestné činy se dělí na přečiny a zločiny.
+? Které trestné činy jsou přečiny?
++ Všechny nedbalostní a úmyslné s horní hranicí trestu odnětí svobody do pěti let
+- Jen činy se škodou do 10 000 Kč
+- Úmyslné s horní hranicí trestu nejméně deset let
+@ TZ | § 14 odst. 2 | Přečiny jsou všechny nedbalostní trestné činy a ty úmyslné trestné činy, na něž trestní zákon stanoví trest odnětí svobody s horní hranicí trestní sazby do pěti let.
+? Od jakého věku je člověk trestně odpovědný?
++ Od dovršení 15 let
+- Od dovršení 18 let
+- Od dovršení 16 let
+@ TZ | § 25 | Kdo v době spáchání činu nedovršil patnáctý rok svého věku, není trestně odpovědný.
+? Kdo odvrací přímo hrozící nebo trvající útok a obrana není zcela zjevně nepřiměřená, jedná v:
++ Nutné obraně
+- Krajní nouzi
+- Přípustném riziku
+@ TZ | § 29 | Čin jinak trestný, kterým někdo odvrací přímo hrozící nebo trvající útok na zájem chráněný trestním zákonem, není trestným činem.
+? Kdy je trestněprávně vyloučena nutná obrana?
++ Je-li obrana zcela zjevně nepřiměřená způsobu útoku
+- Je-li útočník neozbrojený
+- Chrání-li někdo majetek jiného
+@ TZ | § 29 odst. 2 | byla-li obrana zcela zjevně nepřiměřená způsobu útoku
+? Kdo rozbije okno auta, aby odvrátil požár přímo hrozící lesu, a jinak to nešlo, jedná zpravidla v:
++ Krajní nouzi
+- Nutné obraně
+- Nedbalosti
+@ TZ | § 28 odst. 1 | Čin jinak trestný, kterým někdo odvrací nebezpečí přímo hrozící zájmu chráněnému trestním zákonem, není trestným činem.
+* Nutná obrana míří proti útoku člověka, krajní nouze odvrací jiné nebezpečí.
+? Od jaké částky jde podle trestního zákoníku o škodu nikoli nepatrnou?
++ Od 10 000 Kč
+- Od 5 000 Kč
+- Od 50 000 Kč
+@ TZ | § 138 odst. 1 písm. a) | škodou nikoli nepatrnou škoda dosahující částky nejméně 10000 Kč
+? Od jaké částky jde o větší škodu podle trestního zákoníku?
++ Od 100 000 Kč
+- Od 50 000 Kč
+- Od 1 000 000 Kč
+@ TZ | § 138 odst. 1 písm. c) | větší škodou škoda dosahující částky nejméně 100000 Kč
+? Od jaké částky jde o značnou škodu podle trestního zákoníku?
++ Od 1 000 000 Kč
+- Od 500 000 Kč
+- Od 100 000 Kč
+@ TZ | § 138 odst. 1 písm. d) | značnou škodou škoda dosahující částky nejméně 1000000 Kč
+? Někdo ukradne z lesa dříví za 12 000 Kč. O co může jít?
++ O trestný čin krádeže, protože škoda je nikoli nepatrná
+- Vždy jen o přestupek
+- O trestný čin až od 100 000 Kč
+@ TZ | § 205 odst. 1 písm. a) | způsobí tak na cizím majetku škodu nikoliv nepatrnou
+? Pachatel byl za krádež v posledních třech letech potrestán a krade znovu. Je škoda pod 10 000 Kč překážkou trestnosti?
++ Ne, předchozí potrestání za krádež v posledních třech letech stačí
+- Ano, bez škody 10 000 Kč nejde o trestný čin
+- Ano, pokud krade v lese
+@ TZ | § 205 odst. 1 písm. f) | byl za takový čin v posledních třech letech odsouzen nebo potrestán
+? Kdo použije násilí proti lesní stráži, aby ovlivnil výkon její pravomoci, páchá trestný čin:
++ Násilí proti úřední osobě
+- Obecného ohrožení
+- Poškození lesa
+@ TZ | § 325 odst. 1 | v úmyslu působit na výkon pravomoci úřední osoby
+? Pachatel vyhrožuje lesní stráži zabitím, aby neuložila pokutu. O jaký trestný čin jde?
++ Vyhrožování s cílem působit na úřední osobu
+- Poškození cizí věci
+- Zneužití pravomoci úřední osoby
+@ TZ | § 326 odst. 1 | Kdo jinému vyhrožuje usmrcením, ublížením na zdraví nebo způsobením značné škody
+? Jaký trest odnětí svobody hrozí za násilí proti úřední osobě v základní sazbě?
++ Až na čtyři léta
+- Až na jeden rok
+- Až na deset let
+@ TZ | § 325 odst. 1 | bude potrestán odnětím svobody až na čtyři léta
+? Lesní stráž úmyslně překročí svou pravomoc, aby někomu způsobila škodu. Jaký trestný čin může spáchat?
++ Zneužití pravomoci úřední osoby
+- Násilí proti úřední osobě
+- Nepřekažení trestného činu
+@ TZ | § 329 odst. 1 | Úřední osoba, která v úmyslu způsobit jinému škodu nebo jinou závažnou újmu anebo opatřit sobě nebo jinému neoprávněný prospěch
+? Lesní stráž při výkonu pravomoci z nedbalosti zmaří splnění důležitého úkolu. O jaký trestný čin může jít?
++ Maření úkolu úřední osoby z nedbalosti
+- Zneužití pravomoci úřední osoby
+- Poškození cizí věci
+@ TZ | § 330 odst. 1 | z nedbalosti zmaří nebo podstatně ztíží splnění důležitého úkolu
+? Řidič nabídne lesní stráži peníze za to, že přestupek „neuvidí“, a ona je přijme. Čeho se dopustí?
++ Přijetí úplatku
+- Přestupku proti pořádku
+- Ničeho, je to dar
+@ TZ | § 331 odst. 1 | přijme nebo si dá slíbit úplatek
+? Kdo jinému bez oprávnění brání užívat osobní svobody, páchá trestný čin:
++ Omezování osobní svobody
+- Obecného ohrožení
+- Maření úkolu úřední osoby
+@ TZ | § 171 odst. 1 | Kdo jinému bez oprávnění brání užívat osobní svobody
+? Kdo úmyslně zapálí les a tím vydá lidi v nebezpečí smrti, páchá trestný čin:
++ Obecného ohrožení
+- Poškození cizí věci
+- Poškození lesa
+@ TZ | § 272 odst. 1 | vydá lidi v nebezpečí smrti nebo těžké újmy na zdraví nebo cizí majetek v nebezpečí škody velkého rozsahu tím, že zapříčiní požár
+? Lze spáchat trestný čin obecného ohrožení požárem i z nedbalosti?
++ Ano, trestní zákoník má samostatnou skutkovou podstatu
+- Ne, jde vždy jen o přestupek
+- Ano, ale jen v národním parku
+@ TZ | § 273 odst. 1 | Kdo z nedbalosti způsobí obecné nebezpečí
+? Jaký následek naplňuje trestný čin poškození lesa?
++ Vznik holé seče nebo závažné poškození na celkové větší ploše lesa v rozporu s předpisy
+- Každé pokácení jednoho stromu
+- Sběr hub na cizím pozemku
+@ TZ | § 295 odst. 1 | způsobí, byť i připojením k již existující holině, vznik holé seče nebo způsobí závažné poškození lesa na celkové větší ploše lesa
+? Vyžaduje trestný čin poškození lesa úmysl?
++ Ne, postačí i nedbalost
+- Ano, vždy přímý úmysl
+- Ano, a navíc zisk
+@ TZ | § 295 odst. 1 | Kdo, byť i z nedbalosti, těžbou lesních porostů nebo jinou činností
+? Kdo úmyslně zničí cizí posed a způsobí škodu 20 000 Kč, páchá trestný čin:
++ Poškození cizí věci
+- Obecného ohrožení
+- Maření úkolu úřední osoby
+@ TZ | § 228 odst. 1 | Kdo zničí, poškodí nebo učiní neupotřebitelnou cizí věc, a způsobí tak na cizím majetku škodu nikoli nepatrnou
+? Kdo jsou orgány činné v trestním řízení?
++ Soud, státní zástupce a policejní orgán
+- Soud, advokát a lesní stráž
+- Policie, obec a vlastník lesa
+@ TR | § 12 odst. 1 | Orgány činnými v trestním řízení se rozumějí soud, státní zástupce a policejní orgán.
+? Je lesní stráž orgánem činným v trestním řízení?
++ Ne, jsou jimi jen soud, státní zástupce a policejní orgán
+- Ano, vždy
+- Ano, při škodě nad 10 000 Kč
+@ TR | § 12 odst. 1 | Orgány činnými v trestním řízení se rozumějí soud, státní zástupce a policejní orgán.
+? Kdo smí omezit osobní svobodu osoby přistižené při trestném činu?
++ Kdokoli, je-li to nutné ke zjištění totožnosti, zamezení útěku nebo zajištění důkazů
+- Jen policista
+- Jen úřední osoba se zbraní
+@ TR | § 76 odst. 2 | smí omezit kdokoli, pokud je to nutné ke zjištění její totožnosti, k zamezení útěku nebo k zajištění důkazů
+? Omezili jste osobní svobodu pachatele přistiženého při trestném činu. Co dál?
++ Ihned ho předat policejnímu orgánu, a když to nejde, bez odkladu omezení oznámit
+- Předat ho do 24 hodin vlastníku lesa
+- Držet ho, dokud nezaplatí škodu
+@ TR | § 76 odst. 2 | Je však povinen tuto osobu předat ihned policejnímu orgánu
+? Komu je možné oznámit skutečnosti nasvědčující spáchání trestného činu?
++ Státnímu zástupci nebo policejnímu orgánu
+- Jen okresnímu soudu
+- Jen ministerstvu
+@ TR | § 158 odst. 2 | Oznámení o skutečnostech nasvědčujících tomu, že byl spáchán trestný čin, je povinen přijímat státní zástupce a policejní orgán.
+? Do kdy musí orgán vyrozumět oznamovatele o učiněných opatřeních, pokud o to požádá?
++ Do jednoho měsíce od oznámení
+- Do 24 hodin
+- Do jednoho roku
+@ TR | § 158 odst. 2 | do jednoho měsíce od oznámení jej vyrozumět o učiněných opatřeních
+? Koho se týká povinnost vyhovovat dožádáním orgánů činných v trestním řízení?
++ Státních orgánů, právnických i fyzických osob
+- Jen státních orgánů
+- Jen osob s trvalým pobytem v místě
+@ TR | § 8 odst. 1 | Státní orgány, právnické a fyzické osoby jsou povinny bez zbytečného odkladu
+? Jaká oznamovací povinnost platí podle trestního řádu pro státní orgány?
++ Neprodleně oznamovat skutečnosti nasvědčující spáchání trestného činu
+- Oznamovat je jednou ročně souhrnně
+- Žádná, oznamují jen občané
+@ TR | § 8 odst. 1 | povinny neprodleně oznamovat státnímu zástupci nebo policejním orgánům skutečnosti nasvědčující tomu, že byl spáchán trestný čin
+? Lesní stráž byla předvolána jako svědek. Co je povinna udělat?
++ Dostavit se a vypovídat o tom, co je jí známo
+- Poslat písemné vyjádření místo účasti
+- Nic, výpověď je vždy dobrovolná
+@ TR | § 97 | Každý je povinen na předvolání se dostavit a vypovídat jako svědek
+? Kdy smí svědek odepřít výpověď?
++ Když by výpovědí způsobil nebezpečí trestního stíhání sobě nebo osobám blízkým
+- Když se bojí ztráty času
+- Když obviněného osobně nezná
+@ TR | § 100 odst. 2 | jestliže by výpovědí způsobil nebezpečí trestního stíhání sobě
+? Kdo má u sebe věc důležitou jako důkaz, musí ji na vyzvání předložit komu?
++ Soudu, státnímu zástupci nebo policejnímu orgánu
+- Lesní stráži
+- Vlastníku lesa
+@ TR | § 78 odst. 1 | je povinen ji na vyzvání předložit soudu, státnímu zástupci nebo policejnímu orgánu
+? Hodnověrně se dozvíte, že někdo připravuje obecné ohrožení požárem. Jaká povinnost platí?
++ Trestný čin překazit, třeba včasným oznámením policii
+- Žádná, dokud nevznikne škoda
+- Oznámit to do 30 dnů obci
+@ TZ | § 367 odst. 1 a 3 | Překazit trestný čin lze i jeho včasným oznámením státnímu zástupci nebo policejnímu orgánu
+? Kdo je v trestním řízení poškozeným?
++ Mimo jiné ten, komu byla trestným činem způsobena majetková škoda
+- Každý, kdo se cítí být činem pohoršen
+- Policista, který čin vyšetřuje
+@ TR | § 43 odst. 1 | Ten, komu bylo trestným činem ublíženo na zdraví, způsobena majetková škoda nebo nemajetková újma

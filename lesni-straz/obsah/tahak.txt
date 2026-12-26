@@ -1,0 +1,26 @@
+Co smí lesní stráž|Zastavit vozidlo|Při důvodném podezření, že osoba, která ho užívá, porušuje lesní zákon.|§ 39 odst. 2 písm. a) lesního zákona
+Co smí lesní stráž|Chtít souhlas nebo výjimku|Může požadovat předložení souhlasu nebo výjimky vlastníka lesa.|§ 39 odst. 2 písm. b) lesního zákona
+Co smí lesní stráž|Zjistit totožnost|U osoby, která při obecném užívání lesa porušuje lesní zákon.|§ 39 odst. 2 písm. c) lesního zákona
+Co smí lesní stráž|Pořídit záznam|Zvukový, obrazový i jiný, je-li to nezbytné pro plnění úkolu.|§ 39 odst. 2 písm. d) lesního zákona
+Co smí lesní stráž|Uložit pokutu příkazem na místě|Jen za přestupky podle § 53 lesního zákona, když nestačí domluva a obviněný se vším souhlasí.|§ 39 odst. 2 písm. e) lesního zákona, § 91 zákona o přestupcích
+Co smí lesní stráž|Zadržet osobu|Jen když nejde jinak zjistit její totožnost. Hned poté přivolat policii nebo osobu policii předvést.|§ 39 odst. 2 písm. f) lesního zákona
+Co smí lesní stráž|Požádat o pomoc|Policii České republiky, popřípadě obecní policii.|§ 39 odst. 2 písm. g) lesního zákona
+Co lesní stráž musí|Průkaz a odznak|Prokázat se průkazem a nosit služební odznak.|§ 39 odst. 1 písm. a) lesního zákona
+Co lesní stráž musí|Oznamovat závady|Neodkladně, podle povahy vlastníku nebo uživateli lesa, orgánu, který ji ustanovil, v neodkladných případech policii.|§ 39 odst. 1 písm. c) lesního zákona
+Co lesní stráž musí|Hlásit změny|Změny podmínek pro funkci do 30 dnů orgánu státní správy lesů.|§ 38 odst. 5 lesního zákona
+Pokuty fyzickým osobám v lese|Do 10 000 Kč|Rušení klidu, hrabání steliva, vyzvedávání semenáčků, sběr semen a jmelí, škodlivý sběr plodů, táboření, vjezd a stání vozidlem, vstup do oplocených míst a k těžbě, jízda mimo cesty, úmyslné poškození lyžařské trasy.|§ 53 odst. 1 písm. a) až k) a odst. 2 lesního zákona
+Pokuty fyzickým osobám v lese|Do 30 000 Kč|Narušení půdy a vodního režimu, stavby a terénní úpravy, poškozování stromů, oheň v lese i do 50 m od něj, odpadky, kouření.|§ 53 odst. 1 písm. l) až r) a odst. 2 lesního zákona
+Pokuty fyzickým osobám v lese|Strop příkazu na místě|10 000 Kč, u mladistvého 2 500 Kč.|§ 91 odst. 1 zákona o přestupcích
+Příkaz na místě krok za krokem|1. Představte se|Ukažte průkaz lesní stráže, odznak mějte viditelně.|§ 39 odst. 1 písm. a) lesního zákona
+Příkaz na místě krok za krokem|2. Popište přestupek|Řekněte, co člověk porušil. Často stačí domluva.|§ 91 odst. 1 zákona o přestupcích
+Příkaz na místě krok za krokem|3. Ověřte souhlas|Obviněný souhlasí se stavem věci, právní kvalifikací, uložením a výší pokuty a s vydáním bloku. Bez souhlasu věc oznamte úřadu.|§ 91 odst. 1 zákona o přestupcích
+Příkaz na místě krok za krokem|4. Vyplňte blok a nechte ho podepsat|Podpisem se příkaz stává pravomocným a vykonatelným.|§ 92 odst. 2 zákona o přestupcích
+Čísla, která se pletou|50 m|Zákaz otevřeného ohně od okraje lesa.|§ 20 odst. 2 lesního zákona
+Čísla, která se pletou|30 dnů|Oznámení akce v lese předem i oznámení změn u lesní stráže.|§ 20 odst. 5 a § 38 odst. 5 lesního zákona
+Čísla, která se pletou|3 měsíce|Nejdelší doba jednoho zákazu vstupu do lesa.|§ 19 odst. 4 lesního zákona
+Čísla, která se pletou|21 let a 15 let|Lesní stráží může být osoba starší 21 let. Odpovědnost za přestupek i trestný čin začíná dovršením 15 let.|§ 38 lesního zákona, § 18 zákona o přestupcích, § 25 trestního zákoníku
+Čísla, která se pletou|1 rok a 3 roky|Promlčecí doba přestupku. Tři roky platí od horní hranice pokuty 100 000 Kč.|§ 30 zákona o přestupcích
+Čísla, která se pletou|10 000 Kč|Škoda nikoli nepatrná, hranice trestného činu krádeže nebo poškození cizí věci.|§ 138 trestního zákoníku
+Zkouška|Písemný test|20 otázek: 10 lesní zákon, 5 přestupky, 5 trestní předpisy. K úspěchu 15 správně.|§ 9b vyhlášky č. 101/1996 Sb.
+Zkouška|Ústní pohovor|Nejdéle 30 minut, na přípravu nejméně 15 minut. Aspoň jedna otázka z každé části.|§ 9b odst. 4 vyhlášky č. 101/1996 Sb.
+Zkouška|Opakování|Test nejdříve za tři měsíce, samotný pohovor za měsíc. Opakovat lze nejvýše dvakrát.|§ 9b odst. 6 vyhlášky č. 101/1996 Sb.

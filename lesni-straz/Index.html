@@ -1,0 +1,1875 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f3f5ee;--karta:#fff;--text:#18261d;--tlum:#56655b;--linka:#d5dccf;--zel:#1f6240;--zel-t:#fff;--zel-s:#e2eee2;--spatne:#a8321f;--spatne-s:#fae7e2;--pozor:#8a5a00;--pozor-s:#fbf0d5;--stin:0 1px 2px rgba(24,38,29,.07)}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101712;--karta:#19221c;--text:#e6ece4;--tlum:#a0afa4;--linka:#303d34;--zel:#6fbf8d;--zel-t:#0c1a11;--zel-s:#1f3528;--spatne:#f0907c;--spatne-s:#3b211c;--pozor:#e6bb62;--pozor-s:#352b15;--stin:none}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{line-height:1.2;margin:0;text-wrap:balance}
+h1{font-size:1.65rem;font-weight:750;letter-spacing:-.02em}
+h2{font-size:1.15rem;font-weight:700}
+h3{font-size:1rem;font-weight:700}
+p{margin:0}
+a{color:var(--zel)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--zel);outline-offset:2px}
+.hlava{display:flex;align-items:center;gap:12px;max-width:760px;margin:0 auto;padding:14px 18px 0}
+.hlava b{font-size:.98rem;flex:1;min-width:0}
+.znacka{width:26px;height:26px;border-radius:4px;border:1px solid var(--linka);background:linear-gradient(#fff 33.3%,#1f8a4c 33.3% 66.6%,#fff 66.6%);flex:none}
+main{max-width:760px;margin:0 auto;padding:22px 18px 110px;display:flex;flex-direction:column;gap:20px}
+main:focus{outline:none}
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--karta);border-top:1px solid var(--linka);display:flex;justify-content:center;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));z-index:5}
+.nav button{flex:1;max-width:150px;border:0;background:none;padding:10px 2px;min-height:48px;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--tlum);cursor:pointer}
+.nav button[aria-current]{color:var(--zel);box-shadow:inset 0 3px 0 var(--zel);border-radius:0}
+.karta{background:var(--karta);border:1px solid var(--linka);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--stin)}
+.tl{border:1px solid var(--linka);background:var(--karta);border-radius:9px;min-height:46px;padding:9px 18px;font-weight:650;cursor:pointer;text-align:center;text-decoration:none;color:var(--text);display:inline-flex;align-items:center;justify-content:center}
+.tl:hover{border-color:var(--zel)}
+.tl.hl{background:var(--zel);border-color:var(--zel);color:var(--zel-t)}
+.tl.nebezp{color:var(--spatne)}
+.tl:disabled{opacity:.5;cursor:default}
+.rada{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.rada .roste{flex:1}
+.mezi{justify-content:space-between}
+.tlum{color:var(--tlum);font-size:.92rem}
+.male{font-size:.86rem}
+label.pole{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:.94rem}
+label.pole input,label.pole select,textarea,.hledat{border:1px solid var(--linka);background:var(--bg);border-radius:8px;padding:10px 12px;min-height:46px;width:100%;font-weight:400;font-size:1rem}
+.mrizka{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.volba{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.volba input{width:20px;height:20px;accent-color:var(--zel);flex:none}
+.cisla{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:16px}
+.cisla div{display:flex;flex-direction:column}
+.cisla strong{font-size:1.6rem;line-height:1.15;letter-spacing:-.02em}
+.cisla span{color:var(--tlum);font-size:.86rem}
+.pruh{height:10px;border-radius:4px;background:var(--linka);overflow:hidden}
+.pruh i{display:block;height:100%;background:var(--zel);border-radius:0 4px 4px 0}
+.otazka{font-size:1.15rem;font-weight:650;line-height:1.4;overflow-wrap:anywhere}
+.odp{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;border:1px solid var(--linka);background:var(--karta);border-radius:10px;padding:12px 14px;min-height:50px;cursor:pointer;overflow-wrap:anywhere}
+div.odp{cursor:default}
+.odp b{flex:none;width:1.3em}
+.odp span{flex:1}
+.odp em{font-style:normal;font-weight:700;font-size:.84rem;flex:none}
+button.odp:not(:disabled):hover{border-color:var(--zel)}
+.odp.vybr{border-color:var(--zel);box-shadow:inset 0 0 0 1px var(--zel);background:var(--zel-s)}
+.odp.dobre{border-color:var(--zel);background:var(--zel-s)}
+.odp.dobre em{color:var(--zel)}
+.odp.spatne{border-color:var(--spatne);background:var(--spatne-s)}
+.odp.spatne em{color:var(--spatne)}
+.odpovedi{display:flex;flex-direction:column;gap:8px}
+.vysv{border-left:4px solid var(--zel);padding:2px 0 2px 12px}
+.hlas{border-radius:9px;padding:11px 14px;background:var(--pozor-s);color:var(--text)}
+.hlas.chyba{background:var(--spatne-s)}
+.hodiny{font-variant-numeric:tabular-nums;font-weight:700}
+.hodiny.malo{color:var(--spatne)}
+.mapa{display:flex;flex-wrap:wrap;gap:6px}
+.mapa button{width:40px;height:40px;border:1px solid var(--linka);border-radius:7px;background:var(--karta);cursor:pointer;font-size:.86rem;font-weight:600;padding:0}
+.mapa .ma{background:var(--zel-s);border-color:var(--zel)}
+.mapa .tady{outline:3px solid var(--zel);outline-offset:1px}
+.mapa .chyb{background:var(--spatne-s);border-color:var(--spatne)}
+.vysl{font-size:3rem;font-weight:800;letter-spacing:-.03em;line-height:1}
+.dobre-t{color:var(--zel)}.spatne-t{color:var(--spatne)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+.posuv{overflow-x:auto}
+th{text-align:left;color:var(--tlum);font-weight:600}
+th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--linka);vertical-align:top}
+td.c{font-variant-numeric:tabular-nums;white-space:nowrap}
+.odkaz{border:0;background:none;padding:6px 0;color:var(--zel);text-decoration:underline;cursor:pointer;text-align:left;font-weight:600}
+.menu button{width:100%;text-align:left;border:0;border-bottom:1px solid var(--linka);background:none;padding:14px 0;cursor:pointer;display:flex;flex-direction:column}
+.menu button:last-child{border-bottom:0}
+.menu b{font-size:1.02rem}
+.qr{background:#fff;padding:14px;border-radius:10px;width:min(100%,270px);align-self:center;border:1px solid var(--linka)}
+.qr svg{display:block;width:100%;height:auto}
+.kod{font-size:1.7rem!important;letter-spacing:.35em;text-align:center;font-variant-numeric:tabular-nums}
+.graf{width:100%;height:auto;display:block;overflow:visible}
+.graf text{fill:var(--tlum);font-size:12px}
+.tip{min-height:1.5em}
+ul,ol{margin:0;padding-left:1.25em;display:flex;flex-direction:column;gap:6px}
+.vstup{max-width:440px;width:100%;margin:4vh auto 0}
+@media print{.nav,.hlava,.netisk{display:none!important}body{background:#fff}main{padding:0}}
+</style>
+</head>
+<body>
+<header class="hlava" id="hlava"></header>
+<main id="main" tabindex="-1"><p class="tlum">Na&#269;&#237;t&#225;m&hellip;</p></main>
+<nav class="nav" id="nav" hidden></nav>
+<script>
+/* QR Code Generator for JavaScript, (c) 2009 Kazuhiko Arase, licence MIT. Zkraceno na vypocet matice. */
+var qrcode = function() {
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+    var _this = {};
+    var makeImpl = function(test, maskPattern) {
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+      mapData(_dataCache, maskPattern);
+    };
+    var setupPositionProbePattern = function(row, col) {
+      for (var r = -1; r <= 7; r += 1) {
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+        for (var c = -1; c <= 7; c += 1) {
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+    var getBestMaskPattern = function() {
+      var minLostPoint = 0;
+      var pattern = 0;
+      for (var i = 0; i < 8; i += 1) {
+        makeImpl(true, i);
+        var lostPoint = QRUtil.getLostPoint(_this);
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+      return pattern;
+    };
+    var setupTimingPattern = function() {
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+    var setupPositionAdjustPattern = function() {
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+      for (var i = 0; i < pos.length; i += 1) {
+        for (var j = 0; j < pos.length; j += 1) {
+          var row = pos[i];
+          var col = pos[j];
+          if (_modules[row][col] != null) {
+            continue;
+          }
+          for (var r = -2; r <= 2; r += 1) {
+            for (var c = -2; c <= 2; c += 1) {
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+    var setupTypeNumber = function(test) {
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+    var setupTypeInfo = function(test, maskPattern) {
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+      for (var i = 0; i < 15; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+      for (var i = 0; i < 15; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+    var mapData = function(data, maskPattern) {
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+        if (col == 6) col -= 1;
+        while (true) {
+          for (var c = 0; c < 2; c += 1) {
+            if (_modules[row][col - c] == null) {
+              var dark = false;
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+              var mask = maskFunc(row, col - c);
+              if (mask) {
+                dark = !dark;
+              }
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+          row += inc;
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+    var createBytes = function(buffer, rsBlocks) {
+      var offset = 0;
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+        dcdata[r] = new Array(dcCount);
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+      var data = new Array(totalCodeCount);
+      var index = 0;
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+      return data;
+    };
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+      var buffer = qrBitBuffer();
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+      while (true) {
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+      return createBytes(buffer, rsBlocks);
+    };
+    _this.addData = function(data, mode) {
+      mode = mode || 'Byte';
+      var newData = null;
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+        _typeNumber = typeNumber;
+      }
+      makeImpl(false, getBestMaskPattern() );
+    };
+    return _this;
+  };
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+    var unicodeMap = function() {
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+      return unicodeMap;
+    }();
+    var unknownChar = '?'.charCodeAt(0);
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              bytes.push(b);
+            } else {
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+  var QRUtil = function() {
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+    var _this = {};
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+    _this.getMaskFunction = function(maskPattern) {
+      switch (maskPattern) {
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+    _this.getLengthInBits = function(mode, type) {
+      if (1 <= type && type < 10) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else if (type < 27) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else if (type < 41) {
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+      } else {
+        throw 'type:' + type;
+      }
+    };
+    _this.getLostPoint = function(qrcode) {
+      var moduleCount = qrcode.getModuleCount();
+      var lostPoint = 0;
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+          for (var r = -1; r <= 1; r += 1) {
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+            for (var c = -1; c <= 1; c += 1) {
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+              if (r == 0 && c == 0) {
+                continue;
+              }
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+      var darkCount = 0;
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+      return lostPoint;
+    };
+    return _this;
+  }();
+  var QRMath = function() {
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+    var _this = {};
+    _this.glog = function(n) {
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+      return LOG_TABLE[n];
+    };
+    _this.gexp = function(n) {
+      while (n < 0) {
+        n += 255;
+      }
+      while (n >= 256) {
+        n -= 255;
+      }
+      return EXP_TABLE[n];
+    };
+    return _this;
+  }();
+  function qrPolynomial(num, shift) {
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+    var _this = {};
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+    _this.getLength = function() {
+      return _num.length;
+    };
+    _this.multiply = function(e) {
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+      return qrPolynomial(num, 0);
+    };
+    _this.mod = function(e) {
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+      return qrPolynomial(num, 0).mod(e);
+    };
+    return _this;
+  };
+  var QRRSBlock = function() {
+    var RS_BLOCK_TABLE = [
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+    var _this = {};
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+      var length = rsBlock.length / 3;
+      var list = [];
+      for (var i = 0; i < length; i += 1) {
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+      return list;
+    };
+    return _this;
+  }();
+  var qrBitBuffer = function() {
+    var _buffer = [];
+    var _length = 0;
+    var _this = {};
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+    _this.putBit = function(bit) {
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+      _length += 1;
+    };
+    return _this;
+  };
+  var qrNumber = function(data) {
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var data = _data;
+      var i = 0;
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+    return _this;
+  };
+  var qrAlphaNum = function(data) {
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+    _this.write = function(buffer) {
+      var s = _data;
+      var i = 0;
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+    var getCode = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+    return _this;
+  };
+  var qr8BitByte = function(data) {
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+    return _this;
+  };
+  var qrKanji = function(data) {
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+    var _bytes = stringToBytes(data);
+    var _this = {};
+    _this.getMode = function() {
+      return _mode;
+    };
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+    _this.write = function(buffer) {
+      var data = _bytes;
+      var i = 0;
+      while (i + 1 < data.length) {
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+        buffer.put(c, 13);
+        i += 2;
+      }
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+    return _this;
+  };
+  return qrcode;
+}();
+</script>
+<script>
+(function () {
+'use strict';
+var S = { verejne: null, d: null, token: '', obraz: '', klic: {}, test: null };
+var cas = { p: 0, t: 0, o: 0 }, videne = {}, zalozky = {}, tikac = null;
+
+/* ---------- Pomocne ---------- */
+function h(tag, vl) {
+  var e = document.createElement(tag);
+  Object.keys(vl || {}).forEach(function (k) {
+    var v = vl[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else if (k === 'value' || k === 'checked' || k === 'disabled' || k === 'hidden') e[k] = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  });
+  pridat(e, Array.prototype.slice.call(arguments, 2));
+  return e;
+}
+function pridat(e, deti) {
+  deti.forEach(function (d) {
+    if (Array.isArray(d)) pridat(e, d);
+    else if (d !== null && d !== undefined && d !== false) e.appendChild(typeof d === 'object' ? d : document.createTextNode(String(d)));
+  });
+}
+function svg(tag, vl) {
+  var e = document.createElementNS('http:/' + '/www.w3.org/2000/svg', tag);
+  Object.keys(vl || {}).forEach(function (k) { e.setAttribute(k, vl[k]); });
+  pridat(e, Array.prototype.slice.call(arguments, 2));
+  return e;
+}
+function $(id) { return document.getElementById(id); }
+var pamet = {
+  cti: function (k) { try { return JSON.parse(localStorage.getItem('ls_' + k)); } catch (e) { return null; } },
+  pis: function (k, v) { try { if (v === null) localStorage.removeItem('ls_' + k); else localStorage.setItem('ls_' + k, JSON.stringify(v)); } catch (e) { /* bez uloziste */ } }
+};
+function volej(akce, data) {
+  return new Promise(function (ano, ne) {
+    google.script.run.withSuccessHandler(function (r) {
+      if (r && r.ok) return ano(r.data);
+      if (r && r.odhlasen) { odhlasMistne(); vstup(r.chyba); }
+      var e = new Error(r ? r.chyba : 'Server neodpov\u011bd\u011bl.');
+      e.server = true;
+      ne(e);
+    }).withFailureHandler(function () { ne(new Error('Spojen\u00ed se serverem selhalo. Zkontrolujte p\u0159ipojen\u00ed a zkuste to znovu.')); })
+      .api(akce, S.token, data || {});
+  });
+}
+function zamichej(p) {
+  p = p.slice();
+  for (var i = p.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = p[i]; p[i] = p[j]; p[j] = x; }
+  return p;
+}
+function doba(s) {
+  s = Math.max(0, Math.round(s));
+  var hod = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+  if (hod) return hod + ' h ' + m + ' min';
+  if (m) return m + ' min' + (m > 9 || !(s % 60) ? '' : ' ' + s % 60 + ' s');
+  return s + ' s';
+}
+function mmss(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+function datum(ms, dlouze) {
+  var d = new Date(ms), t = d.getDate() + '. ' + (d.getMonth() + 1) + '.';
+  return dlouze ? t + ' ' + d.getFullYear() + ' ' + d.getHours() + ':' + ('0' + d.getMinutes()).slice(-2) : t;
+}
+function den(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function sklon(n, a, b, c) { return n + '\u00a0' + (n === 1 ? a : n > 1 && 5 > n ? b : c); }
+function otazek(n) { return sklon(n, 'ot\u00e1zka', 'ot\u00e1zky', 'ot\u00e1zek'); }
+function proc(x) { return String(Math.round(x)).replace('.', ',') + ' %'; }
+function pole(popis, vstupni) { return h('label', { class: 'pole' }, popis, vstupni); }
+function tl(text, f, tr) { return h('button', { class: 'tl ' + (tr || ''), type: 'button', onclick: f }, text); }
+function karta() { return h('section', { class: 'karta' }, Array.prototype.slice.call(arguments)); }
+function p(text, tr) { return h('p', { class: tr || null }, text); }
+function odkaz(url, text) { return h('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, text); }
+function hodnota(x, min, max) { x = Math.round(Number(x)) || 0; return Math.min(max, Math.max(min, x)); }
+function okruh(k) { return S.d.okruhy.filter(function (o) { return o.kod === k; })[0] || { kod: k, nazev: k, pocet: 0 }; }
+function pokrok(id) { return S.d.pokrok[id] || {}; }
+function umim(id) { return (pokrok(id).r || 0) >= 2; }
+function chybna(id) { var x = pokrok(id); return x.n && !x.r; }
+
+/* ---------- Kostra ---------- */
+var MENU = [['domu', 'Dom\u016f'], ['otazky', 'Ot\u00e1zky'], ['test', 'Test'], ['statistiky', 'Statistiky'], ['vice', 'V\u00edce']];
+function ukaz(obraz, obsah) {
+  clearInterval(tikac);
+  S.obraz = obraz;
+  var m = $('main');
+  m.textContent = '';
+  pridat(m, [obsah]);
+  var hl = $('hlava');
+  hl.textContent = '';
+  pridat(hl, [h('span', { class: 'znacka', 'aria-hidden': 'true' }), h('b', {}, S.verejne ? S.verejne.nazev : '')]);
+  var n = $('nav');
+  n.textContent = '';
+  n.hidden = !S.d || obraz === 'bezi';
+  if (!n.hidden) MENU.forEach(function (x) {
+    var tady = x[0] === obraz || (x[0] === 'vice' && VICE.indexOf(obraz) !== -1);
+    n.appendChild(h('button', { type: 'button', 'aria-current': tady ? 'page' : null, onclick: function () { OBRAZY[x[0]](); } }, x[1]));
+  });
+  window.scrollTo(0, 0);
+  m.focus({ preventScroll: true });
+}
+var VICE = ['tahak', 'navod', 'prispevek', 'autor', 'ucet', 'sprava'];
+
+/* ---------- Prihlaseni ---------- */
+function odhlasMistne() { S.d = null; S.token = ''; pamet.pis('token', null); pamet.pis('test', null); }
+function vstup(zprava) {
+  var email = h('input', { type: 'email', autocomplete: 'email', required: true, value: pamet.cti('email') || '' });
+  var hl = h('p', { class: 'hlas chyba', role: 'alert', hidden: !zprava }, zprava || '');
+  var b = h('button', { class: 'tl hl', type: 'submit' }, 'Poslat k\u00f3d');
+  ukaz('vstup', h('div', { class: 'vstup karta' },
+    h('h1', {}, 'P\u0159ipravte se na zkou\u0161ku lesn\u00ed str\u00e1\u017ee'),
+    p('Ot\u00e1zky s vysv\u011btlen\u00edm a odkazem na p\u0159edpis, zku\u0161ebn\u00ed test a p\u0159ehled va\u0161ich v\u00fdsledk\u016f.', 'tlum'), hl,
+    h('form', { class: 'odpovedi', onsubmit: function (e) {
+      e.preventDefault();
+      b.disabled = true; b.textContent = 'Pos\u00edl\u00e1m\u2026'; hl.hidden = true;
+      volej('kod', { email: email.value }).then(function (r) { pamet.pis('email', r.email); vstupKod(r.email); })
+        .catch(function (x) { hl.textContent = x.message; hl.hidden = false; b.disabled = false; b.textContent = 'Poslat k\u00f3d'; });
+    } }, pole('V\u00e1\u0161 e-mail', email), b),
+    p('Po\u0161leme v\u00e1m \u0161estim\u00edstn\u00fd k\u00f3d. Heslo nepot\u0159ebujete.', 'tlum'),
+    h('div', { class: 'rada' }, h('button', { class: 'odkaz', onclick: navod }, 'N\u00e1vod a podklady'), h('button', { class: 'odkaz', onclick: autor }, 'O aplikaci'))));
+}
+function vstupKod(email) {
+  var kod = h('input', { class: 'kod', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: 7, required: true });
+  var hl = h('p', { class: 'hlas chyba', role: 'alert', hidden: true });
+  var b = h('button', { class: 'tl hl', type: 'submit' }, 'P\u0159ihl\u00e1sit se');
+  function posli(e) {
+    if (e) e.preventDefault();
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = 'Ov\u011b\u0159uji\u2026'; hl.hidden = true;
+    volej('prihlasit', { email: email, kod: kod.value }).then(function (r) {
+      S.token = r.token; pamet.pis('token', r.token);
+      return nacti();
+    }).catch(function (x) { hl.textContent = x.message; hl.hidden = false; b.disabled = false; b.textContent = 'P\u0159ihl\u00e1sit se'; kod.select(); });
+  }
+  kod.addEventListener('input', function () { if (kod.value.replace(/\D/g, '').length === 6) posli(); });
+  ukaz('vstup', h('div', { class: 'vstup karta' }, h('h1', {}, 'Zadejte k\u00f3d z e-mailu'),
+    p('Poslali jsme ho na ' + email + '. Plat\u00ed 10 minut. Pokud nep\u0159i\u0161el, pod\u00edvejte se do spamu.', 'tlum'), hl,
+    h('form', { class: 'odpovedi', onsubmit: posli }, pole('K\u00f3d', kod), b),
+    h('button', { class: 'odkaz', onclick: function () { vstup(); } }, 'Zm\u011bnit e-mail nebo poslat nov\u00fd k\u00f3d')));
+  kod.focus();
+}
+function nacti() {
+  return volej('nacti').then(function (d) {
+    S.d = d; S.klic = {};
+    d.otazky.forEach(function (q) { S.klic[q.id] = q; });
+    odesliFrontu();
+    var t = pamet.cti('test');
+    if (t && t.email === d.email && t.q.every(function (x) { return S.klic[x.id]; })) { S.test = t; bezi(); } else domu();
+  });
+}
+
+/* ---------- Domu ---------- */
+function domu() {
+  var d = S.d, celkem = d.otazky.length, um = 0, vid = 0, chyb = 0;
+  d.otazky.forEach(function (q) { if (umim(q.id)) um++; if (pokrok(q.id).v) vid++; if (chybna(q.id)) chyb++; });
+  var zk = d.testy.filter(function (t) { return t.rezim === 'zkouska'; }), posl = zk.slice(-3), dalsi, zbyva = null;
+  if (d.datumZkousky) zbyva = Math.round((new Date(d.datumZkousky + 'T12:00:00') - new Date(den(new Date()) + 'T12:00:00')) / 86400000);
+  if (!celkem) dalsi = p('V tabulce zat\u00edm nejsou \u017e\u00e1dn\u00e9 ot\u00e1zky.');
+  else if (!zk.length) dalsi = p('Za\u010dn\u011bte zku\u0161ebn\u00edm testem. Hned uvid\u00edte, jak na tom jste.');
+  else if (chyb) dalsi = p('Naposledy jste chybovali: ' + otazek(chyb) + '. Projd\u011bte si je znovu.');
+  else dalsi = p('\u017d\u00e1dn\u00e9 neopraven\u00e9 chyby. Zkuste dal\u0161\u00ed test.');
+  ukaz('domu', [
+    h('h1', {}, d.prezdivka ? 'Dobr\u00fd den, ' + d.prezdivka : 'Va\u0161e p\u0159\u00edprava'),
+    zbyva !== null && zbyva >= 0 ? h('p', { class: 'hlas' }, zbyva === 0 ? 'Zkou\u0161ka je dnes. Hodn\u011b \u0161t\u011bst\u00ed!' : 'Do zkou\u0161ky ' + (zbyva === 1 ? 'zb\u00fdv\u00e1 1 den' : zbyva > 4 ? 'zb\u00fdv\u00e1 ' + zbyva + ' dn\u00ed' : 'zb\u00fdvaj\u00ed ' + zbyva + ' dny') +
+      (celkem > um ? '. Aby se v\u0161e stihlo, nau\u010dte se denn\u011b ' + otazek(Math.ceil((celkem - um) / zbyva)) + '.' : '.')) : null,
+    karta(h('div', { class: 'rada mezi' }, h('h2', {}, 'Nau\u010deno ' + um + ' z ' + celkem), h('span', { class: 'tlum' }, 'Vid\u011bno ' + vid)),
+      h('div', { class: 'pruh' }, h('i', { style: 'width:' + (celkem ? um / celkem * 100 : 0) + '%' })),
+      p('Nau\u010den\u00e1 ot\u00e1zka = dvakr\u00e1t po sob\u011b spr\u00e1vn\u011b.', 'tlum male'), dalsi,
+      h('div', { class: 'rada' }, celkem ? tl('Zku\u0161ebn\u00ed test', function () { spustZkousku(); }, chyb && zk.length ? '' : 'hl') : null,
+        chyb ? tl('Opravit chyby (' + chyb + ')', function () { spustCviceni('chyby'); }, zk.length ? 'hl' : '') : null,
+        celkem ? tl('Chytr\u00e9 opakov\u00e1n\u00ed', function () { spustCviceni('chytre'); }) : null)),
+    posl.length ? karta(h('h2', {}, 'Posledn\u00ed zku\u0161ebn\u00ed testy'), tabulkaTestu(posl.slice().reverse())) : null
+  ]);
+}
+
+/* ---------- Prochazeni ---------- */
+var filtr = { hledat: '', okruh: '', stav: '', schovat: false };
+function otazky() {
+  var seznam = h('div', { class: 'odpovedi', style: 'gap:16px' }), pocet = h('p', { class: 'tlum', role: 'status' }), limit = 20;
+  function bezDia(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function kresli() {
+    var hl = bezDia(filtr.hledat.trim());
+    var v = S.d.otazky.filter(function (q) {
+      var x = pokrok(q.id);
+      if (filtr.okruh && q.okruh !== filtr.okruh) return false;
+      if (filtr.stav === 'nove' && x.v) return false;
+      if (filtr.stav === 'chyby' && !chybna(q.id)) return false;
+      if (filtr.stav === 'neumim' && umim(q.id)) return false;
+      if (filtr.stav === 'zalozky' && !x.z) return false;
+      return !hl || bezDia([q.id, q.text, q.zdroj, q.vysv].concat(Object.keys(q.odp).map(function (k) { return q.odp[k]; })).join(' ')).indexOf(hl) !== -1;
+    });
+    pocet.textContent = v.length ? 'Zobrazeno ' + Math.min(limit, v.length) + ' z ' + v.length : 'Tomuto v\u00fdb\u011bru neodpov\u00edd\u00e1 \u017e\u00e1dn\u00e1 ot\u00e1zka.';
+    seznam.textContent = '';
+    v.slice(0, limit).forEach(function (q) { videne[q.id] = 1; seznam.appendChild(kartaOtazky(q, filtr.schovat ? 'skryta' : 'spravna')); });
+    if (v.length > limit) seznam.appendChild(tl('Zobrazit dal\u0161\u00ed', function () { limit += 20; kresli(); }));
+  }
+  function zmena(k) { return function (e) { filtr[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value; limit = 20; kresli(); }; }
+  ukaz('otazky', [h('h1', {}, 'Ot\u00e1zky a odpov\u011bdi'),
+    karta(h('input', { class: 'hledat', type: 'search', placeholder: 'Hledat v ot\u00e1zk\u00e1ch, t\u0159eba \u201epr\u016fkaz\u201c', 'aria-label': 'Hledat', value: filtr.hledat, oninput: zmena('hledat') }),
+      h('div', { class: 'mrizka' },
+        pole('Okruh', vyber([['', 'V\u0161echny okruhy']].concat(S.d.okruhy.map(function (o) { return [o.kod, o.nazev]; })), filtr.okruh, zmena('okruh'))),
+        pole('Kter\u00e9 ot\u00e1zky', vyber([['', 'V\u0161echny'], ['nove', 'Je\u0161t\u011b nevid\u011bn\u00e9'], ['neumim', 'Zat\u00edm nenau\u010den\u00e9'], ['chyby', 'Naposledy \u0161patn\u011b'], ['zalozky', 'Se z\u00e1lo\u017ekou']], filtr.stav, zmena('stav')))),
+      h('label', { class: 'volba' }, h('input', { type: 'checkbox', checked: filtr.schovat, onchange: zmena('schovat') }), 'Skr\u00fdt odpov\u011bdi, chci si je nejd\u0159\u00edv tipnout')),
+    pocet, seznam]);
+  kresli();
+}
+function vyber(moznosti, vybrano, f) {
+  var s = h('select', { onchange: f }, moznosti.map(function (m) { return h('option', { value: m[0] }, m[1]); }));
+  s.value = vybrano;
+  return s;
+}
+function kartaOtazky(q, rezim, volba) {
+  var k = h('article', { class: 'karta' }), skryta = rezim === 'skryta';
+  function kresli() {
+    k.textContent = '';
+    var z = pokrok(q.id).z;
+    pridat(k, [
+      h('div', { class: 'rada mezi' }, h('span', { class: 'tlum male' }, q.id + ' \u00b7 ' + okruh(q.okruh).nazev),
+        h('button', { class: 'odkaz male', 'aria-pressed': z ? 'true' : 'false', onclick: function () { zalozka(q.id); kresli(); } }, z ? '\u2605 V z\u00e1lo\u017ek\u00e1ch' : '\u2606 P\u0159idat z\u00e1lo\u017eku')),
+      h('p', { class: 'otazka' }, q.text),
+      h('div', { class: 'odpovedi' }, Object.keys(q.odp).map(function (x) {
+        var ok = !skryta && x === q.s, zle = !skryta && volba !== undefined && x === volba && x !== q.s;
+        return h('div', { class: 'odp' + (ok ? ' dobre' : zle ? ' spatne' : '') }, h('b', {}, x), h('span', {}, q.odp[x]),
+          ok ? h('em', {}, '\u2713 Spr\u00e1vn\u011b') : zle ? h('em', {}, '\u2717 Va\u0161e odpov\u011b\u010f') : null);
+      })),
+      volba === '' && !skryta ? p('Na tuto ot\u00e1zku jste neodpov\u011bd\u011bli.', 'tlum') : null,
+      skryta ? tl('Uk\u00e1zat odpov\u011b\u010f', function () { skryta = false; kresli(); }) : vysvetleni(q)]);
+  }
+  kresli();
+  return k;
+}
+function vysvetleni(q) {
+  return h('div', { class: 'vysv' }, q.vysv ? p(q.vysv) : null, q.zdroj ? p('Zdroj: ' + q.zdroj, 'tlum') : null,
+    h('button', { class: 'odkaz male', onclick: function (e) { nahlasit(q, e.target); } }, 'Nahl\u00e1sit chybu v ot\u00e1zce'));
+}
+function zalozka(id) {
+  var x = S.d.pokrok[id] = S.d.pokrok[id] || {};
+  x.z = x.z ? 0 : 1;
+  zalozky[id] = x.z;
+}
+function nahlasit(q, tlacitko) {
+  var t = h('textarea', { rows: 3, maxlength: 1000, 'aria-label': 'Co je \u0161patn\u011b' }), stav = h('p', { class: 'tlum', role: 'status' });
+  var b = tl('Odeslat hl\u00e1\u0161en\u00ed', function () {
+    b.disabled = true;
+    volej('nahlasit', { id: q.id, text: t.value }).then(function () { f.textContent = 'D\u011bkujeme, hl\u00e1\u0161en\u00ed jsme p\u0159ijali.'; })
+      .catch(function (e) { stav.textContent = e.message; b.disabled = false; });
+  });
+  var f = h('div', { class: 'odpovedi' }, p('Co je \u0161patn\u011b?'), t, b, stav);
+  tlacitko.replaceWith(f);
+  t.focus();
+}
+
+/* ---------- Nastaveni testu ---------- */
+function test() {
+  var v = S.verejne.zkouska, n = pamet.cti('nast') || {}, max = S.d.otazky.length;
+  var pocetZk = S.d.okruhy.reduce(function (s, o) { return s + o.pocet; }, 0);
+  var okr = S.d.okruhy.map(function (o) {
+    return h('input', { type: 'checkbox', value: o.kod, checked: !n.okruhy || n.okruhy.indexOf(o.kod) !== -1 });
+  });
+  var pocet = h('input', { type: 'number', min: 1, max: Math.min(200, max), value: n.pocet || Math.min(20, max), inputmode: 'numeric' });
+  var minut = h('input', { type: 'number', min: 0, max: 600, value: n.minut === undefined ? 30 : n.minut, inputmode: 'numeric' });
+  var sekund = h('input', { type: 'number', min: 0, max: 3600, value: n.sekund || 0, inputmode: 'numeric' });
+  var zdroj = vyber([['vse', 'V\u0161echny ot\u00e1zky'], ['nove', 'Je\u0161t\u011b nevid\u011bn\u00e9'], ['neumim', 'Zat\u00edm nenau\u010den\u00e9'], ['chyby', 'Naposledy \u0161patn\u011b'], ['zalozky', 'Se z\u00e1lo\u017ekou']], n.zdroj || 'vse');
+  var hned = h('input', { type: 'checkbox', checked: !!n.hned }), hl = h('p', { class: 'hlas chyba', role: 'alert', hidden: true });
+  ukaz('test', [h('h1', {}, 'Vyberte si test'),
+    karta(h('h2', {}, 'Zku\u0161ebn\u00ed test jako u zkou\u0161ky'),
+      p(otazek(pocetZk) + ' ve slo\u017een\u00ed ' + S.d.okruhy.filter(function (o) { return o.pocet; }).map(function (o) { return o.pocet + '\u00d7 ' + o.nazev; }).join(', ') + '.'),
+      p('K \u00fasp\u011bchu je pot\u0159eba ' + Math.ceil(pocetZk * v.uspech / 100) + ' spr\u00e1vn\u00fdch odpov\u011bd\u00ed. ' + (v.minut ? '\u010casov\u00fd limit je ' + v.minut + ' minut.' : 'Bez \u010dasov\u00e9ho limitu.'), 'tlum'),
+      h('div', { class: 'rada' }, tl('Spustit zku\u0161ebn\u00ed test', spustZkousku, 'hl'))),
+    karta(h('h2', {}, 'Vlastn\u00ed test'),
+      h('div', { class: 'mrizka' }, pole('Po\u010det ot\u00e1zek', pocet), pole('Celkov\u00fd \u010das v minut\u00e1ch', minut), pole('\u010cas na ot\u00e1zku v sekund\u00e1ch', sekund), pole('Vyb\u00edrat z', zdroj)),
+      p('Nula znamen\u00e1 bez limitu. S limitem na ot\u00e1zku se ned\u00e1 vracet zp\u011bt.', 'tlum'),
+      h('div', {}, h('h3', {}, 'Okruhy'), okr.map(function (i) { return h('label', { class: 'volba' }, i, okruh(i.value).nazev); })),
+      h('label', { class: 'volba' }, hned, 'Uk\u00e1zat spr\u00e1vnou odpov\u011b\u010f hned po ka\u017ed\u00e9 ot\u00e1zce'), hl,
+      h('div', { class: 'rada' }, tl('Spustit vlastn\u00ed test', function () {
+        var o = { okruhy: okr.filter(function (i) { return i.checked; }).map(function (i) { return i.value; }), pocet: hodnota(pocet.value, 1, 200), minut: hodnota(minut.value, 0, 600), sekund: hodnota(sekund.value, 0, 3600), zdroj: zdroj.value, hned: hned.checked };
+        var z = zdrojOtazek(o.zdroj).filter(function (q) { return o.okruhy.indexOf(q.okruh) !== -1; });
+        if (!z.length) { hl.textContent = 'Tomuto v\u00fdb\u011bru neodpov\u00edd\u00e1 \u017e\u00e1dn\u00e1 ot\u00e1zka. Zm\u011b\u0148te okruhy nebo v\u00fdb\u011br ot\u00e1zek.'; hl.hidden = false; return; }
+        pamet.pis('nast', o);
+        spust(o.hned ? 'cviceni' : 'vlastni', zamichej(z).slice(0, o.pocet), o.minut * 60, o.sekund, o.hned);
+      }, 'hl')))]);
+}
+function zdrojOtazek(z) {
+  return S.d.otazky.filter(function (q) {
+    if (z === 'nove') return !pokrok(q.id).v;
+    if (z === 'neumim') return !umim(q.id);
+    if (z === 'chyby') return chybna(q.id);
+    if (z === 'zalozky') return pokrok(q.id).z;
+    return true;
+  });
+}
+function spustZkousku() {
+  var v = [];
+  S.d.okruhy.forEach(function (o) { v = v.concat(zamichej(S.d.otazky.filter(function (q) { return q.okruh === o.kod; })).slice(0, o.pocet)); });
+  spust('zkouska', v, S.verejne.zkouska.minut * 60, 0, false);
+}
+/* Chytre opakovani: nejdriv chyby, pak neznam\u00e9, pak rozucene, nakonec naucene. */
+function spustCviceni(typ) {
+  var v = zamichej(zdrojOtazek(typ === 'chyby' ? 'chyby' : 'vse'));
+  if (typ === 'chytre') {
+    var vaha = function (q) { var x = pokrok(q.id); return chybna(q.id) ? 0 : !x.n ? 1 : umim(q.id) ? 3 : 2; };
+    v.sort(function (a, b) { return vaha(a) - vaha(b); });
+    v = zamichej(v.slice(0, 15));
+  }
+  spust('cviceni', v.slice(0, 30), 0, 0, true);
+}
+function spust(rezim, seznam, limit, limitOtazka, hned) {
+  if (!seznam.length) return;
+  S.test = {
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 12), email: S.d.email, rezim: rezim, zacatek: Date.now(),
+    limit: limit, limitOtazka: limitOtazka, hned: hned, i: 0, odOtazky: Date.now(),
+    q: seznam.map(function (q) { var k = Object.keys(q.odp); return { id: q.id, poradi: q.pevne ? k : zamichej(k), volba: '', cas: 0, hotovo: false }; })
+  };
+  bezi();
+}
+
+/* ---------- Bezici test ---------- */
+function bezi() {
+  var t = S.test, x = t.q[t.i], q = S.klic[x.id], posledni = t.i === t.q.length - 1;
+  if (!t.limitOtazka) t.odOtazky = Date.now();
+  pamet.pis('test', t);
+  var hod = h('span', { class: 'hodiny' }), hodO = h('span', { class: 'hodiny' });
+  function odpovedet(k) {
+    if (x.hotovo) return;
+    x.volba = x.volba === k && !t.hned ? '' : k;
+    if (t.hned) { x.hotovo = true; videne[q.id] = 1; }
+    zmerit(); bezi();
+  }
+  function zmerit() { x.cas += Math.round((Date.now() - t.odOtazky) / 1000); if (!t.limitOtazka) t.odOtazky = Date.now(); }
+  function jdi(i) { zmerit(); t.i = i; t.odOtazky = Date.now(); bezi(); }
+  function dal() { if (posledni) { zmerit(); ukoncit(); } else jdi(t.i + 1); }
+  var bezOdp = t.q.filter(function (y) { return !y.volba; }).length;
+  ukaz('bezi', [
+    h('div', { class: 'rada mezi' }, h('span', { class: 'tlum' }, 'Ot\u00e1zka ' + (t.i + 1) + ' z ' + t.q.length),
+      t.limitOtazka ? h('span', { class: 'tlum' }, 'Na ot\u00e1zku ', hodO) : null, h('span', { class: 'tlum' }, t.limit ? 'Zb\u00fdv\u00e1 ' : '\u010cas ', hod)),
+    h('div', { class: 'pruh', 'aria-hidden': 'true' }, h('i', { style: 'width:' + (t.i + 1) / t.q.length * 100 + '%' })),
+    h('p', { class: 'otazka' }, q.text),
+    h('div', { class: 'odpovedi' }, x.poradi.map(function (k, i) {
+      var tr = x.volba === k ? ' vybr' : '', zn = null;
+      if (x.hotovo && k === q.s) { tr = ' dobre'; zn = h('em', {}, '\u2713 Spr\u00e1vn\u011b'); }
+      else if (x.hotovo && k === x.volba) { tr = ' spatne'; zn = h('em', {}, '\u2717 Va\u0161e odpov\u011b\u010f'); }
+      return h('button', { class: 'odp' + tr, type: 'button', disabled: x.hotovo, 'aria-pressed': x.volba === k ? 'true' : 'false', onclick: function () { odpovedet(k); } }, h('b', {}, 'ABCD'.charAt(i)), h('span', {}, q.odp[k]), zn);
+    })),
+    x.hotovo ? vysvetleni(q) : null,
+    h('div', { class: 'rada' }, t.i && !t.limitOtazka ? tl('Zp\u011bt', function () { jdi(t.i - 1); }) : null,
+      tl(posledni ? 'Vyhodnotit' : x.volba ? 'Dal\u0161\u00ed' : 'P\u0159esko\u010dit', function () {
+        if (posledni && bezOdp && !t.limitOtazka && !potvrd(this, 'Bez odpov\u011bdi: ' + otazek(bezOdp) + '. Opravdu vyhodnotit?')) return;
+        dal();
+      }, 'hl roste')),
+    !t.limitOtazka ? h('div', { class: 'mapa', 'aria-label': 'P\u0159ehled ot\u00e1zek' }, t.q.map(function (y, i) {
+      var zle = y.hotovo && y.volba !== S.klic[y.id].s;
+      return h('button', { type: 'button', class: (zle ? 'chyb' : y.volba ? 'ma' : '') + (i === t.i ? ' tady' : ''), 'aria-label': 'Ot\u00e1zka ' + (i + 1) + (y.volba ? ', zodpov\u011bzen\u00e1' : ''), onclick: function () { jdi(i); } }, i + 1);
+    })) : null,
+    h('div', { class: 'rada mezi' },
+      h('button', { class: 'odkaz', onclick: function () { if (potvrd(this, 'Opravdu zahodit test? V\u00fdsledek se neulo\u017e\u00ed.')) { S.test = null; pamet.pis('test', null); domu(); } } }, 'Zahodit test'),
+      posledni ? null : h('button', { class: 'odkaz', onclick: function () { if (potvrd(this, 'Opravdu ukon\u010dit a vyhodnotit?')) { zmerit(); ukoncit(); } } }, 'Ukon\u010dit p\u0159ed\u010dasn\u011b'))
+  ]);
+  S.klavesa = function (e) {
+    var i = '1234'.indexOf(e.key);
+    if (i === -1) i = 'abcd'.indexOf(e.key.toLowerCase());
+    if (i !== -1 && x.poradi[i]) odpovedet(x.poradi[i]);
+    else if (e.key === 'ArrowRight' && !posledni) dal();
+    else if (e.key === 'ArrowLeft' && t.i && !t.limitOtazka) jdi(t.i - 1);
+  };
+  function tik() {
+    var ubehlo = (Date.now() - t.zacatek) / 1000;
+    hod.textContent = mmss(t.limit ? t.limit - ubehlo : ubehlo);
+    hod.className = 'hodiny' + (t.limit && 60 > t.limit - ubehlo ? ' malo' : '');
+    if (t.limit && ubehlo >= t.limit) { zmerit(); return ukoncit(true); }
+    if (t.limitOtazka && !x.hotovo) {
+      var z = t.limitOtazka - (Date.now() - t.odOtazky) / 1000;
+      hodO.textContent = mmss(z);
+      hodO.className = 'hodiny' + (6 > z ? ' malo' : '');
+      if (0 >= z) dal();
+    } else if (t.limitOtazka) hodO.textContent = 'zodpov\u011bzeno';
+  }
+  tikac = setInterval(tik, 250);
+  tik();
+}
+/* Potvrzeni druhym klepnutim na stejne tlacitko (dialogy confirm v ramci Googlu nefunguji vsude). */
+function potvrd(b, text) {
+  if (b.getAttribute('data-jiste')) return true;
+  b.setAttribute('data-jiste', '1');
+  b.textContent = text;
+  return false;
+}
+function ukoncit(vyprsel) {
+  var t = S.test;
+  clearInterval(tikac);
+  S.test = null;
+  pamet.pis('test', null);
+  /* V predcasne ukoncenem cviceni se pocitaji jen zodpovezene otazky. */
+  if (t.rezim === 'cviceni' && !vyprsel) t.q = t.q.filter(function (y) { return y.volba; });
+  if (!t.q.length) return domu();
+  var trvani = Math.round((Date.now() - t.zacatek) / 1000);
+  if (t.limit) trvani = Math.min(trvani, t.limit);
+  var data = { id: t.id, rezim: t.rezim, zacatek: t.zacatek, trvani: trvani, limit: t.limit, limitOtazka: t.limitOtazka, odpovedi: t.q.map(function (y) { return [y.id, y.volba, y.cas]; }) };
+  var ok = t.q.filter(function (y) { return y.volba === S.klic[y.id].s; }).length, pr = Math.round(ok / t.q.length * 1000) / 10;
+  var v = { id: t.id, zacatek: t.zacatek, rezim: t.rezim, otazek: t.q.length, spravne: ok, prazdne: t.q.filter(function (y) { return !y.volba; }).length,
+    procent: pr, uspel: pr >= S.verejne.zkouska.uspech, trvani: trvani, odpovedi: t.q.map(function (y) { return y.id + ':' + (y.volba || '-') + ':' + y.cas; }).join(' ') };
+  t.q.forEach(function (y) {
+    var z = S.d.pokrok[y.id] = S.d.pokrok[y.id] || {}, dobre = y.volba === S.klic[y.id].s;
+    z.v = 1;
+    if (y.volba) z.n = (z.n || 0) + 1;
+    if (dobre) { z.s = (z.s || 0) + 1; z.r = (z.r || 0) + 1; } else z.r = 0;
+  });
+  S.d.testy.push(v);
+  var f = (pamet.cti('fronta') || []).filter(function (x) { return x.data.id !== t.id; });
+  f.push({ email: S.d.email, data: data });
+  pamet.pis('fronta', f);
+  S.neulozene = f;
+  vysledek(v, vyprsel);
+  odesliFrontu();
+}
+function odesliFrontu() {
+  var f = S.neulozene || pamet.cti('fronta') || [], moje = f.filter(function (x) { return x.email === S.d.email; })[0];
+  function stav(text, znovu) {
+    var s = $('ulozeni');
+    if (!s) return;
+    s.textContent = text;
+    if (znovu) s.appendChild(h('button', { class: 'odkaz', onclick: odesliFrontu }, 'Zkusit znovu'));
+  }
+  function hotovo() { f = f.filter(function (x) { return x !== moje; }); S.neulozene = f; pamet.pis('fronta', f.length ? f : null); }
+  if (!moje) return;
+  stav('Ukl\u00e1d\u00e1m v\u00fdsledek\u2026');
+  volej('ulozTest', moje.data).then(function () {
+    hotovo(); stav('V\u00fdsledek je ulo\u017een\u00fd.');
+    if (S.d) odesliFrontu();
+  }).catch(function (e) {
+    if (e.server && S.d) { hotovo(); stav('V\u00fdsledek se nepoda\u0159ilo ulo\u017eit: ' + e.message); }
+    else stav('V\u00fdsledek zat\u00edm nen\u00ed ulo\u017een\u00fd, \u010dek\u00e1 na p\u0159ipojen\u00ed. ', true);
+  });
+}
+var REZIMY = { zkouska: 'Zku\u0161ebn\u00ed test', vlastni: 'Vlastn\u00ed test', cviceni: 'Cvi\u010den\u00ed' };
+function vysledek(t, vyprsel, zpet) {
+  var odp = t.odpovedi.split(' ').map(function (x) { var c = x.split(':'); return { q: S.klic[c[0]], volba: c[1] === '-' ? '' : c[1], cas: Number(c[2]) }; }).filter(function (o) { return o.q; });
+  var chyby = odp.filter(function (o) { return o.volba !== o.q.s; }), jen = chyby.length > 0;
+  var seznam = h('div', { class: 'odpovedi', style: 'gap:16px' });
+  function kresli() { seznam.textContent = ''; pridat(seznam, (jen ? chyby : odp).map(function (o) { return kartaOtazky(o.q, 'spravna', o.volba); })); }
+  var okr = {};
+  odp.forEach(function (o) { var x = okr[o.q.okruh] = okr[o.q.okruh] || { n: 0, s: 0 }; x.n++; if (o.volba === o.q.s) x.s++; });
+  ukaz(zpet ? 'statistiky' : 'test', [
+    karta(p(REZIMY[t.rezim] + ', ' + datum(t.zacatek, true), 'tlum'),
+      h('h1', { class: t.uspel ? 'dobre-t' : 'spatne-t' }, t.rezim === 'cviceni' ? 'Hotovo' : t.uspel ? 'Usp\u011bli jste' : 'Tentokr\u00e1t to nevy\u0161lo'),
+      vyprsel ? p('\u010cas vypr\u0161el. Nezodpov\u011bzen\u00e9 ot\u00e1zky se po\u010d\u00edtaj\u00ed jako chyba.') : null,
+      h('p', { class: 'vysl' }, t.spravne + ' / ' + t.otazek),
+      p(proc(t.procent) + ' spr\u00e1vn\u011b. K \u00fasp\u011bchu je pot\u0159eba ' + S.verejne.zkouska.uspech + ' %.'),
+      p('\u010cas ' + doba(t.trvani) + ', pr\u016fm\u011brn\u011b ' + doba(t.trvani / t.otazek) + ' na ot\u00e1zku.' + (t.prazdne ? ' Bez odpov\u011bdi: ' + t.prazdne + '.' : ''), 'tlum'),
+      Object.keys(okr).length > 1 ? pruhyOkruhu(okr) : null,
+      zpet ? null : h('p', { class: 'tlum netisk', id: 'ulozeni', role: 'status' }),
+      h('div', { class: 'rada netisk' }, chyby.length ? tl('Procvi\u010dit chyby', function () { spust('cviceni', zamichej(chyby.map(function (o) { return o.q; })), 0, 0, true); }, 'hl') : null,
+        tl('Nov\u00fd test', test), tl('Vytisknout', function () { window.print(); }), zpet ? tl('Zp\u011bt na statistiky', statistiky) : null)),
+    h('div', { class: 'rada mezi' }, h('h2', {}, 'Rozbor odpov\u011bd\u00ed'),
+      chyby.length ? h('button', { class: 'odkaz netisk', onclick: function (e) { jen = !jen; e.target.textContent = jen ? 'Uk\u00e1zat v\u0161echny' : 'Uk\u00e1zat jen chyby'; kresli(); } }, 'Uk\u00e1zat v\u0161echny') : null),
+    seznam]);
+  kresli();
+}
+function pruhyOkruhu(okr) {
+  return h('div', { class: 'odpovedi' }, Object.keys(okr).map(function (k) {
+    var x = okr[k];
+    return h('div', {}, h('div', { class: 'rada mezi male' }, h('span', {}, okruh(k).nazev), h('b', {}, x.s + ' z ' + x.n)),
+      h('div', { class: 'pruh' }, h('i', { style: 'width:' + x.s / x.n * 100 + '%' })));
+  }));
+}
+
+/* ---------- Statistiky ---------- */
+function tabulkaTestu(t) {
+  return h('div', { class: 'posuv' }, h('table', {}, h('thead', {}, h('tr', {}, ['Test', 'V\u00fdsledek', '\u010cas'].map(function (x) { return h('th', {}, x); }))),
+    h('tbody', {}, t.map(function (x) {
+      return h('tr', {}, h('td', {}, h('button', { class: 'odkaz', style: 'padding:0', 'aria-label': 'Rozbor: ' + REZIMY[x.rezim] + ' ' + datum(x.zacatek, true), onclick: function () { vysledek(x, false, true); } }, REZIMY[x.rezim]), h('div', { class: 'tlum male' }, datum(x.zacatek, true))),
+        h('td', { class: 'c' }, h('div', {}, x.spravne + ' z ' + x.otazek), x.rezim === 'cviceni' ? null : h('b', { class: x.uspel ? 'dobre-t' : 'spatne-t' }, x.uspel ? '\u2713 usp\u011bl' : '\u2717 neusp\u011bl')),
+        h('td', { class: 'c' }, doba(x.trvani)));
+    }))));
+}
+function statistiky() {
+  var d = S.d, t = d.testy, zk = t.filter(function (x) { return x.rezim !== 'cviceni'; }), dny = {}, celk = { p: 0, t: 0, o: 0 };
+  d.aktivita.forEach(function (a) { dny[a.den] = (dny[a.den] || 0) + a.p + a.t + a.o; celk.p += a.p; celk.t += a.t; celk.o += a.o; });
+  dny[den(new Date())] = (dny[den(new Date())] || 0) + cas.p + cas.t + cas.o;
+  celk.p += cas.p; celk.t += cas.t; celk.o += cas.o;
+  var odpovezeno = 0, spravne = 0, okr = {}, tezke = [];
+  d.otazky.forEach(function (q) {
+    var x = pokrok(q.id), o = okr[q.okruh] = okr[q.okruh] || { n: 0, s: 0 };
+    o.n++; if (umim(q.id)) o.s++;
+    odpovezeno += x.n || 0; spravne += x.s || 0;
+    if (x.n && x.n > (x.s || 0)) tezke.push({ q: q, zle: x.n - (x.s || 0), n: x.n });
+  });
+  tezke.sort(function (a, b) { return b.zle / b.n - a.zle / a.n || b.zle - a.zle; });
+  var serie = 0, dd = new Date();
+  if (!dny[den(dd)]) dd.setDate(dd.getDate() - 1);
+  while (dny[den(dd)]) { serie++; dd.setDate(dd.getDate() - 1); }
+  function c(a, b) { return h('div', {}, h('strong', {}, a), h('span', {}, b)); }
+  ukaz('statistiky', [h('h1', {}, 'Va\u0161e v\u00fdsledky'),
+    karta(h('div', { class: 'cisla' }, c(t.length, 'dokon\u010den\u00fdch test\u016f'), c(zk.length ? proc(zk.filter(function (x) { return x.uspel; }).length / zk.length * 100) : '\u2013', '\u00fasp\u011b\u0161n\u00fdch test\u016f'),
+      c(odpovezeno ? proc(spravne / odpovezeno * 100) : '\u2013', 'spr\u00e1vn\u00fdch odpov\u011bd\u00ed'), c(doba(celk.p + celk.t + celk.o), 'celkem v aplikaci'), c(serie, 'dn\u016f u\u010den\u00ed v \u0159ad\u011b'))),
+    karta(h('h2', {}, '\u00dasp\u011b\u0161nost test\u016f'), zk.length > 1 ? grafTestu(zk.slice(-30)) : p('Graf se uk\u00e1\u017ee po druh\u00e9m testu.', 'tlum')),
+    karta(h('h2', {}, 'Nau\u010den\u00e9 ot\u00e1zky podle okruh\u016f'), pruhyOkruhu(okr)),
+    karta(h('h2', {}, '\u010cas za posledn\u00edch 14 dn\u00ed'), grafDnu(dny), p('Proch\u00e1zen\u00ed ' + doba(celk.p) + ', testy ' + doba(celk.t) + ', ostatn\u00ed ' + doba(celk.o) + '.', 'tlum')),
+    tezke.length ? karta(h('h2', {}, 'V \u010dem nejv\u00edc chybujete'), h('ol', {}, tezke.slice(0, 5).map(function (x) { return h('li', {}, x.q.text + ' ', h('span', { class: 'tlum' }, '(chyba ' + x.zle + '\u00d7 z ' + x.n + ')')); })),
+      h('div', { class: 'rada' }, tl('Procvi\u010dit tyto ot\u00e1zky', function () { spust('cviceni', zamichej(tezke.slice(0, 15).map(function (x) { return x.q; })), 0, 0, true); }))) : null,
+    karta(h('h2', {}, 'Historie'), t.length ? tabulkaTestu(t.slice().reverse().slice(0, 30)) : p('Zat\u00edm \u017e\u00e1dn\u00fd dokon\u010den\u00fd test.', 'tlum'),
+      t.length ? h('div', { class: 'rada' }, tl('St\u00e1hnout CSV', stahnout)) : null)]);
+}
+function grafTestu(t) {
+  var W = Math.min(680, Math.max(280, document.documentElement.clientWidth - 74)), H = 210, L = 38, P = 16, B = 26, T = 12, mez = S.verejne.zkouska.uspech;
+  function x(i) { return L + (W - L - P) * i / (t.length - 1); }
+  function y(v) { return T + (H - T - B) * (1 - v / 100); }
+  var tip = h('p', { class: 'tlum tip', role: 'status' }, 'Klepn\u011bte na bod pro podrobnosti.');
+  var g = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'graf', role: 'img', 'aria-label': 'V\u00fdvoj \u00fasp\u011b\u0161nosti test\u016f v procentech' });
+  [0, 50, 100].forEach(function (v) { pridat(g, [svg('line', { x1: L, x2: W - P, y1: y(v), y2: y(v), stroke: 'var(--linka)' }), svg('text', { x: L - 8, y: y(v) + 4, 'text-anchor': 'end' }, v)]); });
+  pridat(g, [svg('line', { x1: L, x2: W - P, y1: y(mez), y2: y(mez), stroke: 'var(--tlum)', 'stroke-dasharray': '5 4' }), svg('text', { x: W - P, y: y(mez) - 6, 'text-anchor': 'end' }, 'hranice \u00fasp\u011bchu ' + mez + ' %'),
+    svg('polyline', { points: t.map(function (r, i) { return x(i) + ',' + y(r.procent); }).join(' '), fill: 'none', stroke: 'var(--zel)', 'stroke-width': 2 }),
+    svg('text', { x: L, y: H - 6 }, datum(t[0].zacatek)), svg('text', { x: W - P, y: H - 6, 'text-anchor': 'end' }, datum(t[t.length - 1].zacatek))]);
+  t.forEach(function (r, i) {
+    var text = datum(r.zacatek, true) + ': ' + proc(r.procent) + ' (' + r.spravne + ' z ' + r.otazek + '), ' + REZIMY[r.rezim].toLowerCase();
+    function f() { tip.textContent = text; }
+    var b = svg('g', { style: 'cursor:pointer' }, svg('title', {}, text), svg('circle', { cx: x(i), cy: y(r.procent), r: 14, fill: 'transparent' }), svg('circle', { cx: x(i), cy: y(r.procent), r: 4.5, fill: 'var(--zel)', stroke: 'var(--karta)', 'stroke-width': 2 }));
+    b.addEventListener('pointerenter', f); b.addEventListener('click', f);
+    g.appendChild(b);
+  });
+  return h('div', {}, g, tip);
+}
+function grafDnu(dny) {
+  var W = Math.min(680, Math.max(280, document.documentElement.clientWidth - 74)), H = 170, T = 18, B = 26, v = [], max = 600;
+  for (var i = 13; i >= 0; i--) { var d = new Date(); d.setDate(d.getDate() - i); v.push({ d: d, s: dny[den(d)] || 0 }); }
+  v.forEach(function (x) { max = Math.max(max, x.s); });
+  var sir = W / 14, tip = h('p', { class: 'tlum tip', role: 'status' }, 'Klepn\u011bte na sloupec pro podrobnosti.');
+  var g = svg('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'graf', role: 'img', 'aria-label': '\u010cas v aplikaci po dnech' }, svg('line', { x1: 0, x2: W, y1: H - B, y2: H - B, stroke: 'var(--linka)' }));
+  v.forEach(function (x, i) {
+    var vys = x.s ? Math.max(3, (H - T - B) * x.s / max) : 0, text = datum(x.d.getTime()) + ' ' + (x.s ? doba(x.s) : 'bez u\u010den\u00ed');
+    function f() { tip.textContent = text; }
+    var r = Math.min(4, vys), a = i * sir + sir * 0.2, b = a + sir * 0.6, dole = H - B, nah = dole - vys;
+    var s = svg('g', {}, svg('title', {}, text), svg('rect', { x: i * sir, y: 0, width: sir, height: H, fill: 'transparent' }),
+      vys ? svg('path', { d: 'M' + a + ' ' + dole + 'V' + (nah + r) + 'Q' + a + ' ' + nah + ' ' + (a + r) + ' ' + nah + 'H' + (b - r) + 'Q' + b + ' ' + nah + ' ' + b + ' ' + (nah + r) + 'V' + dole + 'Z', fill: 'var(--zel)' }) : null,
+      i % 4 === 1 ? svg('text', { x: i * sir + sir / 2, y: H - 6, 'text-anchor': 'middle' }, datum(x.d.getTime())) : null);
+    s.addEventListener('pointerenter', f); s.addEventListener('click', f);
+    g.appendChild(s);
+  });
+  return h('div', {}, g, tip);
+}
+function stahnout() {
+  var r = [['Datum', 'Druh', 'Ot\u00e1zek', 'Spr\u00e1vn\u011b', 'Procent', 'Usp\u011bl', 'Trv\u00e1n\u00ed (s)']].concat(S.d.testy.map(function (t) { return [datum(t.zacatek, true), REZIMY[t.rezim], t.otazek, t.spravne, String(t.procent).replace('.', ','), t.uspel ? 'ANO' : 'NE', t.trvani]; }));
+  var a = h('a', { href: URL.createObjectURL(new Blob(['\ufeff' + r.map(function (x) { return x.join(';'); }).join('\r\n')], { type: 'text/csv' })), download: 'lesni-straz-vysledky.csv' });
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+/* ---------- Vice ---------- */
+function vice() {
+  function m(f, a, b) { return h('button', { type: 'button', onclick: f }, h('b', {}, a), h('span', { class: 'tlum' }, b)); }
+  ukaz('vice', [h('h1', {}, 'V\u00edce'), h('section', { class: 'karta menu', style: 'gap:0;padding:6px 18px' },
+    S.d.tahak.length ? m(tahak, 'Tah\u00e1k', 'Opr\u00e1vn\u011bn\u00ed, povinnosti a \u010d\u00edsla na jedn\u00e9 str\u00e1nce') : null,
+    m(navod, 'N\u00e1vod a podklady', 'Jak se u\u010dit a z jak\u00fdch p\u0159edpis\u016f ot\u00e1zky vych\u00e1zej\u00ed'),
+    S.verejne.prispevek ? m(prispevek, 'Podpo\u0159it aplikaci', 'Dobrovoln\u00fd p\u0159\u00edsp\u011bvek p\u0159es QR k\u00f3d') : null,
+    m(autor, 'O aplikaci a autorovi', 'Kdo ji p\u0159ipravil a jak nakl\u00e1d\u00e1 s \u00fadaji'),
+    m(ucet, '\u00da\u010det', 'Osloven\u00ed, datum zkou\u0161ky, odhl\u00e1\u0161en\u00ed'),
+    S.d.spravce ? m(sprava, 'P\u0159ehled pro spr\u00e1vce', 'Vyu\u017eit\u00ed, obt\u00ed\u017en\u00e9 ot\u00e1zky a hl\u00e1\u0161en\u00ed') : null)]);
+}
+function zpet() { return h('div', {}, h('button', { class: 'odkaz', onclick: function () { if (S.d) vice(); else vstup(); } }, '\u2190 Zp\u011bt')); }
+function tahak() {
+  var sk = {};
+  S.d.tahak.forEach(function (t) { (sk[t.skupina] = sk[t.skupina] || []).push(t); });
+  ukaz('tahak', [zpet(), h('h1', {}, 'Tah\u00e1k'), Object.keys(sk).map(function (k) {
+    return karta(h('h2', {}, k), sk[k].map(function (t) { return h('div', {}, h('h3', {}, t.pojem), p(t.text), t.zdroj ? p(t.zdroj, 'tlum male') : null); }));
+  }), h('div', { class: 'rada netisk' }, tl('Vytisknout tah\u00e1k', function () { window.print(); }))]);
+}
+function navod() {
+  var pod = S.verejne.podklady;
+  ukaz('navod', [zpet(), h('h1', {}, 'N\u00e1vod a podklady'),
+    karta(h('h2', {}, 'Jak se u\u010dit'), h('ol', {},
+      h('li', {}, 'Dejte si zku\u0161ebn\u00ed test a zjist\u011bte, kde m\u00e1te mezery.'),
+      h('li', {}, 'V \u010d\u00e1sti Ot\u00e1zky si projd\u011bte okruhy se spr\u00e1vn\u00fdmi odpov\u011b\u010fmi. Zapn\u011bte \u201eSkr\u00fdt odpov\u011bdi\u201c, pokud si chcete nejd\u0159\u00edv tipnout.'),
+      h('li', {}, 'Ka\u017ed\u00fd den spus\u0165te Chytr\u00e9 opakov\u00e1n\u00ed. Vyb\u00edr\u00e1 15 ot\u00e1zek, nejd\u0159\u00edv ty, ve kter\u00fdch chybujete.'),
+      h('li', {}, 'P\u0159ed zkou\u0161kou opakujte zku\u0161ebn\u00ed test, dokud n\u011bkolikr\u00e1t po sob\u011b neusp\u011bjete.'))),
+    karta(h('h2', {}, 'Test a \u010dasov\u00e9 limity'), h('ul', {},
+      h('li', {}, 'Spr\u00e1vn\u00e1 je v\u017edy jen jedna odpov\u011b\u010f. Po\u0159ad\u00ed odpov\u011bd\u00ed se m\u00edch\u00e1.'),
+      h('li', {}, 'Ve vlastn\u00edm testu si nastav\u00edte po\u010det ot\u00e1zek, okruhy, celkov\u00fd \u010das i \u010das na jednu ot\u00e1zku.'),
+      h('li', {}, 'Po vypr\u0161en\u00ed celkov\u00e9ho \u010dasu se test s\u00e1m vyhodnot\u00ed. Ot\u00e1zky bez odpov\u011bdi se po\u010d\u00edtaj\u00ed jako chyba.'),
+      h('li', {}, 'Rozd\u011blan\u00fd test po zav\u0159en\u00ed str\u00e1nky po\u010dk\u00e1, ale \u010das b\u011b\u017e\u00ed d\u00e1l.'),
+      h('li', {}, 'Na po\u010d\u00edta\u010di odpov\u00eddejte kl\u00e1vesami 1\u20134 nebo A\u2013D, \u0161ipkami p\u0159ech\u00e1z\u00edte mezi ot\u00e1zkami.'))),
+    karta(h('h2', {}, 'Statistiky'), p('Ot\u00e1zka je nau\u010den\u00e1, kdy\u017e na ni odpov\u00edte dvakr\u00e1t po sob\u011b spr\u00e1vn\u011b. Po chyb\u011b se po\u010d\u00edt\u00e1 znovu. \u010cas se m\u011b\u0159\u00ed, jen kdy\u017e m\u00e1te aplikaci otev\u0159enou na obrazovce.')),
+    karta(h('h2', {}, 'Aplikace na plo\u0161e telefonu'), p('Android: v Chromu otev\u0159ete nab\u00eddku \u22ee a zvolte P\u0159idat na plochu. iPhone: v Safari klepn\u011bte na Sd\u00edlet a P\u0159idat na plochu.')),
+    karta(h('h2', {}, 'Pou\u017eit\u00e9 podklady'), pod.length ? pod.map(function (x) {
+      return h('div', {}, h('h3', {}, x.cislo), p(x.nazev), x.popis ? p(x.popis, 'tlum') : null, x.stav ? p('Stav: ' + x.stav, 'tlum male') : null, x.odkaz ? odkaz(x.odkaz, 'Otev\u0159\u00edt zn\u011bn\u00ed p\u0159edpisu') : null);
+    }) : p('Podklady zat\u00edm nejsou v tabulce vypln\u011bn\u00e9.', 'tlum'),
+      h('p', { class: 'hlas' }, 'Aplikace je neofici\u00e1ln\u00ed pom\u016fcka. Rozhoduje aktu\u00e1ln\u00ed zn\u011bn\u00ed p\u0159edpis\u016f a pokyny \u00fa\u0159adu, u kter\u00e9ho zkou\u0161ku skl\u00e1d\u00e1te.'))]);
+}
+function autor() {
+  var a = S.verejne.autor;
+  ukaz('autor', [zpet(), h('h1', {}, 'O aplikaci'),
+    a.jmeno || a.text ? karta(h('h2', {}, 'Autor'), a.jmeno ? h('h3', {}, a.jmeno) : null, a.text ? p(a.text) : null,
+      h('div', { class: 'rada' }, a.email ? h('a', { href: 'mailto:' + a.email, target: '_blank' }, a.email) : null, a.web ? odkaz(a.web, 'Webov\u00e9 str\u00e1nky') : null)) : null,
+    karta(h('h2', {}, 'Va\u0161e \u00fadaje'), p('Ukl\u00e1d\u00e1me e-mail, osloven\u00ed, datum zkou\u0161ky, v\u00fdsledky test\u016f, pokrok u ot\u00e1zek a \u010das str\u00e1ven\u00fd v aplikaci. Slou\u017e\u00ed jen k p\u0159ihl\u00e1\u0161en\u00ed a va\u0161im statistik\u00e1m. Data jsou v Google tabulce spr\u00e1vce aplikace.'),
+      p('\u00da\u010det i v\u0161echna data m\u016f\u017eete kdykoli smazat v \u010d\u00e1sti \u00da\u010det. Aplikace nepou\u017e\u00edv\u00e1 reklamu ani sledov\u00e1n\u00ed t\u0159et\u00edch stran.')),
+    karta(h('h2', {}, 'Na\u0161li jste chybu?'), p('Pod ka\u017edou ot\u00e1zkou je odkaz \u201eNahl\u00e1sit chybu v ot\u00e1zce\u201c. Hl\u00e1\u0161en\u00ed uvid\u00ed spr\u00e1vce aplikace.')),
+    S.verejne.prispevek ? h('div', { class: 'rada' }, tl('Podpo\u0159it aplikaci', prispevek)) : null]);
+}
+function bezHacku(s) { return s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7e]/g, '').replace(/\*/g, '').slice(0, 60); }
+function prispevek() {
+  var x = S.verejne.prispevek, box = h('div', { class: 'qr' }), info = h('div', {});
+  var castka = h('input', { type: 'number', min: 1, max: 100000, step: 1, inputmode: 'numeric', value: x.castky[1] || x.castky[0] || 100, oninput: kresli });
+  function kresli() {
+    var c = Number(castka.value), ok = c >= 1 && 100000 >= c, k;
+    k = 'SPD*1.0*ACC:' + x.iban + (ok ? '*AM:' + c.toFixed(2) : '') + '*CC:CZK' + (x.vs ? '*X-VS:' + x.vs : '') + (x.prijemce ? '*RN:' + bezHacku(x.prijemce).slice(0, 35) : '') + '*MSG:' + bezHacku(x.zprava);
+    var q = qrcode(0, 'M');
+    q.addData(k); q.make();
+    var n = q.getModuleCount(), d = '', r, s;
+    for (r = 0; n > r; r++) for (s = 0; n > s; s++) if (q.isDark(r, s)) d += 'M' + s + ' ' + r + 'h1v1h-1z';
+    box.textContent = '';
+    box.setAttribute('data-spd', k);
+    box.appendChild(svg('svg', { viewBox: '-2 -2 ' + (n + 4) + ' ' + (n + 4), role: 'img', 'aria-label': 'QR platba', 'shape-rendering': 'crispEdges' }, svg('path', { d: d, fill: '#000' })));
+    info.textContent = '';
+    pridat(info, [p('\u00da\u010det: ' + x.ucet), x.prijemce ? p('P\u0159\u00edjemce: ' + x.prijemce) : null, p('\u010c\u00e1stka: ' + (ok ? c + ' K\u010d' : 'zad\u00e1te v bance')), x.vs ? p('Variabiln\u00ed symbol: ' + x.vs) : null, p('Zpr\u00e1va: ' + x.zprava)]);
+  }
+  ukaz('prispevek', [zpet(), h('h1', {}, 'Podpo\u0159it aplikaci'),
+    karta(p(x.text || 'Aplikace je zdarma a cel\u00e1 p\u0159\u00edstupn\u00e1 bez placen\u00ed. Pokud v\u00e1m pomohla, m\u016f\u017eete dobrovoln\u011b p\u0159isp\u011bt na jej\u00ed provoz a aktualizaci ot\u00e1zek.'),
+      h('div', { class: 'rada' }, x.castky.map(function (c) { return tl(c + ' K\u010d', function () { castka.value = c; kresli(); }); })), pole('\u010c\u00e1stka v K\u010d', castka),
+      box, p('V bankovn\u00ed aplikaci zvolte platbu p\u0159es QR k\u00f3d a naskenujte ho. P\u0159ed odesl\u00e1n\u00edm zkontrolujte \u00fa\u010det i \u010d\u00e1stku.', 'tlum'), info)]);
+  kresli();
+}
+function ucet() {
+  var d = S.d, jm = h('input', { maxlength: 40, autocomplete: 'given-name', value: d.prezdivka }), dz = h('input', { type: 'date', value: d.datumZkousky }), stav = h('p', { class: 'tlum', role: 'status' });
+  ukaz('ucet', [zpet(), h('h1', {}, '\u00da\u010det'),
+    karta(p(d.email, 'tlum'), h('div', { class: 'mrizka' }, pole('Jak v\u00e1s oslovovat', jm), pole('Datum zkou\u0161ky', dz)),
+      h('div', { class: 'rada' }, tl('Ulo\u017eit', function (e) {
+        var b = e.target; b.disabled = true;
+        volej('profil', { prezdivka: jm.value, datumZkousky: dz.value }).then(function (r) { d.prezdivka = r.prezdivka; d.datumZkousky = r.datumZkousky; stav.textContent = 'Ulo\u017eeno.'; })
+          .catch(function (x) { stav.textContent = x.message; }).then(function () { b.disabled = false; });
+      }, 'hl')), stav),
+    karta(h('div', { class: 'rada' }, tl('Odhl\u00e1sit se', function () { var x = volej('odhlasit'); odhlasMistne(); vstup(); x.catch(function () {}); }),
+      tl('Smazat \u00fa\u010det a data', function () {
+        var b = this;
+        if (!potvrd(b, 'Opravdu smazat? Nelze vr\u00e1tit zp\u011bt.')) return;
+        b.disabled = true;
+        volej('smazatUcet').then(function () { ['fronta', 'nast', 'email'].forEach(function (k) { pamet.pis(k, null); }); S.neulozene = null; odhlasMistne(); vstup(); })
+          .catch(function (x) { stav.textContent = x.message; b.disabled = false; });
+      }, 'nebezp')))]);
+}
+function sprava() {
+  ukaz('sprava', [zpet(), h('h1', {}, 'P\u0159ehled pro spr\u00e1vce'), p('Na\u010d\u00edt\u00e1m\u2026', 'tlum')]);
+  volej('prehled').then(function (r) {
+    if (S.obraz !== 'sprava') return;
+    function c(a, b) { return h('div', {}, h('strong', {}, a), h('span', {}, b)); }
+    ukaz('sprava', [zpet(), h('h1', {}, 'P\u0159ehled pro spr\u00e1vce'),
+      karta(h('div', { class: 'cisla' }, c(r.uzivatelu, 'u\u017eivatel\u016f'), c(r.aktivnich, 'p\u0159ihl\u00e1\u0161en\u00fdch za 7 dn\u00ed'), c(r.testu, 'test\u016f a cvi\u010den\u00ed'), c(r.zkousek ? proc(r.uspelo / r.zkousek * 100) : '\u2013', '\u00fasp\u011b\u0161n\u00fdch zkou\u0161ek'), c(r.emailu, 'e-mail\u016f dnes zb\u00fdv\u00e1'))),
+      karta(h('h2', {}, 'Nejobt\u00ed\u017en\u011bj\u0161\u00ed ot\u00e1zky'), r.tezke.length ? h('ol', {}, r.tezke.map(function (x) { return h('li', {}, x.id + ': ' + x.text + ' ', h('span', { class: 'tlum' }, '(' + x.uspesnost + ' % spr\u00e1vn\u011b z ' + x.n + ')')); })) : p('Zat\u00edm m\u00e1lo odpov\u011bd\u00ed.', 'tlum')),
+      karta(h('h2', {}, 'Nevy\u0159\u00edzen\u00e1 hl\u00e1\u0161en\u00ed'), r.hlaseni.length ? h('ul', {}, r.hlaseni.map(function (x) { return h('li', {}, h('b', {}, x.id + ': '), x.text); })) : p('\u017d\u00e1dn\u00e1 hl\u00e1\u0161en\u00ed.', 'tlum'),
+        p('Hl\u00e1\u0161en\u00ed vy\u0159\u00edd\u00edte v listu Hlaseni: do sloupce Vy\u0159\u00edzeno napi\u0161te ANO.', 'tlum'))]);
+  }).catch(function (e) { if (S.obraz === 'sprava') $('main').appendChild(p(e.message, 'hlas chyba')); });
+}
+var OBRAZY = { domu: domu, otazky: otazky, test: test, statistiky: statistiky, vice: vice };
+
+/* ---------- Mereni casu ---------- */
+var posledniTik = Date.now(), naposled = Date.now(), aktivni = Date.now();
+['pointerdown', 'keydown', 'scroll'].forEach(function (u) { window.addEventListener(u, function () { aktivni = Date.now(); }, { passive: true }); });
+setInterval(function () {
+  var ted = Date.now(), r = (ted - posledniTik) / 1000;
+  posledniTik = ted;
+  if (!S.d || document.hidden || r > 10 || ted - aktivni > 180000) return;
+  cas[S.obraz === 'otazky' ? 'p' : S.obraz === 'bezi' ? 't' : 'o'] += r;
+  if (ted - naposled > 180000) odesliCas();
+}, 1000);
+document.addEventListener('visibilitychange', function () { if (document.hidden) odesliCas(); });
+function odesliCas() {
+  var c = { p: Math.round(cas.p), t: Math.round(cas.t), o: Math.round(cas.o) }, v = Object.keys(videne), z = zalozky;
+  naposled = Date.now();
+  if (!S.d || (5 > c.p + c.t + c.o && !Object.keys(z).length)) return;
+  cas = { p: 0, t: 0, o: 0 }; videne = {}; zalozky = {};
+  v.forEach(function (id) { (S.d.pokrok[id] = S.d.pokrok[id] || {}).v = 1; });
+  var dnes = den(new Date()), a = S.d.aktivita.filter(function (x) { return x.den === dnes; })[0];
+  if (!a) { a = { den: dnes, p: 0, t: 0, o: 0 }; S.d.aktivita.push(a); }
+  a.p += c.p; a.t += c.t; a.o += c.o;
+  volej('pokrok', { cas: c, videne: v, zalozky: z }).catch(function () {
+    a.p -= c.p; a.t -= c.t; a.o -= c.o;
+    cas.p += c.p; cas.t += c.t; cas.o += c.o;
+    v.forEach(function (id) { videne[id] = 1; });
+    Object.keys(z).forEach(function (id) { if (!(id in zalozky)) zalozky[id] = z[id]; });
+  });
+}
+document.addEventListener('keydown', function (e) {
+  if (S.obraz !== 'bezi' || e.ctrlKey || e.metaKey || e.altKey || /^(TEXTAREA|INPUT)$/.test(e.target.tagName)) return;
+  S.klavesa(e);
+});
+
+/* ---------- Start ---------- */
+function start() {
+  S.token = pamet.cti('token') || '';
+  volej('verejne').then(function (v) {
+    S.verejne = v;
+    if (!S.token) return vstup();
+    return nacti().catch(function (e) { if (S.token) throw e; });
+  }).catch(function (e) { ukaz('chyba', karta(h('h1', {}, 'Aplikaci se nepoda\u0159ilo na\u010d\u00edst'), p(e.message), h('div', { class: 'rada' }, tl('Zkusit znovu', start, 'hl')))); });
+}
+start();
+})();
+</script>
+</body>
+</html>
