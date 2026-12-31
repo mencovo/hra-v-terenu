@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<style>
+:root{color-scheme:light;--bg:#f6f2ea;--karta:#fff;--text:#231a10;--text2:#6d6154;--cara:#e4dccf;--akcent:#6b4420;--naakcent:#fff;--jemna:#efe6d8;--rada:#b8621b;--chyba:#b3261e;--varbg:#fdf0cf;--dobbg:#e4f1de}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#16120d;--karta:#211b14;--text:#f3ebdf;--text2:#b3a595;--cara:#3a3126;--akcent:#e0a867;--naakcent:#231607;--jemna:#30271c;--rada:#d07a34;--chyba:#ff8a80;--varbg:#43350f;--dobbg:#22371b}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--akcent);outline-offset:2px}
+main,.hlava,.okno>div{max-width:640px;margin:0 auto}
+main{padding:4px 16px calc(100px + env(safe-area-inset-bottom))}
+.hlava{display:flex;align-items:center;gap:12px;padding:16px 16px 8px}
+.hlava h1{font-size:24px;line-height:1.2;margin:0}
+.hlava div{flex:1;min-width:0}
+.hlava small{color:var(--text2);font-size:14px}
+.kulate{width:44px;height:44px;border-radius:50%;background:var(--jemna);font-size:20px;flex:none}
+.karta{background:var(--karta);border:1px solid var(--cara);border-radius:16px;padding:16px;margin:12px 0}
+h2{font-size:17px;margin:24px 0 8px}
+.karta h2{margin:0 0 4px}
+.velke{font-size:28px;font-weight:700;line-height:1.2}
+.vedle{color:var(--text2);font-size:14px}
+.stav{display:inline-block;padding:4px 10px;border-radius:8px;font-size:14px;margin-top:8px;background:var(--jemna)}
+.stav.var{background:var(--varbg)}.stav.dob{background:var(--dobbg)}
+.mriz{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mriz .karta{margin:0;text-align:left;width:100%}
+.mriz .cislo{font-size:21px;font-weight:650;line-height:1.3}
+.rychle{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.rychle button,.typy button{background:var(--karta);border:1px solid var(--cara);border-radius:14px;padding:10px 2px;font-size:13px;min-height:72px}
+.rychle b,.typy b{display:block;font-size:24px;line-height:1.3;font-weight:400}
+.zaznam{display:flex;gap:12px;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--cara);align-items:flex-start}
+.zaznam:last-child{border:0}
+.zaznam .ik{font-size:22px;width:32px;text-align:center;flex:none}
+.zaznam .tx{flex:1;min-width:0;overflow-wrap:anywhere}
+.zaznam .kdy{color:var(--text2);font-size:13px;white-space:nowrap}
+.seznam{padding:4px 16px}
+.filtry{display:flex;gap:8px;overflow-x:auto;padding:8px 16px;margin:0 -16px;scrollbar-width:none}
+.cip{border:1px solid var(--cara);background:var(--karta);border-radius:20px;padding:8px 14px;white-space:nowrap;min-height:42px}
+.cip.zap,.typy .zap{background:var(--akcent);color:var(--naakcent);border-color:var(--akcent)}
+.galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.nahled{aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--jemna);position:relative;padding:0;width:100%;display:block}
+.nahled img{width:100%;height:100%;object-fit:cover;display:block}
+.nahled span{position:absolute;left:0;right:0;bottom:0;background:#000a;color:#fff;font-size:12px;padding:3px 6px;text-align:left}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--karta);border-top:1px solid var(--cara);display:flex;justify-content:center;padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:120px;font-size:12px;color:var(--text2);padding:4px 0;min-height:48px}
+nav b{display:block;font-size:21px;font-weight:400;line-height:1.3}
+nav .zap{color:var(--text);font-weight:700}
+nav .plus b{background:var(--akcent);color:var(--naakcent);width:52px;height:52px;border-radius:50%;margin:-20px auto 0;line-height:50px;font-size:30px}
+.okno{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;padding:0 16px calc(110px + env(safe-area-inset-bottom))}
+.oh{display:flex;align-items:center;justify-content:space-between;padding:12px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+.oh h2{margin:0;font-size:20px}
+.typy{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:8px}
+.typy button{font-size:12px;min-height:62px;padding:6px 0;border-radius:12px}
+.typy b{font-size:20px}
+.pole{display:block;margin:12px 0;min-width:0}
+.pole>span{display:block;font-size:14px;color:var(--text2);margin-bottom:4px}
+.pole input,.pole select,.pole textarea{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--cara);border-radius:12px;background:var(--karta);font-size:17px;min-width:0}
+.dva{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.volby{display:flex;gap:6px}
+.volby button{flex:1;padding:10px 4px;min-height:48px;border:1px solid var(--cara);border-radius:12px;background:var(--karta);font-size:15px}
+.volby .zap{background:var(--akcent);color:var(--naakcent)}
+.napoveda{font-size:14px;color:var(--text2);margin:0}
+.patka{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--cara);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:3}
+.hlavni{display:block;width:100%;max-width:640px;margin:0 auto;background:var(--akcent);color:var(--naakcent);border-radius:14px;min-height:52px;font-size:18px;font-weight:650}
+.hlavni:disabled{opacity:.6}
+.vedlejsi{border:1px solid var(--cara);background:var(--karta);border-radius:12px;min-height:48px;padding:10px 14px;text-align:center;display:block;width:100%;color:var(--text);text-decoration:none}
+.smazat{color:var(--chyba);margin-top:24px}
+.vlozit{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+label.vedlejsi:focus-within{outline:2px solid var(--akcent)}
+label.vedlejsi input{position:absolute;opacity:0;width:1px;height:1px}
+.krizek{position:absolute;top:2px;right:2px;width:36px;height:36px;border-radius:50%;background:#000b;color:#fff;font-size:18px}
+#hlaska{position:fixed;left:16px;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:30;background:var(--text);color:var(--bg);border-radius:12px;padding:12px 16px;max-width:608px;margin:0 auto}
+#hlaska.chyba{background:#b3261e;color:#fff}
+#velka{position:fixed;inset:0;background:#000;z-index:20;display:flex;align-items:center;justify-content:center;color:#fff}
+#velka img{max-width:100%;max-height:100%}
+#velka button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;background:#000a;color:#fff;font-size:22px}
+.prazdno{color:var(--text2);text-align:center;padding:32px 8px}
+svg{display:block;width:100%;height:auto;touch-action:pan-y}
+svg text{fill:var(--text2);font-size:12px}
+svg .hodnota{fill:var(--text);font-weight:650;font-size:13px}
+.odecet{min-height:22px;font-size:14px;color:var(--text2)}.odecet b{color:var(--text)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 0;border-bottom:1px solid var(--cara);text-align:left}
+td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+tr:last-child td{border:0}
+summary{padding:10px 0;color:var(--text2);cursor:pointer}
+</style>
+</head>
+<body>
+<div id="app"><p class="prazdno">Načítám deník…</p></div>
+<div id="okno"></div>
+<div id="hlaska" role="status" hidden></div>
+<div id="velka" hidden></div>
+<script>
+'use strict';
+/* Zdroj: krajta/zdroj/index.html. Soubor Index.html vytváří zdroj/sestavit.js. */
+var D = null, karta = 'prehled', filtr = '', mezipamet = {}, form = null;
+
+var TYPY = {
+  'Krmení': { ik: '🐁', pole: ['potrava', 'krmivo', 'prijem', 'cena'] },
+  'Měření': { ik: '⚖️', pole: ['miry'] },
+  'Svlek': { ik: '🐍', pole: ['svlek', 'svlecka'] },
+  'Výkaly': { ik: '💩', pole: [] },
+  'Terárium': { ik: '🌡️', pole: ['klima', 'vlhkost'] },
+  'Čištění': { ik: '🧽', pole: ['cena'] },
+  'Zdraví': { ik: '🩺', pole: ['vaha', 'cena'] },
+  'Výdaj': { ik: '💰', pole: ['cena'] },
+  'Poznámka': { ik: '📝', pole: [] },
+  'Koupě': { ik: '🏠', pole: ['miry', 'cena'] }
+};
+var CISLA = ['potravaG', 'kusy', 'vaha', 'delka', 'svlecka', 'teplo', 'chlad', 'vlhkost', 'cena'];
+
+/* ---------- pomocné ---------- */
+function $(id) { return document.getElementById(id); }
+function vloz(e, deti) {
+  deti.forEach(function (d) {
+    if (Array.isArray(d)) vloz(e, d);
+    else if (d !== null && d !== undefined && d !== false && d !== '') e.append(d);
+  });
+  return e;
+}
+function prvek(e, atr, deti) {
+  Object.keys(atr || {}).forEach(function (k) {
+    var v = atr[k];
+    if (v === null || v === undefined || v === false) return;
+    if (k.slice(0, 2) === 'on') e.addEventListener(k.slice(2), v);
+    else if (k === 'value') e.value = v;
+    else e.setAttribute(k, v === true ? '' : v);
+  });
+  return vloz(e, deti);
+}
+function h(t, atr) { return prvek(document.createElement(t), atr, [].slice.call(arguments, 2)); }
+function s(t, atr) { return prvek(document.createElementNS('http:' + '/' + '/www.w3.org/2000/svg', t), atr, [].slice.call(arguments, 2)); }
+function server(fn) {
+  var arg = [].slice.call(arguments, 1);
+  return new Promise(function (ano, ne) {
+    var r = google.script.run.withSuccessHandler(ano).withFailureHandler(ne);
+    r[fn].apply(r, arg);
+  });
+}
+var casovac;
+function hlaska(t, chyba) {
+  var e = $('hlaska');
+  e.textContent = t; e.className = chyba ? 'chyba' : ''; e.hidden = false;
+  clearTimeout(casovac);
+  casovac = setTimeout(function () { e.hidden = true; }, chyba ? 7000 : 2500);
+}
+function chybaText(e) { return (e && e.message) || 'Nepovedlo se spojit se serverem.'; }
+function cislo(n, m) { return Number(n).toLocaleString('cs-CZ', { maximumFractionDigits: m === undefined ? 1 : m }); }
+function kc(n) { return cislo(n, 2) + '\u00A0Kč'; }
+function dny(d) { return Date.parse(d + 'T00:00:00Z') / 86400000; }
+function plus(d, n) { return new Date((dny(d) + n) * 86400000).toISOString().slice(0, 10); }
+function dat(d) { var p = d.split('-'); return Number(p[2]) + '. ' + Number(p[1]) + '. ' + p[0]; }
+function dva(n) { return ('0' + n).slice(-2); }
+function dnes() { var t = new Date(); return t.getFullYear() + '-' + dva(t.getMonth() + 1) + '-' + dva(t.getDate()); }
+function ted() { var t = new Date(); return dva(t.getHours()) + ':' + dva(t.getMinutes()); }
+function sklon(n, a, b, c) { return cislo(n) + ' ' + (n === 1 ? a : n >= 2 && n <= 4 ? b : c); }
+function dnu(n) { return sklon(n, 'den', 'dny', 'dní'); }
+function pred(d) {
+  var n = dny(dnes()) - dny(d);
+  if (n === 0) return 'dnes';
+  if (n === 1) return 'včera';
+  return n > 0 ? 'před ' + sklon(n, 'dnem', 'dny', 'dny') : 'za ' + dnu(-n);
+}
+function noveId() {
+  var b = new Uint8Array(8); crypto.getRandomValues(b);
+  return 'z' + Date.now().toString(36) + [].map.call(b, function (x) { return dva(x.toString(16)); }).join('');
+}
+function serazene() {
+  return D.zaznamy.slice().sort(function (a, b) {
+    return (b.datum + b.cas).localeCompare(a.datum + a.cas) || b.zapsano.localeCompare(a.zapsano);
+  });
+}
+function posledni(f) { return serazene().find(f); }
+function snezeno(z) { return z.typ === 'Krmení' && (z.prijem === 'Sežráno' || !z.prijem); }
+function vek() {
+  var n = D.nastaveni.narozeni;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(n)) return '';
+  var a = n.split('-').map(Number), b = dnes().split('-').map(Number);
+  var m = (b[0] - a[0]) * 12 + b[1] - a[1] - (b[2] >= a[2] ? 0 : 1);
+  if (m >= 0) return m >= 24 ? 'asi ' + sklon(Math.floor(m / 12), 'rok', 'roky', 'let') : 'asi ' + sklon(m, 'měsíc', 'měsíce', 'měsíců');
+  return '';
+}
+function popis(z) {
+  var c = [];
+  if (z.typ === 'Krmení') {
+    c.push((z.kusy > 1 ? z.kusy + '× ' : '') + (z.potrava || 'potrava') + (z.potravaG !== '' ? ' ' + cislo(z.potravaG) + ' g' : ''));
+    if (z.prijem) c.push(z.prijem.toLowerCase());
+  }
+  if (z.vaha !== '') c.push(cislo(z.vaha) + ' g');
+  if (z.delka !== '') c.push(cislo(z.delka) + ' cm');
+  if (z.svlek) c.push(z.svlek.toLowerCase());
+  if (z.svlecka !== '') c.push('svlečka ' + cislo(z.svlecka) + ' cm');
+  if (z.teplo !== '') c.push('teplá ' + cislo(z.teplo) + ' °C');
+  if (z.chlad !== '') c.push('chladná ' + cislo(z.chlad) + ' °C');
+  if (z.vlhkost !== '') c.push('vlhkost ' + cislo(z.vlhkost) + ' %');
+  if (z.cena !== '') c.push(kc(z.cena));
+  return c.join(' · ');
+}
+
+/* ---------- obrazovky ---------- */
+function kresli() {
+  var n = D.nastaveni;
+  var menu = [['prehled', '🏠', 'Přehled'], ['historie', '📋', 'Historie'], null, ['fotky', '📷', 'Fotky'], ['grafy', '📈', 'Grafy']];
+  $('app').replaceChildren(
+    h('header', { class: 'hlava' },
+      h('div', null, h('h1', null, n.jmeno || 'Naše krajta'), h('small', null, [n.druh, vek()].filter(Boolean).join(' · '))),
+      h('button', { class: 'kulate', 'aria-label': 'Nastavení', onclick: oknoNastaveni }, '⚙️')),
+    h('main', null, { prehled: prehled, historie: historie, fotky: fotky, grafy: grafy }[karta]()),
+    h('nav', null, menu.map(function (m) {
+      if (!m) return h('button', { class: 'plus', 'aria-label': 'Přidat záznam', onclick: function () { otevri('Krmení'); } }, h('b', null, '+'));
+      return h('button', {
+        class: karta === m[0] ? 'zap' : '', 'aria-current': karta === m[0] ? 'page' : null,
+        onclick: function () { karta = m[0]; kresli(); scrollTo(0, 0); }
+      }, h('b', null, m[1]), m[2]);
+    })));
+  sledujNahledy();
+}
+
+function dlazdice(nazev, hodnota, pod, typ) {
+  return h('button', { class: 'karta', onclick: function () { filtr = typ; karta = 'historie'; kresli(); scrollTo(0, 0); } },
+    h('div', { class: 'vedle' }, nazev), h('div', { class: 'cislo' }, hodnota), h('div', { class: 'vedle' }, pod));
+}
+
+function prehled() {
+  var n = D.nastaveni, t = dnes();
+  var jidlo = posledni(snezeno), vaha = posledni(function (z) { return z.vaha !== ''; });
+  var delka = posledni(function (z) { return z.delka !== ''; });
+  var svlek = posledni(function (z) { return z.typ === 'Svlek' && z.svlek !== 'Zakalené oči'; });
+  var oci = posledni(function (z) { return z.typ === 'Svlek'; });
+  var vykaly = posledni(function (z) { return z.typ === 'Výkaly'; });
+  var krm;
+  if (jidlo) {
+    var dalsi = plus(jidlo.datum, n.intervalKrmeni), zbyva = dny(dalsi) - dny(t);
+    var klidDo = plus(jidlo.datum, n.klidPoKrmeni);
+    var odmitnuti = D.zaznamy.filter(function (z) { return z.typ === 'Krmení' && !snezeno(z) && z.datum >= jidlo.datum; }).length;
+    krm = h('section', { class: 'karta' }, h('div', { class: 'vedle' }, 'Další krmení'),
+      h('div', { class: 'velke' }, zbyva > 1 ? 'za ' + dnu(zbyva) : zbyva === 1 ? 'zítra' : zbyva === 0 ? 'dnes' : dnu(-zbyva) + ' po termínu'),
+      h('div', { class: 'vedle' }, dat(dalsi) + ' · naposledy ' + pred(jidlo.datum) + ' (' + popis(Object.assign({}, jidlo, { cena: '', prijem: '' })) + ')'),
+      t < klidDo && h('div', { class: 'stav var' }, '🤫 Tráví – do ' + dat(klidDo) + ' nebrat do ruky'),
+      odmitnuti > 0 && h('div', { class: 'stav var' }, '⚠️ Od té doby ' + odmitnuti + '× bez úspěchu'),
+      zbyva === 0 && h('div', { class: 'stav dob' }, '🐁 Dnes je den krmení'));
+  } else {
+    krm = h('section', { class: 'karta' }, h('div', { class: 'velke' }, 'Zatím bez krmení'));
+  }
+  var vazeni = vaha && dny(t) - dny(vaha.datum) >= n.intervalVazeni;
+  var minula = vaha && posledni(function (z) { return z.vaha !== '' && z.datum < vaha.datum; });
+  var rozdil = minula ? vaha.vaha - minula.vaha : 0;
+  var naklady = D.zaznamy.reduce(function (a, z) { return a + (z.cena || 0); }, 0);
+  return [krm,
+    h('div', { class: 'rychle' }, ['Krmení', 'Měření', 'Svlek', 'Poznámka'].map(function (k) {
+      return h('button', { onclick: function () { otevri(k); } }, h('b', null, TYPY[k].ik), k);
+    })),
+    vazeni && h('div', { class: 'stav var' }, '⚖️ Poslední vážení ' + pred(vaha.datum) + ' – je čas zvážit'),
+    oci && oci.svlek === 'Zakalené oči' && h('div', { class: 'stav var' }, '🐍 Chystá se svlek – oči zakalené ' + pred(oci.datum)),
+    h('div', { class: 'mriz', style: 'margin-top:12px' },
+      dlazdice('Váha', vaha ? cislo(vaha.vaha) + ' g' : '–', vaha ? (minula ? (rozdil > 0 ? '+' : '') + cislo(rozdil) + ' g · ' : '') + pred(vaha.datum) : 'nezváženo', 'Měření'),
+      dlazdice('Délka', delka ? cislo(delka.delka) + ' cm' : '–', delka ? pred(delka.datum) : 'nezměřeno', 'Měření'),
+      dlazdice('Svlek', svlek ? pred(svlek.datum) : '–', svlek ? svlek.svlek.toLowerCase() : 'zatím žádný', 'Svlek'),
+      dlazdice('Výkaly', vykaly ? pred(vykaly.datum) : '–', vykaly ? dat(vykaly.datum) : 'bez záznamu', 'Výkaly')),
+    h('h2', null, 'Poslední záznamy'), seznam(serazene().slice(0, 5)),
+    h('p', { class: 'vedle' }, 'Náklady celkem ' + kc(naklady))];
+}
+
+function seznam(z) {
+  if (!z.length) return h('p', { class: 'prazdno' }, 'Žádné záznamy.');
+  return h('div', { class: 'karta seznam' }, z.map(function (x) {
+    return h('button', { class: 'zaznam', onclick: function () { otevri(x.typ, x); } },
+      h('span', { class: 'ik' }, (TYPY[x.typ] || { ik: '•' }).ik),
+      h('span', { class: 'tx' }, h('b', null, x.typ), x.fotky.length > 0 && ' 📷', h('br'), popis(x),
+        x.poznamka && h('div', { class: 'vedle' }, x.poznamka)),
+      h('span', { class: 'kdy' }, dat(x.datum), x.cas && h('br'), x.cas));
+  }));
+}
+
+function historie() {
+  var typy = Object.keys(TYPY).filter(function (t) { return t === filtr || D.zaznamy.some(function (z) { return z.typ === t; }); });
+  /* Váha a délka se zapisují i u koupě a zdraví, filtr Měření je proto ukáže také. */
+  var vyber = serazene().filter(function (z) {
+    return !filtr || z.typ === filtr || (filtr === 'Měření' && (z.vaha !== '' || z.delka !== ''));
+  });
+  return [h('div', { class: 'filtry' }, [''].concat(typy).map(function (t) {
+    return h('button', { class: 'cip' + (filtr === t ? ' zap' : ''), 'aria-pressed': String(filtr === t), onclick: function () { filtr = t; kresli(); } },
+      t ? TYPY[t].ik + ' ' + t : 'Vše');
+  })), seznam(vyber)];
+}
+
+function fotky() {
+  var f = [];
+  serazene().forEach(function (z) { z.fotky.forEach(function (id) { f.push([id, z]); }); });
+  if (!f.length) {
+    return [h('p', { class: 'prazdno' }, 'Zatím tu nejsou žádné fotky. Přidáte je ke kterémukoli záznamu.'),
+      h('button', { class: 'vedlejsi', onclick: function () { otevri('Poznámka'); } }, '📷 Přidat první fotku')];
+  }
+  return h('div', { class: 'galerie' }, f.map(function (x) { return nahled(x[0], dat(x[1].datum)); }));
+}
+
+/* ---------- fotky ---------- */
+function nahled(id, text) {
+  return h('button', { class: 'nahled', 'data-foto': id, 'aria-label': 'Zobrazit fotku ' + (text || ''), onclick: function () { zvetsi(id); } },
+    mezipamet[id] && h('img', { src: mezipamet[id], alt: '' }), text && h('span', null, text));
+}
+var fronta = [], bezi = false, pozorovatel;
+function sledujNahledy() {
+  if (pozorovatel) pozorovatel.disconnect();
+  pozorovatel = new IntersectionObserver(function (z) {
+    z.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      pozorovatel.unobserve(x.target);
+      fronta.push(x.target.dataset.foto);
+    });
+    nactiNahledy();
+  }, { rootMargin: '200px' });
+  document.querySelectorAll('[data-foto]').forEach(function (e) { if (!mezipamet[e.dataset.foto]) pozorovatel.observe(e); });
+}
+function nactiNahledy() {
+  if (bezi || !fronta.length) return;
+  bezi = true;
+  server('nahledy', fronta.splice(0, 8)).then(function (o) {
+    Object.keys(o).forEach(function (id) {
+      if (!o[id]) return;
+      mezipamet[id] = o[id];
+      document.querySelectorAll('[data-foto=' + CSS.escape(id) + ']').forEach(function (e) {
+        if (!e.querySelector('img')) e.prepend(h('img', { src: o[id], alt: '' }));
+      });
+    });
+  }).catch(function (e) { hlaska(chybaText(e), true); }).then(function () { bezi = false; nactiNahledy(); });
+}
+function zvetsi(id) {
+  var v = $('velka');
+  function zavri() { v.hidden = true; v.replaceChildren(); }
+  var zpet = h('button', { 'aria-label': 'Zavřít', onclick: zavri }, '✕');
+  v.replaceChildren('Načítám fotku…', zpet); v.hidden = false;
+  server('fotka', id).then(function (u) { if (zpet.isConnected) v.replaceChildren(h('img', { src: u, alt: 'Fotka' }), zpet); })
+    .catch(function (e) { zavri(); hlaska(chybaText(e), true); });
+}
+/* Zmenší fotku na nejvýš 1600 px, ať se z telefonu odešle rychle. */
+function zmensi(soubor) {
+  return new Promise(function (ano, ne) {
+    var url = URL.createObjectURL(soubor), i = new Image();
+    i.onload = function () {
+      var m = Math.min(1, 1600 / Math.max(i.naturalWidth, i.naturalHeight));
+      var c = document.createElement('canvas');
+      c.width = Math.round(i.naturalWidth * m); c.height = Math.round(i.naturalHeight * m);
+      c.getContext('2d').drawImage(i, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ano(c.toDataURL('image/jpeg', 0.85));
+    };
+    i.onerror = function () { URL.revokeObjectURL(url); ne(new Error('Tuto fotku nejde načíst.')); };
+    i.src = url;
+  });
+}
+
+/* ---------- formulář ---------- */
+function otevri(typ, z) {
+  form = { novy: !z, uklada: false, z: z ? Object.assign({}, z) : { id: noveId(), datum: dnes(), cas: ted(), poznamka: '' }, fotky: [] };
+  form.z.typ = typ;
+  if (z) form.fotky = z.fotky.map(function (id) { return { id: id }; });
+  else {
+    /* Krmení se předvyplní podle minula. */
+    var p = posledni(function (x) { return x.typ === 'Krmení'; });
+    form.z.potrava = p ? p.potrava : 'Myš'; form.z.potravaG = p ? p.potravaG : ''; form.z.kusy = 1;
+    form.z.prijem = 'Sežráno'; form.z.svlek = 'Vcelku';
+  }
+  document.body.style.overflow = 'hidden';
+  kresliForm(); $('okno').firstChild.scrollTop = 0;
+}
+function zavriOkno() { form = null; $('okno').replaceChildren(); document.body.style.overflow = ''; }
+function pole(k, nazev, atr) {
+  var a = Object.assign({ value: form.z[k] === undefined ? '' : String(form.z[k]).replace('.', CISLA.indexOf(k) === -1 ? '.' : ',') }, atr);
+  if (CISLA.indexOf(k) !== -1) { a.inputmode = 'decimal'; a.autocomplete = 'off'; }
+  a.oninput = function () { form.z[k] = this.value; pomer(); };
+  return h('label', { class: 'pole' }, h('span', null, nazev), h(k === 'poznamka' ? 'textarea' : 'input', a));
+}
+function volby(k, nazev, moznosti) {
+  return h('div', { class: 'pole', role: 'group', 'aria-label': nazev }, h('span', null, nazev), h('div', { class: 'volby' }, moznosti.map(function (m) {
+    return h('button', { type: 'button', class: form.z[k] === m ? 'zap' : '', 'aria-pressed': String(form.z[k] === m), onclick: function () { form.z[k] = m; kresliForm(); } }, m);
+  })));
+}
+function naCislo(x) { return x === '' || x === undefined || x === null ? '' : Number(String(x).replace(/\s/g, '').replace(',', '.')); }
+function pomer() {
+  var e = $('pomer');
+  if (!e) return;
+  var v = posledni(function (x) { return x.vaha !== '' && x.datum <= form.z.datum; });
+  var g = naCislo(form.z.potravaG) * (naCislo(form.z.kusy) || 1);
+  e.textContent = v && g > 0 ? 'To je ' + cislo(g / v.vaha * 100) + ' % poslední váhy (' + cislo(v.vaha) + ' g).' : '';
+}
+var POLE = {
+  potrava: function () { return [pole('potrava', 'Čím', { list: 'krmiva' }), h('datalist', { id: 'krmiva' }, ['Myš', 'Myš – holátko', 'Potkan', 'Potkan – holátko', 'Krysa', 'Křeček', 'Kuře'].map(function (x) { return h('option', { value: x }); }))]; },
+  krmivo: function () { return [h('div', { class: 'dva' }, pole('potravaG', 'Hmotnost kusu (g)'), pole('kusy', 'Počet kusů')), h('p', { class: 'napoveda', id: 'pomer' })]; },
+  prijem: function () { return volby('prijem', 'Jak to dopadlo', ['Sežráno', 'Odmítnuto', 'Vyvrženo']); },
+  miry: function () { return h('div', { class: 'dva' }, pole('vaha', 'Váha (g)'), pole('delka', 'Délka (cm)')); },
+  vaha: function () { return pole('vaha', 'Váha (g)'); },
+  svlek: function () { return volby('svlek', 'Stav', ['Zakalené oči', 'Vcelku', 'Po kouskách']); },
+  svlecka: function () { return form.z.svlek !== 'Zakalené oči' && [pole('svlecka', 'Délka svlečky (cm)'), h('p', { class: 'napoveda' }, 'Svlečka se vytáhne, bývá delší než had.')]; },
+  klima: function () { return h('div', { class: 'dva' }, pole('teplo', 'Teplá strana (°C)'), pole('chlad', 'Chladná strana (°C)')); },
+  vlhkost: function () { return pole('vlhkost', 'Vlhkost (%)'); },
+  cena: function () { return pole('cena', 'Cena celkem (Kč)'); }
+};
+function kresliForm() {
+  var z = form.z, smazat = false, stare = $('okno').firstChild, posun = stare ? stare.scrollTop : 0;
+  function pridej() {
+    var vstup = this, kam = form, s = [].slice.call(vstup.files);
+    Promise.all(s.map(zmensi)).then(function (u) {
+      if (form !== kam) return;
+      u.forEach(function (x) { kam.fotky.push({ data: x }); }); kresliForm();
+    }).catch(function (e) { hlaska(chybaText(e), true); });
+    vstup.value = '';
+  }
+  var okno = h('div', { class: 'okno', role: 'dialog', 'aria-label': form.novy ? 'Nový záznam' : 'Upravit záznam' }, h('div', null,
+    h('div', { class: 'oh' }, h('h2', null, form.novy ? 'Nový záznam' : 'Upravit záznam'),
+      h('button', { class: 'kulate', 'aria-label': 'Zavřít', onclick: function () { if (!form.uklada) zavriOkno(); } }, '✕')),
+    h('div', { class: 'typy' }, Object.keys(TYPY).map(function (t) {
+      return h('button', { class: z.typ === t ? 'zap' : '', 'aria-pressed': String(z.typ === t), onclick: function () { z.typ = t; kresliForm(); } }, h('b', null, TYPY[t].ik), t);
+    })),
+    h('div', { class: 'dva' }, pole('datum', 'Datum', { type: 'date' }), pole('cas', 'Čas', { type: 'time' })),
+    TYPY[z.typ].pole.map(function (p) { return POLE[p](); }),
+    pole('poznamka', 'Poznámka', { rows: 3 }),
+    h('div', { class: 'pole' }, h('span', null, 'Fotky'),
+      h('div', { class: 'vlozit' },
+        h('label', { class: 'vedlejsi' }, '📷 Vyfotit', h('input', { type: 'file', accept: 'image/*', capture: 'environment', onchange: pridej })),
+        h('label', { class: 'vedlejsi' }, '🖼️ Z galerie', h('input', { type: 'file', accept: 'image/*', multiple: true, onchange: pridej }))),
+      h('div', { class: 'galerie' }, form.fotky.map(function (f, i) {
+        return h('div', { style: 'position:relative' },
+          f.data ? h('div', { class: 'nahled' }, h('img', { src: f.data, alt: 'Nová fotka' })) : nahled(f.id),
+          h('button', { class: 'krizek', 'aria-label': 'Odebrat fotku', onclick: function () { form.fotky.splice(i, 1); kresliForm(); } }, '✕'));
+      }))),
+    !form.novy && h('button', { class: 'vedlejsi smazat', onclick: function () {
+      if (form.uklada) return;
+      if (!smazat) { smazat = true; this.textContent = 'Opravdu smazat? Klepněte znovu'; return; }
+      proved(this, 'Mažu…', function () { return server('smazZaznam', z.id); }, 'Záznam je v koši');
+    } }, 'Smazat záznam')),
+  h('div', { class: 'patka' }, h('button', { class: 'hlavni', onclick: uloz }, 'Uložit')));
+  $('okno').replaceChildren(okno);
+  okno.scrollTop = posun;
+  pomer(); sledujNahledy();
+}
+function proved(tl, text, prace, hotovo) {
+  var puvodni = tl.textContent;
+  if (form) form.uklada = true;
+  tl.disabled = true; tl.textContent = text;
+  return prace().then(function (d) {
+    D = d; zavriOkno(); kresli(); hlaska(hotovo);
+  }).catch(function (e) {
+    /* Vyplněné údaje zůstávají, stačí klepnout znovu. */
+    if (form) form.uklada = false;
+    tl.disabled = false; tl.textContent = puvodni; hlaska(chybaText(e), true);
+  });
+}
+var SKUPINY = { potrava: ['potrava'], krmivo: ['potravaG', 'kusy'], prijem: ['prijem'], miry: ['vaha', 'delka'], vaha: ['vaha'], svlek: ['svlek'], svlecka: ['svlecka'], klima: ['teplo', 'chlad'], vlhkost: ['vlhkost'], cena: ['cena'] };
+function uloz() {
+  var f = form, tl = this, spatne = false;
+  var ven = { id: f.z.id, datum: f.z.datum, cas: f.z.cas, typ: f.z.typ, poznamka: f.z.poznamka };
+  var vyplneno = !!f.z.poznamka || f.fotky.length > 0;
+  /* Odesílají se jen pole zvoleného typu. */
+  TYPY[f.z.typ].pole.forEach(function (p) {
+    if (p === 'svlecka' && f.z.svlek === 'Zakalené oči') return;
+    SKUPINY[p].forEach(function (k) {
+      var c = CISLA.indexOf(k) !== -1;
+      ven[k] = c ? naCislo(f.z[k]) : f.z[k];
+      if (c && ven[k] !== '' && !(ven[k] >= 0)) spatne = true;
+      if (ven[k] !== '' && ven[k] !== undefined) vyplneno = true;
+    });
+  });
+  if (!ven.datum) return hlaska('Vyplňte datum.', true);
+  if (spatne) return hlaska('Do číselných polí pište jen čísla.', true);
+  if (!vyplneno && ['Výkaly', 'Čištění'].indexOf(ven.typ) === -1) return hlaska('Vyplňte aspoň jeden údaj nebo přidejte fotku.', true);
+  proved(tl, f.fotky.some(function (x) { return !x.id; }) ? 'Nahrávám fotky…' : 'Ukládám…', function () {
+    return f.fotky.reduce(function (p, x) {
+      return p.then(function () {
+        if (x.id) return;
+        return server('nahrajFotku', { datum: ven.datum, typ: ven.typ, data: x.data.split(',')[1] }).then(function (id) { x.id = id; mezipamet[id] = x.data; });
+      });
+    }, Promise.resolve()).then(function () {
+      ven.fotky = f.fotky.map(function (x) { return x.id; });
+      return server('ulozZaznam', ven);
+    });
+  }, 'Uloženo');
+}
+
+/* ---------- nastavení ---------- */
+function oknoNastaveni() {
+  var n = Object.assign({}, D.nastaveni);
+  function p(k, nazev, atr) {
+    return h('label', { class: 'pole' }, h('span', null, nazev), h('input', Object.assign({ value: n[k], oninput: function () { n[k] = this.value; } }, atr)));
+  }
+  var cis = { type: 'number', min: 1, max: 365, inputmode: 'numeric' };
+  document.body.style.overflow = 'hidden';
+  $('okno').replaceChildren(h('div', { class: 'okno', role: 'dialog', 'aria-label': 'Nastavení' }, h('div', null,
+    h('div', { class: 'oh' }, h('h2', null, 'O hadovi a nastavení'), h('button', { class: 'kulate', 'aria-label': 'Zavřít', onclick: zavriOkno }, '✕')),
+    p('jmeno', 'Jméno'), p('druh', 'Druh'),
+    h('label', { class: 'pole' }, h('span', null, 'Pohlaví'), h('select', { onchange: function () { n.pohlavi = this.value; } },
+      ['Neznámé', 'Samice', 'Samec'].map(function (x) { return h('option', { selected: n.pohlavi === x }, x); }))),
+    p('zbarveni', 'Zbarvení (morf)'), p('narozeni', 'Datum narození (odhad)', { type: 'date' }), p('prodejce', 'Chovatel / prodejce'),
+    p('intervalKrmeni', 'Krmit po kolika dnech', cis), p('klidPoKrmeni', 'Klid po krmení (dní)', cis), p('intervalVazeni', 'Vážit po kolika dnech', cis),
+    h('div', { class: 'vlozit' },
+      h('a', { class: 'vedlejsi', href: D.odkazTabulka, target: '_blank', rel: 'noopener' }, 'Otevřít tabulku'),
+      h('a', { class: 'vedlejsi', href: D.odkazFotky, target: '_blank', rel: 'noopener' }, 'Složka fotek')),
+    h('p', { class: 'vedle' }, 'Přihlášený účet: ' + (D.uzivatel || 'neznámý'))),
+  h('div', { class: 'patka' }, h('button', { class: 'hlavni', onclick: function () {
+    proved(this, 'Ukládám…', function () { return server('ulozNastaveni', n); }, 'Uloženo');
+  } }, 'Uložit'))));
+}
+
+/* ---------- grafy ---------- */
+function grafy() {
+  var skupiny = {};
+  D.zaznamy.forEach(function (z) { if (z.cena) skupiny[z.typ] = (skupiny[z.typ] || 0) + z.cena; });
+  var typy = Object.keys(skupiny).sort(function (a, b) { return skupiny[b] - skupiny[a]; });
+  return [graf('vaha', 'Váha', 'g'), graf('delka', 'Délka', 'cm'),
+    h('section', { class: 'karta' }, h('h2', null, 'Náklady'), typy.length ? h('table', null,
+      typy.map(function (t) { return h('tr', null, h('td', null, TYPY[t] ? TYPY[t].ik + ' ' + t : t), h('td', null, kc(skupiny[t]))); }),
+      h('tr', null, h('td', null, h('b', null, 'Celkem')), h('td', null, h('b', null, kc(typy.reduce(function (a, t) { return a + skupiny[t]; }, 0)))))) : h('p', { class: 'vedle' }, 'Zatím žádné.'))];
+}
+function graf(k, nazev, jed) {
+  var b = serazene().filter(function (z) { return z[k] !== ''; }).reverse();
+  if (!b.length) return h('section', { class: 'karta' }, h('h2', null, nazev), h('p', { class: 'vedle' }, 'Zatím nezměřeno.'));
+  var W = 340, H = 190, L = 40, R = 16, T = 24, B = 26;
+  var hod = b.map(function (z) { return z[k]; }), max = Math.max.apply(null, hod), min = Math.min.apply(null, hod);
+  var hrube = Math.max(max - min, max * 0.2, 1) / 3, rad = Math.pow(10, Math.floor(Math.log10(hrube)));
+  var krok = [1, 2, 5, 10].map(function (x) { return x * rad; }).find(function (x) { return x >= hrube; });
+  var y0 = Math.max(0, Math.floor(min / krok) * krok), y1 = Math.ceil(max / krok) * krok;
+  if (y1 === y0) y1 += krok;
+  if (min === y0 && y0 > 0) y0 -= krok;
+  var x0 = dny(b[0].datum), x1 = dny(b[b.length - 1].datum);
+  function X(z) { return x1 === x0 ? (L + W - R) / 2 : L + (dny(z.datum) - x0) / (x1 - x0) * (W - L - R); }
+  function Y(v) { return H - B - (v - y0) / (y1 - y0) * (H - T - B); }
+  var osa = [];
+  for (var v = y0; v <= y1 + krok / 1000; v += krok) osa.push(v);
+  var kon = b[b.length - 1];
+  var svisla = s('line', { y1: T, y2: H - B, stroke: 'var(--text2)', visibility: 'hidden' });
+  var bod = s('circle', { r: 5, fill: 'var(--rada)', stroke: 'var(--karta)', 'stroke-width': 2, visibility: 'hidden' });
+  var odecet = h('div', { class: 'odecet' });
+  function ukaz(z) {
+    svisla.setAttribute('x1', X(z)); svisla.setAttribute('x2', X(z)); svisla.setAttribute('visibility', 'visible');
+    bod.setAttribute('cx', X(z)); bod.setAttribute('cy', Y(z[k])); bod.setAttribute('visibility', 'visible');
+    odecet.replaceChildren(h('b', null, cislo(z[k]) + ' ' + jed), ' ' + dat(z.datum));
+  }
+  function najdi(e) {
+    var r = svg.getBoundingClientRect(), x = (e.clientX - r.left) / r.width * W;
+    ukaz(b.reduce(function (a, z) { return Math.abs(X(z) - x) >= Math.abs(X(a) - x) ? a : z; }));
+  }
+  var svg = s('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': nazev + ', poslední hodnota ' + cislo(kon[k]) + ' ' + jed, onpointermove: najdi, onpointerdown: najdi },
+    osa.map(function (o) { return [s('line', { x1: L, x2: W - R, y1: Y(o), y2: Y(o), stroke: 'var(--cara)' }), s('text', { x: L - 8, y: Y(o) + 4, 'text-anchor': 'end' }, cislo(o))]; }),
+    x1 === x0 ? s('text', { x: X(b[0]), y: H - 6, 'text-anchor': 'middle' }, dat(b[0].datum)) :
+      [s('text', { x: L, y: H - 6 }, dat(b[0].datum)), s('text', { x: W - R, y: H - 6, 'text-anchor': 'end' }, dat(kon.datum))],
+    s('path', { d: b.map(function (z, i) { return (i ? 'L' : 'M') + X(z) + ' ' + Y(z[k]); }).join(''), fill: 'none', stroke: 'var(--rada)', 'stroke-width': 2, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }),
+    svisla, s('circle', { cx: X(kon), cy: Y(kon[k]), r: 5, fill: 'var(--rada)', stroke: 'var(--karta)', 'stroke-width': 2 }), bod,
+    s('text', { class: 'hodnota', x: X(kon) + (x1 === x0 ? 0 : 5), y: Y(kon[k]) - 11, 'text-anchor': x1 === x0 ? 'middle' : 'end' }, cislo(kon[k]) + ' ' + jed));
+  return h('section', { class: 'karta' }, h('h2', null, nazev + ' (' + jed + ')'), odecet, svg,
+    h('details', null, h('summary', null, 'Všechny hodnoty'), h('table', null, b.slice().reverse().map(function (z) {
+      return h('tr', null, h('td', null, dat(z.datum)), h('td', null, cislo(z[k]) + ' ' + jed));
+    }))));
+}
+
+/* ---------- start ---------- */
+function start() {
+  server('nacti').then(function (d) { D = d; kresli(); }).catch(function (e) {
+    $('app').replaceChildren(h('div', { class: 'prazdno' }, h('p', null, 'Deník se nepodařilo načíst. ' + chybaText(e)),
+      h('button', { class: 'vedlejsi', onclick: function () { $('app').textContent = 'Načítám…'; start(); } }, 'Zkusit znovu')));
+  });
+}
+/* Po návratu do aplikace načte, co mezitím zapsal druhý člověk. */
+var skryto = 0;
+document.addEventListener('visibilitychange', function () {
+  if (document.hidden) { skryto = Date.now(); return; }
+  if (D && skryto && Date.now() - skryto > 60000) server('nacti').then(function (d) { D = d; if (!$('okno').firstChild) kresli(); }).catch(function () {});
+});
+start();
+</script>
+</body>
+</html>
